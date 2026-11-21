@@ -631,6 +631,15 @@ function applyBlogDetailState(state, payload) {
   $('#blogDetailCategory').text(note.group_topic_name || '-');
   $('#blogDetailTitle').text(note.subject || '-');
   $('#blogDetailDate').text(note.create_datetime || '-');
+  const $thumbnail = $('#blogDetailThumbnail');
+  const thumbnailUrl = String(note.thumbnail_url || '').trim();
+  if (note.has_thumbnail === true && thumbnailUrl !== '') {
+    $thumbnail
+      .html(`<a href="#" class="js-blog-thumbnail-preview" aria-label="썸네일 확대 보기" title="이미지 확대 보기"><img src="${escapeHtmlText(thumbnailUrl)}" alt="${escapeHtmlText(note.subject || '')} 대표 이미지" loading="lazy" draggable="false"><span class="blog-thumbnail-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></span></a>`)
+      .prop('hidden', false);
+  } else {
+    $thumbnail.empty().prop('hidden', true);
+  }
   $('#blogDetailContent').html(note.content_html || '');
   enhanceBlogDetailContent('#blogDetailContent');
 
@@ -1126,7 +1135,30 @@ function initBlogDetailHorizontalTouchLock() {
   }, { passive: false });
 }
 
+function initBlogThumbnailPreview() {
+  $(document).on('click', '.js-blog-thumbnail-preview', function(event) {
+    event.preventDefault();
+    const imageUrl = $(this).find('img').attr('src');
+    const modalElement = document.getElementById('pwaImagePreviewModal');
+    const imageTarget = document.getElementById('pwaImagePreviewTarget');
+
+    if (!imageUrl || !modalElement || !imageTarget || typeof bootstrap === 'undefined') {
+      return;
+    }
+
+    imageTarget.src = imageUrl;
+    imageTarget.alt = $(this).find('img').attr('alt') || '확대 이미지';
+    imageTarget.draggable = false;
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  });
+
+  $(document).on('contextmenu', '.js-blog-thumbnail-preview img, #pwaImagePreviewTarget', function(event) {
+    event.preventDefault();
+  });
+}
+
 $(function() {
+  initBlogThumbnailPreview();
   if (document.getElementById('blogItems')) {
     resetBlogScrollOnReload();
     initBlogDetailHorizontalTouchLock();

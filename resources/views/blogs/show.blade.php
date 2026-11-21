@@ -43,6 +43,15 @@
           :full-width-responsive="$adsenseNotePageTopDisplayFullWidthResponsive" />
       </div>
 
+      @if ($hasThumbnail)
+        <div class="blog-show-thumbnail">
+          <a href="#" class="js-blog-thumbnail-preview" aria-label="썸네일 확대 보기" title="이미지 확대 보기">
+            <img src="{{ $thumbnailUrl }}" alt="{{ $note->subject }} 대표 이미지" loading="lazy" draggable="false">
+            <span class="blog-thumbnail-zoom" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+          </a>
+        </div>
+      @endif
+
       <article class="blog-show-content">{!! $contentHtml !!}</article>
 
       <div class="blog-show-ad blog-show-in-article-ad">

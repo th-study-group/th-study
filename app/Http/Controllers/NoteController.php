@@ -258,6 +258,10 @@ class NoteController extends Controller
             'note' => $note,
             'relatedNotes' => $relatedNoteItems,
             'contentHtml' => $contentHtml,
+            'hasThumbnail' => ! empty($note->thumbnail_path),
+            'thumbnailUrl' => ! empty($note->thumbnail_path)
+                ? Storage::url((string) $note->thumbnail_path)
+                : null,
             'useFlag' => $useFlag,
             'isPublic' => $isPublic,
             'canManageVisibility' => Auth::check() && Auth::user()?->level === 'admin',
@@ -608,6 +612,10 @@ class NoteController extends Controller
                 'topic_name' => $note->topic?->name ?? '-',
                 'create_datetime' => $note->create_datetime?->format('Y-m-d H:i:s') ?? '-',
                 'content_html' => $contentHtml,
+                'thumbnail_url' => ! empty($note->thumbnail_path)
+                    ? Storage::url((string) $note->thumbnail_path)
+                    : null,
+                'has_thumbnail' => ! empty($note->thumbnail_path),
                 'use_flag' => $note->use_flag ?? 'N',
                 'use_flag_label' => config("const.use_flag.{$note->use_flag}", '-'),
                 'tags' => ($note->tags ?? collect())

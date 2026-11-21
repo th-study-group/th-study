@@ -268,6 +268,8 @@
             :full-width-responsive="$adsenseNoteModalTopDisplayFullWidthResponsive" />
         </div>
 
+        <div id="blogDetailThumbnail" class="blog-detail-thumbnail" hidden></div>
+
         <div id="blogDetailContent" class="blog-detail-content"></div>
         <div id="blogDetailRelatedAd" class="blog-detail-related-ad text-center my-3" style="display: none;">
           <x-adsense
