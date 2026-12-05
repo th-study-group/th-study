@@ -728,6 +728,18 @@ Cloudflare/Nginx 같은 프록시 환경에서도 DB에 실제 사용자 IP가 �
 - `daily_page_stats`: 일별 페이지 통계(`total_access_count`, `real_access_count`, `conversion_count`)
 - `jobs`, `failed_jobs`, `sessions`, `password_reset_tokens`: 큐/세션/복구
 
+### 9.1 설계 다이어그램
+
+Mermaid 기반 설계 문서는 [`diagrams/`](diagrams/)에서 별도로 관리합니다.
+현재는 24개 테이블을 기준으로 전체 데이터베이스 관계와 사용자·인증, 게시판, 노트, 웹푸시, 유입·전환, 큐 영역의 ERD를 작성해 두었으며, 각 문서는 실제 스키마의 테이블명·컬럼명과 논리 관계를 기준으로 관리합니다.
+
+- 전체 ERD 및 영역별 ERD: [`diagrams/erd/`](diagrams/erd/)
+- 문서 목록과 작성 기준: [`diagrams/README.md`](diagrams/README.md)
+- VS Code에서는 Markdown 미리보기(`Ctrl+Shift+V`)로 Mermaid 다이어그램을 확인할 수 있습니다.
+- 아키텍처, 업무 흐름, 시퀀스, 클래스, 상태 다이어그램은 문서가 실제로 작성된 범위에 한해 추가합니다.
+
+DB 스키마가 변경되면 `agent_rules/database_schema.md`, `diagrams/erd/01-full-erd.md`, 그리고 변경된 테이블·관계가 포함된 업무 영역별 ERD를 함께 검토하고 갱신합니다.
+
 ## 10. 로컬 실행
 
 ```bash

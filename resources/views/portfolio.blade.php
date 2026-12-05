@@ -786,12 +786,20 @@ sudo systemctl status th-study-queue</code></pre>
         긴 콘텐츠의 맨 위로 이동은 거리 기반 애니메이션으로 탐색 흐름을 유지합니다.
       </div>
 
+      <div class="callout mt-4">
+        <strong>설계 문서 동기화</strong><br>
+        기능 개선은 <code>README.md</code>와 포트폴리오 반영 여부를 함께 검토하고,
+        데이터베이스 구조가 바뀌면 스키마 문서와 전체 ERD, 변경된 업무 영역 ERD를 함께 갱신합니다.
+        포트폴리오는 핵심 성과 중심으로 요약하고, 상세 설계 내용은 <code>diagrams/</code>에서 관리합니다.
+      </div>
+
       <dl class="portfolio-detail-list">
 <div><dt><code>agent_rules/board.md</code></dt><dd>게시판 CRUD, 권한, 히스토리, 로그, 페이징, 메일 규칙 정의</dd></div>
 <div><dt><code>agent_rules/note.md</code></dt><dd>노트 메뉴 구조, 라우팅, 권한, 썸네일, 해시태그, 히스토리 규칙 정의</dd></div>
 <div><dt><code>agent_rules/backend.md</code></dt><dd>Route/Middleware, Controller-Service-Repository, FormRequest/Policy, DB·Model, 트랜잭션·이력·Queue 공통 규칙</dd></div>
 <div><dt><code>agent_rules/frontend.md</code></dt><dd>Blade/Layout, Bootstrap 5, 공통 CSS/JS, 목록·폼·반응형 UI, jQuery/AJAX 공통 규칙</dd></div>
 <div><dt><code>agent_rules/mcp.md</code></dt><dd>MCP Tool/API, OAuth/JWT 인증, Tool 정의, 권한, Validation, Logging, Pagination 규칙</dd></div>
+<div><dt><code>diagrams/</code></dt><dd>Mermaid 기반 전체·업무 영역별 ERD와 확장 가능한 시스템 설계 문서 관리</dd></div>
 </dl>
     </div>
   </div>

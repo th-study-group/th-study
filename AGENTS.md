@@ -514,6 +514,10 @@ DB 변경 여부와 Migration 내용을 설명한다.
 - `README.md`: 개발자가 구조를 이해하고 유지보수할 수 있는 상세한 동작 방식, 설정 위치, 확장 방법, 검증 방법
 - `resources/views/portfolio.blade.php`: 외부 방문자에게 공개할 가치가 있는 기능의 핵심 성과와 기술적 의미를 짧고 이해하기 쉽게 설명하는 브랜딩 내용
 
+기능 개발 또는 의미 있는 개선이 완료되면 `README.md`와
+`resources/views/portfolio.blade.php`의 반영 필요 여부를 반드시 판단한다.
+README에는 유지보수에 필요한 상세 내용을 기록하고, 포트폴리오에는 외부에 보여줄 핵심 성과만 간결하게 기록한다.
+
 문서는 변경 이력을 무조건 뒤에 쌓는 방식으로 관리하지 않는다.
 
 - 기존 설명이 현재 구현과 달라졌으면 해당 항목을 최신 상태로 수정한다.
@@ -531,6 +535,9 @@ DB 변경 여부와 Migration 내용을 설명한다.
 
 Migration으로 데이터베이스 구조를 추가·변경·삭제하는 경우,
 Codex는 Migration 변경과 함께 `agent_rules/database_schema.md`도 갱신한다.
+또한 `diagrams/erd/01-full-erd.md`를 갱신하고,
+변경된 테이블 또는 관계가 포함된 업무 영역별 ERD만 함께 갱신한다.
+관련 없는 업무 영역 ERD는 수정하지 않는다.
 
 다음 항목의 변경은 모두 스키마 문서 갱신 대상이다.
 
@@ -542,5 +549,6 @@ Codex는 Migration 변경과 함께 `agent_rules/database_schema.md`도 갱신�
 - Unique 인덱스 변경
 - 복합 인덱스 변경
 
-Migration과 스키마 문서가 불일치하면 실제 Migration을 기준으로 스키마 문서를 수정한다.
-문서 갱신 후에는 Migration과 스키마 문서의 일치 여부를 함께 검증한다.
+Migration과 스키마 문서 또는 ERD가 불일치하면 실제 Migration의 최종 상태를 기준으로 문서를 수정한다.
+문서 갱신 후에는 Migration, Model·Repository 등 실행 코드, `agent_rules/database_schema.md`,
+전체 ERD 및 영향받은 영역별 ERD의 일치 여부를 함께 검증한다.
