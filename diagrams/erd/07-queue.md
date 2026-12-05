@@ -6,13 +6,13 @@
 ---
 config:
   er:
-    fontSize: 22
-    minEntityWidth: 220
-    entityPadding: 12
-    diagramPadding: 16
+    fontSize: 18
+    minEntityWidth: 190
+    entityPadding: 8
+    diagramPadding: 24
     layoutDirection: TB
-    nodeSpacing: 80
-    rankSpacing: 100
+    nodeSpacing: 36
+    rankSpacing: 72
   useMaxWidth: false
 ---
 erDiagram
