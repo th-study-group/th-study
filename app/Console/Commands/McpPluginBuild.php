@@ -107,7 +107,10 @@ class McpPluginBuild extends Command
     {
         $path = $config['review_directory'] . '/' . $config['name'] . '.json';
         if (!is_file($path)) {
-            $errors[] = 'Review test case file not found: ' . $path;
+            $path = $config['review_directory'] . '/th-study.json';
+        }
+        if (!is_file($path)) {
+            $errors[] = 'Review test case file not found: ' . $config['review_directory'] . '/' . $config['name'] . '.json';
             return null;
         }
         $data = json_decode(preg_replace('/^\xEF\xBB\xBF/', '', File::get($path)), true);
