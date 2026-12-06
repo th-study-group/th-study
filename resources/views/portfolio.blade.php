@@ -822,7 +822,7 @@ sudo systemctl status th-study-queue</code></pre>
               <li><code>/api/mcp/oauth/token</code> 에서 authorization code / refresh token 교환 처리</li>
               <li>OpenAI Apps 심사 기준에 맞춰 OAuth pre-defined 등록과 <code>thstudy-chatgpt</code> client_id 구성</li>
               <li>심사 계정은 별도 <code>mcp_review</code> DB에서 인증·조회하고, 운영 계정은 기존 운영 DB를 사용하도록 JWT <code>rv</code> claim 기반으로 분리</li>
-              <li>ChatGPT 반영 버전 <code>v1.0.0</code> 기준으로 MCP 심사 통과</li>
+              <li>ChatGPT 업로드용 <code>v3.0.0</code> MCP 심사 패키지 준비</li>
               <li><code>mcp_jwt</code> 가드와 전용 미들웨어로 MCP 보호 API 분리</li>
               <li>이메일 인증을 완료하고 <code>api_access_status=approved</code>로 승인된 사용자만 API를 통해 데이터를 조회하도록 이중 접근 제어</li>
               <li>API 승인 시각은 <code>api_access_approved_datetime</code>에 기록해 승인 이력을 관리</li>
@@ -867,7 +867,7 @@ sudo systemctl status th-study-queue</code></pre>
         <div class="fw-bold mb-2">OpenAI Apps 심사 반영 핵심</div>
         <ul class="mb-0" style="margin-left:18px;">
           <li>OpenAI Apps MCP 심사를 통과했고 ChatGPT에 반영 완료되었습니다.</li>
-          <li>현재 공개 버전은 <code>v1.0.0</code> 입니다.</li>
+          <li>OpenAI 업로드용 최신 패키지는 <code>v3.0.0</code> 입니다.</li>
           <li><code>/.well-known/openai-apps-challenge</code> 경로로 도메인 인증을 통과</li>
           <li>MCP는 TH-Study 내부 데이터만 다루며, 개사전 관리 Tool은 관리자 권한으로 생성·수정·삭제·노트 연결을 수행하고 결제나 외부 인터넷 호출은 하지 않음</li>
           <li>심사용 계정은 이메일 인증이 완료된 <code>normal</code> 권한 read-only 계정으로 분리</li>

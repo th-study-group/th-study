@@ -273,7 +273,7 @@ TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP
 
 ### OpenAI MCP 플러그인 ZIP 생성
 
-운영 배포용 ZIP은 현재 서버의 `APP_URL`, MCP OAuth 설정, 심사 테스트 케이스를 바탕으로 생성합니다.
+운영 배포용 ZIP은 현재 서버의 `APP_URL`, MCP OAuth 설정, 심사 테스트 케이스를 바탕으로 생성합니다. OpenAI 등록 패키지의 현재 버전은 `3.0.0`입니다.
 
 ```bash
 php artisan mcp:plugin-build
@@ -294,6 +294,7 @@ OpenAI 업로드용 빌드 전 확인:
 ```dotenv
 APP_URL=https://www.th-study.com
 MCP_PLUGIN_NAME=th-study
+MCP_PLUGIN_VERSION=3.0.0
 MCP_PLUGIN_DISPLAY_NAME=티에이치스터디
 MCP_PLUGIN_DEVELOPER=티에이치스터디
 ```
@@ -303,6 +304,8 @@ MCP_PLUGIN_DEVELOPER=티에이치스터디
 ```bash
 php artisan mcp:plugin-build
 ```
+
+생성된 `storage/app/openai_plugin/th-study.zip`을 OpenAI Plugins 화면에서 기존 `2.0.0` 플러그인의 새 버전으로 업로드합니다. 업로드 후 포털에 `Version 3.0.0`으로 표시되는지 확인합니다.
 
 구현 목적:
 
