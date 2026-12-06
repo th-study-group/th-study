@@ -5,8 +5,17 @@ namespace App\Repositories\Api;
 use App\Models\DogDictionary;
 use Illuminate\Pagination\LengthAwarePaginator;
 
+/**
+ * 개사전 API 레퍼지토리
+ */
 class DogDictionaryRepository
 {
+    /**
+     * 개사전 목록을 검색 조건과 페이지 단위로 조회한다.
+     *
+     * @param array $data 검색 및 페이지네이션 조건
+     * @return LengthAwarePaginator
+     */
     public function paginateDogDictionaries(array $data): LengthAwarePaginator
     {
         return DogDictionary::query()

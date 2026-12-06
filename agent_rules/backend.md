@@ -1,5 +1,12 @@
 # TH-STUDY 백엔드 개발 규칙
 
+## 작업 전 기존 구현 확인
+
+- 새 Route, API, Controller, Service, Repository, Request, Resource를 추가하거나 수정하기 전 요청 용어와 가장 가까운 기존 기능을 검색한다.
+- 영향 범위에 따라 Route → Middleware/인증 → Controller → FormRequest → Service → Repository/Model → Resource/응답 → 로그·예외 흐름을 실제 코드로 확인한다.
+- 프레임워크 기본 관례보다 티에이치스터디의 기존 호출 방식, 컬럼명, 응답 형식, 로그 패턴을 우선한다.
+- 계획이 필요한 작업은 참고한 기존 파일과 재사용할 구현 패턴을 계획에 명시한다.
+
 ## 1. 적용 원칙
 
 - 일반적인 Laravel 관례보다 현재 TH-STUDY의 Migration, Model, Route, Service, Repository 구현을 우선한다.
@@ -72,6 +79,10 @@
 - `PaginationServiceProvider`와 `config/pagination.php`가 full/simple pagination view를 설정한다. 현재 애플리케이션 코드에는 `simplePaginate()` 사용처가 없다.
 
 ## 9. Transaction / Log / Exception
+
+- 기존 공통 로그와 기능별 로그를 대체하거나 생략하지 않는다. 입력 진입, 성공, 검증 실패, 권한 거부, 예외 및 데이터 변경 이력을 작업 특성에 맞게 기록한다.
+- 예외 처리는 가까운 기존 기능의 응답 형식과 상태 코드를 따른다. 단순히 `try/catch`를 추가해 원래 오류와 로그를 숨기지 않는다.
+- 다건 변경, 중복 방지, 연결 변경 또는 여러 테이블을 함께 갱신하는 작업은 기존 트랜잭션 패턴과 작업 이력 저장 여부를 확인한다.
 
 - 등록·수정·삭제처럼 여러 DB 변경, 감사 정보, 태그/매핑, 이력이 함께 발생하는 Service 작업은 `DB::transaction()`을 사용한다.
 - 트랜잭션 이후에만 수행해야 하는 파일 삭제는 `DB::afterCommit()`을 사용한다.

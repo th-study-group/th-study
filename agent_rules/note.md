@@ -14,7 +14,7 @@
 - 노트 작성에 필요한 주요 키: group, category, topic.
 - 노트 작성 시 해시태그를 최대 10개까지 등록(노트-태그 다대다).
 - 노트의 작성/수정/삭제/조회는 모두 히스토리 기록(기존 게시판 이력과 유사).
-- 게시판 규칙은 `/Users/developerkimtakgu/th-study/skill/게시판.md` 파일의 구조·패턴을 따른다.
+- 게시판 규칙은 `agent_rules/board.md` 파일의 구조·패턴을 따른다.
 
 ---
 

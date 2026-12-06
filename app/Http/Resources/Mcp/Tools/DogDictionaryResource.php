@@ -5,8 +5,17 @@ namespace App\Http\Resources\Mcp\Tools;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * 개사전 MCP API 응답 리소스
+ */
 class DogDictionaryResource extends JsonResource
 {
+    /**
+     * 개사전 정보를 MCP API 응답 배열로 변환한다.
+     *
+     * @param Request $request 현재 요청
+     * @return array<string, mixed>
+     */
     public function toArray(Request $request): array
     {
         return [

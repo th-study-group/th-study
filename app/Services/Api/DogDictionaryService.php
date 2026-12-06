@@ -13,12 +13,25 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * 개사전 MCP API 서비스
+ *
+ * 개사전 CRUD, Note 연결, 작업 이력 및 페이지 조회를 처리한다.
+ */
 class DogDictionaryService
 {
+    /**
+     * 개사전 서비스를 생성한다.
+     */
     public function __construct(
         private readonly DogDictionaryRepository $dogDictionaryRepository
     ) {}
 
+    /**
+     * 개사전 목록을 페이지 단위로 조회한다.
+     *
+     * @param array $data 검색 및 페이지네이션 조건
+     */
     public function search(array $data): LengthAwarePaginator
     {
         $dictionaries = $this->dogDictionaryRepository->paginateDogDictionaries($data);
@@ -38,6 +51,12 @@ class DogDictionaryService
         return $dictionaries;
     }
 
+    /**
+     * 개사전 항목을 등록하거나 삭제된 항목을 복구한다.
+     *
+     * @param array $data 개사전 정보 및 작업 메타데이터
+     * @param string $agentName 이력에 기록할 AI 에이전트명
+     */
     public function create(array $data, string $agentName): DogDictionary
     {
         return DB::transaction(function () use ($data, $agentName) {
@@ -82,6 +101,12 @@ class DogDictionaryService
         });
     }
 
+    /**
+     * 여러 개사전 항목을 하나의 트랜잭션으로 등록하거나 복구한다.
+     *
+     * @param array $data 등록 항목 및 작업 메타데이터
+     * @param string $agentName 이력에 기록할 AI 에이전트명
+     */
     public function bulkCreate(array $data, string $agentName): array
     {
         return DB::transaction(function () use ($data, $agentName) {
@@ -124,6 +149,12 @@ class DogDictionaryService
         });
     }
 
+    /**
+     * 기존 개사전 항목을 수정한다.
+     *
+     * @param array $data 개사전 IDX, 수정 정보 및 작업 메타데이터
+     * @param string $agentName 이력에 기록할 AI 에이전트명
+     */
     public function update(array $data, string $agentName): DogDictionary
     {
         return DB::transaction(function () use ($data, $agentName) {
@@ -145,6 +176,12 @@ class DogDictionaryService
         });
     }
 
+    /**
+     * 개사전 항목을 소프트 삭제하고 작업 이력을 기록한다.
+     *
+     * @param array $data 개사전 IDX 및 작업 메타데이터
+     * @param string $agentName 이력에 기록할 AI 에이전트명
+     */
     public function delete(array $data, string $agentName): void
     {
         DB::transaction(function () use ($data, $agentName) {
@@ -161,6 +198,13 @@ class DogDictionaryService
         });
     }
 
+    /**
+     * 개사전 항목과 활성 Note를 연결하거나 연결 해제한다.
+     *
+     * @param array $data 개사전 IDX, Note IDX 및 작업 메타데이터
+     * @param string $agentName 이력에 기록할 AI 에이전트명
+     * @param bool $unlink 기존 연결을 해제할지 여부
+     */
     public function link(array $data, string $agentName, bool $unlink = false): void
     {
         DB::transaction(function () use ($data, $agentName, $unlink) {
@@ -183,6 +227,11 @@ class DogDictionaryService
         });
     }
 
+    /**
+     * 개사전 항목의 AI 작업 이력을 페이지 단위로 조회한다.
+     *
+     * @param array $data 선택적 개사전 IDX 및 페이지네이션 조건
+     */
     public function histories(array $data): LengthAwarePaginator
     {
         $histories = AiAgentJobHistory::query()
@@ -208,6 +257,11 @@ class DogDictionaryService
         return $histories;
     }
 
+    /**
+     * 개사전 항목에 연결된 활성 Note 목록을 조회한다.
+     *
+     * @param array $data 개사전 IDX 및 페이지네이션 조건
+     */
     public function notes(array $data): LengthAwarePaginator
     {
         return DogDictionary::findOrFail($data['idx'])
@@ -217,6 +271,11 @@ class DogDictionaryService
             ->paginate($data['per_page'] ?? 20);
     }
 
+    /**
+     * 활성 Note에 연결된 개사전 항목 목록을 조회한다.
+     *
+     * @param array $data Note IDX 및 페이지네이션 조건
+     */
     public function dictionariesByNote(array $data): LengthAwarePaginator
     {
         return Note::where('use_flag', 1)
@@ -226,21 +285,33 @@ class DogDictionaryService
             ->paginate($data['per_page'] ?? 20);
     }
 
+    /**
+     * 개사전 저장에 허용된 모델 속성만 추출한다.
+     */
     private function attributes(array $data): array
     {
         return array_intersect_key($data, array_flip(['term', 'meaning', 'category', 'comment']));
     }
 
+    /**
+     * 개사전과 Note 연결 정보의 저장 배열을 생성한다.
+     */
     private function map(int $dictionaryIdx, int $noteIdx): array
     {
         return ['dog_dictionary_idx' => $dictionaryIdx, 'note_idx' => $noteIdx];
     }
 
+    /**
+     * 행 잠금을 유지하면서 활성 또는 소프트 삭제된 항목을 조회한다.
+     */
     private function findOrFailDeletedOrActive(string $term): ?DogDictionary
     {
         return DogDictionary::withTrashed()->where('term', $term)->lockForUpdate()->first();
     }
 
+    /**
+     * 공통 AI 작업 이력 테이블에 개사전 작업을 저장한다.
+     */
     private function history(string $type, array $ids, ?string $agent, mixed $before, mixed $after, ?string $reason): void
     {
         AiAgentJobHistory::create([

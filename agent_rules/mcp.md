@@ -1,5 +1,12 @@
 # MCP 개발 규칙
 
+## 작업 전 실제 실행 흐름 확인
+
+- MCP 작업은 관련 규칙 확인만으로 완료할 수 없다. 가장 가까운 기존 Tool의 실제 파일과 호출 흐름을 확인한다.
+- 기본 확인 순서는 `mcp/tools/*.json` → `mcp/tool.json` 및 `ToolRunner` → `routes/api/mcp.php` → Middleware/인증 → Controller → FormRequest → Service → Repository/Model → Resource/응답 → 로그·예외 처리다.
+- 조회 Tool은 조회 조건·정렬·페이지네이션을, 변경 Tool은 권한·Validation·중복 방지·트랜잭션·작업 이력·실패 시 무결성을 추가로 대조한다.
+- 계획이 필요한 작업은 참고한 기존 Tool과 소스 파일, 재사용할 패턴, 실제 API와 Schema의 차이 여부를 계획에 명시한다.
+
 ## 1. 목적
 
 이 문서는 TH-STUDY의 MCP Tool, MCP API 및 관련 기능을 개발하거나 수정할 때 적용하는 공통 규칙이다.
@@ -55,6 +62,8 @@ MCP 관련 작업에서는 작업 계획을 작성하기 전에 다음을 확인
 - Validation
 - Logging
 - Pagination
+
+- MCP API 전용 로그와 Controller/Service의 기능 로그는 서로 대체하지 않는다. 요청 진입·Tool dispatch·권한 거부·Validation 실패·성공·예외 및 변경 이력의 기존 기록 방식을 유지한다.
 
 기존 패턴과 다른 구조가 필요한 경우 임의로 변경하지 않고 작업 계획에 이유를 명시한다.
 
@@ -453,6 +462,20 @@ Tool Schema 작성 시 다음 원칙을 따른다.
 9. 기존 MCP 응답 구조와 인증 구조를 유지한다.
 10. Schema와 Backend 구현이 서로 다른 상태로 남지 않도록 한다.
 
+## 20.1 조회 Tool과 변경 Tool
+
+- 조회 Tool에는 실제 Repository가 지원하는 검색 조건과 필요한 경우에만 페이지네이션을 노출한다. 단건 조회·변경·연결 작업에 불필요한 `page`·`per_page`를 추가하지 않는다.
+- 등록·수정·삭제·연결 Tool은 조회 Tool과 구분되는 이름, description, `annotations`를 사용한다. `readOnlyHint`와 `destructiveHint`는 실제 동작과 일치해야 한다.
+- 변경 입력은 실제 FormRequest의 필수값·허용값·최대 길이·배열 구조와 일치해야 한다. Schema에만 존재하는 필드나 Backend에서 처리하지 않는 조건을 노출하지 않는다.
+- 다건 처리는 기존 구현의 최대 건수, 중복 처리 방식, 전체 성공/전체 Rollback 여부를 확인하고 description과 테스트에 명시한다.
+- 변경 결과에는 실제 Resource/응답 구조만 정의한다. 작업 이력은 공통 AI 작업 이력으로 임의 대체하지 않으며 기존 MCP API 로그도 유지한다.
+
+## 20.2 Schema 필드 정합성
+
+- `annotations`, `inputSchema`, `outputSchema`, `x-meta`는 Tool JSON의 실제 구조와 Backend 응답을 함께 확인한다.
+- `x-meta`의 `domain`, `keywords`, `comment`, `fieldLabels`, 관련 Tool 흐름은 실제 Tool의 목적과 일치하게 작성한다.
+- Tool JSON을 수정하면 `mcp/tool.json`의 로딩 목록, Route 이름·URL·Method, 권한 levels, 자연어 요청 예시를 함께 대조한다.
+
 
 # MCP 심사 DB 분기
 
@@ -497,6 +520,10 @@ MCP Tool 변경 후 가능한 범위에서 다음을 검증한다.
 9. 페이지네이션
 10. Response 구조
 11. 자연어 요청에 대응하는 Tool 입력 예시
+
+12. 변경 Tool의 권한 거부·필수값 누락·중복·부분 실패·트랜잭션 Rollback·작업 이력
+13. MCP 전용 로그와 기능 Service 로그의 기록 여부
+14. 심사 DB와 일반 DB의 인증·Tool 조회 분리
 
 Schema만 수정하고 실제 Backend 동작과 맞는지 확인하지 않은 상태로 완료 처리하지 않는다.
 
