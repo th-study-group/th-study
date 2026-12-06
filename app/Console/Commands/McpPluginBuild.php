@@ -137,6 +137,15 @@ class McpPluginBuild extends Command
 
     private function mcpJson(array $config): array
     {
-        return ['mcpServers' => [$config['name'] => ['type' => 'http', 'url' => $config['mcp_url'], 'extensions' => ['com.openai' => ['auth' => ['type' => 'oauth', 'client' => ['mode' => 'provided', 'clientId' => $config['oauth']['client_id'], 'tokenEndpointAuthMethod' => $config['oauth']['token_endpoint_auth_method']], 'authorizationUrl' => $config['oauth']['authorization_url'], 'tokenUrl' => $config['oauth']['token_url']]]]]]];
+        // 기존 플러그인 앱이 MCP 인증 설정을 관리하므로
+        // ZIP에는 별도의 인증 덮어쓰기 설정을 포함하지 않는다.
+        return [
+            'mcpServers' => [
+                $config['name'] => [
+                    'type' => 'http',
+                    'url' => $config['mcp_url'],
+                ],
+            ],
+        ];
     }
 }

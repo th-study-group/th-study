@@ -279,7 +279,7 @@ TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP
 php artisan mcp:plugin-build
 ```
 
-로컬 HTTP 환경에서만 확인할 때는 `--allow-http`를 사용할 수 있으며, 실제 업로드 전에는 `.env`의 `APP_URL`을 HTTPS 운영 주소로 설정한 뒤 다시 생성합니다. 결과는 `storage/app/openai_plugin/{plugin-name}.zip`이며 `.codex-plugin/plugin.json`, `.mcp.json`, `assets/logo.png`를 포함합니다.
+로컬 HTTP 환경에서만 확인할 때는 `--allow-http`를 사용할 수 있으며, 실제 업로드 전에는 `.env`의 `APP_URL`을 HTTPS 운영 주소로 설정한 뒤 다시 생성합니다. 결과는 `storage/app/openai_plugin/{plugin-name}.zip`이며 `.codex-plugin/plugin.json`, `.mcp.json`, `assets/logo.png`를 포함합니다. 기존 플러그인 앱이 MCP 인증을 관리하는 경우 `.mcp.json`에는 서버 URL만 넣고 `auth` 설정을 중복으로 포함하지 않습니다.
 
 플러그인 메타데이터는 `config/mcp_plugin.php`에서 관리합니다. `name`은 OpenAI에 등록된 Package name인 `th-study`를 유지하고, `display_name`과 `developer`는 사용자에게 표시되는 브랜드명인 `티에이치스터디`를 사용합니다. 표시 이름에 `MCP`를 붙이면 OpenAI 플러그인 심사에서 이름 수정이 요구될 수 있습니다. 필요하면 `MCP_PLUGIN_NAME`, `MCP_PLUGIN_DISPLAY_NAME`, `MCP_PLUGIN_DEVELOPER`, `MCP_PLUGIN_VERSION` 환경변수로 기본값을 덮어쓸 수 있습니다.
 
@@ -305,7 +305,7 @@ MCP_PLUGIN_DEVELOPER=티에이치스터디
 php artisan mcp:plugin-build
 ```
 
-생성된 `storage/app/openai_plugin/th-study.zip`을 OpenAI Plugins 화면에서 기존 `2.0.0` 플러그인의 새 버전으로 업로드합니다. 업로드 후 포털에 `Version 3.0.0`으로 표시되는지 확인합니다.
+생성된 `storage/app/openai_plugin/th-study.zip`을 OpenAI Plugins 화면에서 기존 `2.0.0` 플러그인의 새 버전으로 업로드합니다. 기존 앱 인증이 설정된 플러그인을 갱신할 때는 ZIP의 `.mcp.json`에 별도 `auth` 덮어쓰기가 없는지 먼저 확인합니다. 업로드 후 포털에 `Version 3.0.0`으로 표시되는지 확인합니다.
 
 구현 목적:
 
