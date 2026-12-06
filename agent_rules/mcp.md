@@ -454,6 +454,15 @@ Tool Schema 작성 시 다음 원칙을 따른다.
 10. Schema와 Backend 구현이 서로 다른 상태로 남지 않도록 한다.
 
 
+# MCP 심사 DB 분기
+
+- `MCP_REVIEW_EMAILS`에 등록된 계정은 OAuth/JWT 로그인 시 `mcp_review` 연결에서 인증한다.
+- 심사 토큰에는 `rv` claim을 넣고, `McpJwtAuthenticate`에서 해당 요청만 심사 DB 사용자로 복원한다.
+- 일반 토큰은 기본 `DB_*` 연결을 사용하며, 요청 전체의 기본 DB 연결을 변경하지 않는다.
+- 심사 DB 연결은 `MCP_REVIEW_DB_HOST`, `MCP_REVIEW_DB_PORT`, `MCP_REVIEW_DB_DATABASE`, `MCP_REVIEW_DB_USERNAME`, `MCP_REVIEW_DB_PASSWORD`로 관리한다.
+- 심사 DB는 운영 데이터와 분리된 읽기 전용 환경으로 구성하고, 실제 비밀번호와 운영 계정 정보는 코드·문서·Git에 기록하지 않는다.
+- 심사 DB 분기 변경 시 일반 계정과 심사 계정의 OAuth, JWT refresh, MCP Tool 조회를 각각 검증한다.
+
 # 21. MCP 작업 계획
 
 MCP 관련 작업 계획에는 일반 작업 계획 외에 다음 내용을 포함한다.

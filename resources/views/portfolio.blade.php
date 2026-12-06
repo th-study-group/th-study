@@ -821,6 +821,7 @@ sudo systemctl status th-study-queue</code></pre>
               <li><code>/mcp/oauth/authorize</code> 에서 MCP 로그인 화면 제공</li>
               <li><code>/api/mcp/oauth/token</code> 에서 authorization code / refresh token 교환 처리</li>
               <li>OpenAI Apps 심사 기준에 맞춰 OAuth pre-defined 등록과 <code>thstudy-chatgpt</code> client_id 구성</li>
+              <li>심사 계정은 별도 <code>mcp_review</code> DB에서 인증·조회하고, 운영 계정은 기존 운영 DB를 사용하도록 JWT <code>rv</code> claim 기반으로 분리</li>
               <li>ChatGPT 반영 버전 <code>v1.0.0</code> 기준으로 MCP 심사 통과</li>
               <li><code>mcp_jwt</code> 가드와 전용 미들웨어로 MCP 보호 API 분리</li>
               <li>이메일 인증을 완료하고 <code>api_access_status=approved</code>로 승인된 사용자만 API를 통해 데이터를 조회하도록 이중 접근 제어</li>
@@ -860,7 +861,7 @@ sudo systemctl status th-study-queue</code></pre>
 <div><dt>MCP 메서드</dt><dd><code>McpApiController</code>에서 <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>을 JSON-RPC 형식으로 응답하고, tool 정의는 공통 로더를 통해 도메인별 JSON에서 조회합니다.</dd></div>
 <div><dt>툴 라우팅</dt><dd><code>ToolRunner</code>가 <code>mcp/tool.json</code>의 도메인 파일 목록을 통합 로딩하고 로그인 계정의 <code>user.level</code>이 tool의 <code>levels</code>에 포함되는지 확인한 뒤, 허용된 경우에만 내부 서브 요청으로 개별 Laravel 컨트롤러/서비스에 연결합니다.</dd></div>
 <div><dt>현재 tool 구성</dt><dd>노트 계열 5개 tool(<code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>)은 <code>normal</code>, <code>admin</code> 계정에서 조회 가능하고, <code>user_search</code>, <code>access_log_search</code>, <code>bot_access_log_search</code>, <code>conversion_log_search</code>, <code>daily_page_stat_search</code>는 개인정보 또는 식별 가능 정보가 포함될 수 있어 <code>admin</code> 전용으로 분리했습니다.</dd></div>
-<div><dt>심사 대응 포인트</dt><dd>모든 MCP tool에 <code>readOnlyHint=true</code>, <code>openWorldHint=false</code>, <code>destructiveHint=false</code>를 적용했고, 도메인 인증과 심사용 read-only 계정도 별도로 준비했습니다.</dd></div>
+<div><dt>심사 대응 포인트</dt><dd>모든 MCP tool에 <code>readOnlyHint=true</code>, <code>openWorldHint=false</code>, <code>destructiveHint=false</code>를 적용했고, 운영 데이터와 분리된 심사 DB·read-only 계정으로 안전한 검증 환경을 구성했습니다.</dd></div>
 </dl>
       <div class="p-3 border rounded-4 mt-4">
         <div class="fw-bold mb-2">OpenAI Apps 심사 반영 핵심</div>

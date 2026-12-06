@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\Mcp\McpReview;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -48,7 +49,22 @@ class McpJwtAuthenticate
                 ], 401);
             }
 
-            $user = JWTAuth::setToken($token)->authenticate();
+            $payload = JWTAuth::setToken($token)->getPayload();
+            $isReview = (bool) $payload->get(McpReview::CLAIM);
+
+            if ($isReview) {
+                if (!McpReview::enabled()) {
+                    return response()->json(['error' => 'review_disabled'], 401);
+                }
+
+                $user = McpReview::findUser($payload->get('sub'));
+                if ($user) {
+                    Auth::guard('mcp_jwt')->setUser($user);
+                    $request->attributes->set(McpReview::REQUEST_ATTRIBUTE, true);
+                }
+            } else {
+                $user = JWTAuth::setToken($token)->authenticate();
+            }
 
             if (!$user || !$user->canAccessMcp()) {
                 Log::channel('mcp')->warning('MCP forbidden user', [

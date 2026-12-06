@@ -7,6 +7,7 @@ use App\Http\Requests\Mcp\McpJwtLoginRequest;
 use App\Http\Requests\Mcp\McpJwtRefreshRequest;
 use App\Models\User;
 use App\Services\Api\UserService;
+use App\Services\Mcp\McpReview;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -35,9 +36,10 @@ class McpJwtAuthController extends Controller
             'email' => $validated['email'],
         ]);
 
-        $candidateUser = $this->userService->findVerifiedByEmail(
-            $validated['email']
-        );
+        $isReview = McpReview::isReviewEmail($validated['email']);
+        $candidateUser = $isReview
+            ? McpReview::findUserByEmail($validated['email'])
+            : $this->userService->findVerifiedByEmail($validated['email']);
 
         if (!$candidateUser) {
             $this->userService->recordLoginAttempt(
@@ -54,18 +56,17 @@ class McpJwtAuthController extends Controller
             ], 403);
         }
 
-        $credentials = [
-            'email' => $validated['email'],
-            'password' => $validated['password'],
-        ];
-
         /** @var \PHPOpenSourceSaver\JWTAuth\JWTGuard $guard */
         $guard = Auth::guard('mcp_jwt');
-        $accessToken = $guard
-            ->claims([
-                'token_type' => 'access',
-            ])
-            ->attempt($credentials);
+        $reviewUser = $isReview ? McpReview::findUserByEmail($validated['email']) : null;
+        $accessToken = $isReview
+            ? (($reviewUser && password_verify($validated['password'], (string) $reviewUser->getAuthPassword()))
+                ? $guard->claims(['token_type' => 'access', McpReview::CLAIM => true])->fromUser($reviewUser)
+                : false)
+            : $guard->claims(['token_type' => 'access'])->attempt([
+                'email' => $validated['email'],
+                'password' => $validated['password'],
+            ]);
 
         if (!$accessToken) {
             $this->userService->recordLoginAttempt(
@@ -87,7 +88,7 @@ class McpJwtAuthController extends Controller
         }
 
         /** @var \App\Models\User|null $user */
-        $user = Auth::guard('mcp_jwt')->user();
+        $user = $isReview ? $reviewUser : Auth::guard('mcp_jwt')->user();
 
         if (!$user || !$user->canAccessMcp()) {
             $this->userService->recordLoginAttempt(
@@ -111,9 +112,13 @@ class McpJwtAuthController extends Controller
 
         JWTAuth::factory()->setTTL((int) config('jwt.refresh_ttl', 20160));
 
-        $refreshToken = JWTAuth::claims([
+        $refreshClaims = [
             'token_type' => 'refresh',
-        ])->fromUser($user);
+        ];
+        if ($isReview) {
+            $refreshClaims[McpReview::CLAIM] = true;
+        }
+        $refreshToken = JWTAuth::claims($refreshClaims)->fromUser($user);
 
         JWTAuth::factory()->setTTL((int) config('jwt.ttl', 30));
 
@@ -164,7 +169,10 @@ class McpJwtAuthController extends Controller
                 ], 401);
             }
 
-            $user = JWTAuth::setToken($refreshToken)->authenticate();
+            $isReview = (bool) $payload->get(McpReview::CLAIM);
+            $user = $isReview
+                ? McpReview::findUser($payload->get('sub'))
+                : JWTAuth::setToken($refreshToken)->authenticate();
 
             if (!$user || !$user->canAccessMcp()) {
                 Log::channel('mcp')->warning('MCP direct JWT refresh blocked', [
@@ -179,9 +187,13 @@ class McpJwtAuthController extends Controller
 
             JWTAuth::factory()->setTTL((int) config('jwt.ttl', 30));
 
-            $newAccessToken = JWTAuth::claims([
+            $claims = [
                 'token_type' => 'access',
-            ])->fromUser($user);
+            ];
+            if ($isReview) {
+                $claims[McpReview::CLAIM] = true;
+            }
+            $newAccessToken = JWTAuth::claims($claims)->fromUser($user);
 
             Log::channel('mcp')->info('MCP direct JWT refreshed', [
                 'user_id' => $user->getAuthIdentifier(),

@@ -63,6 +63,25 @@ return [
             ]) : [],
         ],
 
+        'mcp_review' => [
+            'driver' => 'mysql',
+            'host' => env('MCP_REVIEW_DB_HOST', '127.0.0.1'),
+            'port' => env('MCP_REVIEW_DB_PORT', '3306'),
+            'database' => env('MCP_REVIEW_DB_DATABASE', ''),
+            'username' => env('MCP_REVIEW_DB_USERNAME', ''),
+            'password' => env('MCP_REVIEW_DB_PASSWORD', ''),
+            'unix_socket' => env('MCP_REVIEW_DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => 'th_',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DATABASE_URL'),

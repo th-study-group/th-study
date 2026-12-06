@@ -64,6 +64,6 @@ Route::get('/.well-known/oauth-authorization-server', function () {
 });
 
 Route::get('/.well-known/openai-apps-challenge', function () {
-    return response('GvRAFJ71Z9aJCH3rV_6OPN2XUB7JgAvhkscbjDvbMWk', 200)
+    return response((string) config('mcp_plugin.domain_verification_token'), 200)
         ->header('Content-Type', 'text/plain');
 });

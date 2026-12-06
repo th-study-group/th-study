@@ -23,6 +23,7 @@ return [
     'default_icon' => 'favicon/th_favicon_and_256.png',
     'review_directory' => resource_path('openai_plugin/review'),
     'resource_uri' => 'ui://' . strtolower($appName) . '/info',
+    'domain_verification_token' => env('OPENAI_APPS_CHALLENGE_TOKEN'),
 
     'oauth' => [
         'client_mode' => 'provided',

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Mcp\McpLoginRequest;
 use App\Models\User;
 use App\Services\Api\UserService;
+use App\Services\Mcp\McpReview;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -110,10 +111,16 @@ class McpOAuthController extends Controller
                 ]);
         }
 
-        $mcpToken = $mcpGuard->attempt([
-            'email' => $validated['email'],
-            'password' => $validated['password'],
-        ]);
+        $isReview = McpReview::isReviewEmail($validated['email']);
+        $user = $isReview
+            ? McpReview::findUserByEmail($validated['email'])
+            : null;
+        $mcpToken = $isReview
+            ? ($user && password_verify($validated['password'], (string) $user->getAuthPassword()))
+            : $mcpGuard->attempt([
+                'email' => $validated['email'],
+                'password' => $validated['password'],
+            ]);
 
         if (!$mcpToken) {
             $this->userService->recordLoginAttempt(
@@ -137,7 +144,7 @@ class McpOAuthController extends Controller
                 ]);
         }
 
-        $user = $mcpGuard->user();
+        $user = $isReview ? $user : $mcpGuard->user();
 
         if (!$user instanceof User) {
             $this->userService->recordLoginAttempt(
@@ -203,6 +210,7 @@ class McpOAuthController extends Controller
                 'redirect_uri' => $validated['redirect_uri'],
                 'code_challenge' => $validated['code_challenge'] ?? null,
                 'code_challenge_method' => $validated['code_challenge_method'] ?? null,
+                'review' => $isReview,
             ],
             now()->addMinutes((int) config('mcp.oauth.code_ttl', 5))
         );
@@ -281,7 +289,10 @@ class McpOAuthController extends Controller
             return $this->jsonOAuthError('invalid_grant', 400);
         }
 
-        $user = User::find($codeData['user_id'] ?? null);
+        $isReview = (bool) ($codeData['review'] ?? false);
+        $user = $isReview
+            ? McpReview::findUser($codeData['user_id'] ?? null)
+            : User::find($codeData['user_id'] ?? null);
 
         if (!$user || !$user->canAccessMcp()) {
             Log::channel('mcp')->warning('MCP OAuth token access denied', [
@@ -293,15 +304,23 @@ class McpOAuthController extends Controller
 
         JWTAuth::factory()->setTTL((int) config('jwt.ttl', 30));
 
-        $accessToken = JWTAuth::claims([
+        $claims = [
             'token_type' => 'access',
-        ])->fromUser($user);
+        ];
+        if ($isReview) {
+            $claims[McpReview::CLAIM] = true;
+        }
+        $accessToken = JWTAuth::claims($claims)->fromUser($user);
 
         JWTAuth::factory()->setTTL((int) config('jwt.refresh_ttl', 20160));
 
-        $refreshToken = JWTAuth::claims([
+        $refreshClaims = [
             'token_type' => 'refresh',
-        ])->fromUser($user);
+        ];
+        if ($isReview) {
+            $refreshClaims[McpReview::CLAIM] = true;
+        }
+        $refreshToken = JWTAuth::claims($refreshClaims)->fromUser($user);
 
         JWTAuth::factory()->setTTL((int) config('jwt.ttl', 30));
 
@@ -338,7 +357,10 @@ class McpOAuthController extends Controller
                 return $this->jsonOAuthError('invalid_grant', 401);
             }
 
-            $user = JWTAuth::setToken($refreshToken)->authenticate();
+            $isReview = (bool) $payload->get(McpReview::CLAIM);
+            $user = $isReview
+                ? McpReview::findUser($payload->get('sub'))
+                : JWTAuth::setToken($refreshToken)->authenticate();
 
             if (!$user || !$user->canAccessMcp()) {
                 Log::channel('mcp')->warning('MCP OAuth refresh access denied', [
@@ -350,9 +372,13 @@ class McpOAuthController extends Controller
 
             JWTAuth::factory()->setTTL((int) config('jwt.ttl', 30));
 
-            $accessToken = JWTAuth::claims([
+            $claims = [
                 'token_type' => 'access',
-            ])->fromUser($user);
+            ];
+            if ($isReview) {
+                $claims[McpReview::CLAIM] = true;
+            }
+            $accessToken = JWTAuth::claims($claims)->fromUser($user);
 
             Log::channel('mcp')->info('MCP OAuth access token refreshed', [
                 'user_id' => $user->getKey(),
