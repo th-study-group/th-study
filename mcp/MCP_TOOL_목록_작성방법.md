@@ -1,5 +1,9 @@
 # MCP Tool 작성 가이드
 
+## 파일 구성
+
+`mcp/tool.json`은 공통 설정과 도메인별 Tool 파일 경로만 관리합니다. 실제 Tool 정의는 `mcp/tools/notes.json`, `mcp/tools/users.json`, `mcp/tools/traffic.json`처럼 업무 도메인별 배열 파일에 작성합니다. 새 도메인을 추가할 때는 파일을 만든 뒤 `tool_files`에 경로를 등록합니다.
+
 ## 목적
 
 MCP Tool은 GPT가 자연어를 API 요청 JSON으로 변환하여 호출하는 구조입니다.

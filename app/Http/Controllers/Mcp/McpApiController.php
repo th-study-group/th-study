@@ -55,45 +55,17 @@ class McpApiController extends Controller
                 ]);
             
             case 'tools/list':
-                $toolPath = config('mcp.tool_path');
+                $tools = $runner->listTools();
 
-                if (!$toolPath || !file_exists($toolPath)) {
-                    Log::channel('mcp')->warning('MCP tools/list file missing', [
-                        'tool_path' => $toolPath,
-                    ]);
-
+                if (!$tools) {
                     return response()->json([
                         'jsonrpc' => '2.0',
                         'id' => $id,
                         'error' => [
                             'code' => -32000,
-                            'message' => 'Tool file not found',
+                            'message' => 'Tool file not found or invalid',
                         ],
                     ]);
-                }
-
-                $tools = json_decode(
-                    file_get_contents($toolPath),
-                    true
-                );
-
-                if (!is_array($tools)) {
-                    Log::channel('mcp')->warning('MCP tools/list invalid json', [
-                        'tool_path' => $toolPath,
-                    ]);
-
-                    return response()->json([
-                        'jsonrpc' => '2.0',
-                        'id' => $id,
-                        'error' => [
-                            'code' => -32000,
-                            'message' => 'Invalid tool file',
-                        ],
-                    ]);
-                }
-
-                if (isset($tools['tools']) && is_array($tools['tools'])) {
-                    $tools = $tools['tools'];
                 }
 
                 Log::channel('mcp')->info('MCP tools/list completed', [

@@ -265,12 +265,22 @@ MCP의 개별 조회 도구 10종은 컨트롤러 OpenAPI 속성으로 문서화
 
 TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP(Model Context Protocol)용 인증 흐름과 툴 호출 구조를 별도로 정리했습니다.
 
+### OpenAI MCP 플러그인 ZIP 생성
+
+운영 배포용 ZIP은 현재 서버의 `APP_URL`, MCP OAuth 설정, 심사 테스트 케이스를 바탕으로 생성합니다.
+
+```bash
+php artisan mcp:plugin-build
+```
+
+로컬 HTTP 환경에서만 확인할 때는 `--allow-http`를 사용할 수 있으며, 실제 업로드 전에는 HTTPS 운영 URL로 다시 생성합니다. 결과는 `storage/app/openai_plugin/{plugin-name}.zip`이며 `.codex-plugin/plugin.json`, `.mcp.json`, `assets/logo.png`를 포함합니다.
+
 구현 목적:
 
 - 기존 웹 서비스 로그인 흐름과 분리된 MCP 전용 인증 경로 제공
 - OAuth authorization code + JWT access/refresh token 조합으로 보호 리소스 접근 구성
 - 노트/사용자 데이터를 MCP tool 형태로 노출해 AI 클라이언트가 구조적으로 조회 가능하도록 정리
-- 툴 정의 파일(`mcp/tool.json`) 기준으로 `tools/list`, `tools/call`을 처리하는 구조 확보
+- 공통 설정과 도메인별 파일 목록은 `mcp/tool.json`에서 관리하고, 실제 Tool 정의는 `mcp/tools/*.json`으로 분리
 
 핵심 구성:
 
@@ -309,7 +319,7 @@ TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP
 툴 처리 방식:
 
 - `McpApiController`는 `initialize`, `tools/list`, `tools/call` 메서드를 JSON-RPC 형식으로 처리
-- `tools/list`와 `tools/call`은 모두 `mcp/tool.json` 정의를 기준으로 동작하며, 각 tool은 `levels` 필드로 허용 계정 레벨을 명시
+- `tools/list`와 `tools/call`은 `ToolRunner`의 통합 로더를 사용하며, 각 tool은 `levels` 필드로 허용 계정 레벨을 명시
 - `ToolRunner`는 tool 이름으로 정의를 찾은 뒤 로그인 계정의 `user.level`이 `levels`에 포함되는지 확인하고, 허용된 경우에만 내부 서브 요청으로 실제 Laravel 라우트에 전달
 - 이 구조 덕분에 MCP 진입점과 실제 비즈니스 로직을 분리하면서도 기존 컨트롤러/서비스 계층을 재사용 가능
 
@@ -348,7 +358,7 @@ TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP
 
 공통 포인트:
 
-- 모든 tool 정의는 `mcp/tool.json`에서 관리하고 `url`, `method`, `levels`, `inputSchema`, `outputSchema`를 함께 선언
+- 공통 설정과 파일 목록은 `mcp/tool.json`, 개별 tool 정의는 `mcp/tools/notes.json`, `mcp/tools/users.json`, `mcp/tools/traffic.json`에서 관리
 - 노트 계열 tool은 공통 pagination 응답(`current_page`, `per_page`, `total`, `last_page`, `has_more`, `next_page`)을 사용
 - 트래픽 분석 tool인 `access_log_search`, `bot_access_log_search`, `conversion_log_search`, `daily_page_stat_search`는 모두 관리자 전용으로 분리하고, 사람 유입/봇 유입/전환 로그/일별 집계를 각각 조회할 수 있게 구성
 - 실제 실행은 각 MCP 전용 컨트롤러와 `app/Services/Mcp/Tools/*Service.php` 계층으로 분리해 기존 Laravel 구조 안에서 재사용
@@ -357,7 +367,7 @@ TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP
 
 - MCP 관련 로그는 별도 `mcp` 로그 채널로 분리
 - OAuth client 정보와 code TTL은 `config/mcp.php` + `.env`에서 관리
-- MCP 툴을 늘릴 때는 `mcp/tool.json` 정의에 `levels`까지 함께 선언하고, 개별 라우트, 서비스 로직을 같은 패턴으로 추가하면 됨
+- MCP 툴을 늘릴 때는 해당 도메인 파일에 정의를 추가하고 `levels`까지 선언하며, 새 도메인은 `mcp/tool.json`의 `tool_files`에 등록
 - 현재는 노트/사용자 조회에 더해 관리자용 사람 유입 로그, 봇 유입 로그, 전환 로그, 일별 유입/전환 통계까지 MCP tool 세트를 확장해 두었고, 같은 방식으로 다른 내부 데이터 도구도 계속 추가할 수 있게 설계
 
 OpenAI Apps 심사 반영 핵심:
@@ -428,7 +438,8 @@ database/
   seeders/                    # 기본 계정, 노트 마스터 데이터 시딩
 
 config/                       # 인증, 게시판, 노트, MCP, 트래픽, 푸시 등 설정
-mcp/tool.json                 # MCP tool 정의
+mcp/tool.json                 # MCP 공통 설정 및 도메인 파일 목록
+mcp/tools/                    # 도메인별 MCP tool 정의
 AGENTS.md                     # 에이전트 공통 작업 절차 및 적용 규칙 안내
 agent_rules/                  # 작업 영역별 프로젝트 규칙 문서
 document/                     # 운영/업그레이드 메모

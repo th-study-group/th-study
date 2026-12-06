@@ -826,7 +826,7 @@ sudo systemctl status th-study-queue</code></pre>
               <li>이메일 인증을 완료하고 <code>api_access_status=approved</code>로 승인된 사용자만 API를 통해 데이터를 조회하도록 이중 접근 제어</li>
               <li>API 승인 시각은 <code>api_access_approved_datetime</code>에 기록해 승인 이력을 관리</li>
               <li><code>/.well-known/*</code> 메타데이터를 노출해 클라이언트가 인증 서버 정보를 찾도록 구성</li>
-              <li><code>mcp/tool.json</code> 기반으로 <code>tools/list</code>, <code>tools/call</code>을 처리하고 tool별 <code>levels</code>로 허용 계정 레벨 관리</li>
+              <li><code>mcp/tool.json</code>과 <code>mcp/tools/*.json</code>을 통합 로딩하여 <code>tools/list</code>, <code>tools/call</code>을 처리하고 tool별 <code>levels</code>로 허용 계정 레벨 관리</li>
               <li>현재는 <code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>, <code>user_search</code>, <code>access_log_search</code>, <code>bot_access_log_search</code>, <code>conversion_log_search</code>, <code>daily_page_stat_search</code>를 공개</li>
             </ul>
           </div>
@@ -857,8 +857,8 @@ sudo systemctl status th-study-queue</code></pre>
 <div><dt>인증 진입점</dt><dd><code>McpOAuthController</code>에서 <code>client_id</code>, <code>redirect_uri</code>, PKCE 파라미터를 검증하고 로그인 화면을 제공합니다.</dd></div>
 <div><dt>토큰 발급</dt><dd>authorization code를 캐시에 짧게 저장한 뒤 access / refresh JWT를 발급하고, refresh token으로 access token 재발급까지 처리합니다.</dd></div>
 <div><dt>보호 API</dt><dd><code>McpJwtAuthenticate</code>에서 Bearer 토큰 존재 여부, <code>token_type=access</code>, 이메일 인증 완료 여부와 <code>api_access_status=approved</code> 상태를 검증합니다. 승인 시각은 <code>api_access_approved_datetime</code>에 기록합니다.</dd></div>
-<div><dt>MCP 메서드</dt><dd><code>McpApiController</code>에서 <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>을 JSON-RPC 형식으로 응답하고, tool 정의는 <code>mcp/tool.json</code> 기준으로 조회합니다.</dd></div>
-<div><dt>툴 라우팅</dt><dd><code>ToolRunner</code>가 <code>mcp/tool.json</code> 정의를 읽고 로그인 계정의 <code>user.level</code>이 tool의 <code>levels</code>에 포함되는지 확인한 뒤, 허용된 경우에만 내부 서브 요청으로 개별 Laravel 컨트롤러/서비스에 연결합니다.</dd></div>
+<div><dt>MCP 메서드</dt><dd><code>McpApiController</code>에서 <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>을 JSON-RPC 형식으로 응답하고, tool 정의는 공통 로더를 통해 도메인별 JSON에서 조회합니다.</dd></div>
+<div><dt>툴 라우팅</dt><dd><code>ToolRunner</code>가 <code>mcp/tool.json</code>의 도메인 파일 목록을 통합 로딩하고 로그인 계정의 <code>user.level</code>이 tool의 <code>levels</code>에 포함되는지 확인한 뒤, 허용된 경우에만 내부 서브 요청으로 개별 Laravel 컨트롤러/서비스에 연결합니다.</dd></div>
 <div><dt>현재 tool 구성</dt><dd>노트 계열 5개 tool(<code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>)은 <code>normal</code>, <code>admin</code> 계정에서 조회 가능하고, <code>user_search</code>, <code>access_log_search</code>, <code>bot_access_log_search</code>, <code>conversion_log_search</code>, <code>daily_page_stat_search</code>는 개인정보 또는 식별 가능 정보가 포함될 수 있어 <code>admin</code> 전용으로 분리했습니다.</dd></div>
 <div><dt>심사 대응 포인트</dt><dd>모든 MCP tool에 <code>readOnlyHint=true</code>, <code>openWorldHint=false</code>, <code>destructiveHint=false</code>를 적용했고, 도메인 인증과 심사용 read-only 계정도 별도로 준비했습니다.</dd></div>
 </dl>

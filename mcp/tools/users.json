@@ -1,0 +1,117 @@
+[
+  {
+    "name": "user_search",
+    "description": "사용자 정보 조회. 개인정보가 포함될 수 있으므로 관리자 권한(admin) 사용자만 사용할 수 있습니다.",
+    "annotations": {
+      "readOnlyHint": true,
+      "openWorldHint": false,
+      "destructiveHint": false
+    },
+    "url": "/api/mcp/tools/users",
+    "method": "POST",
+    "levels": [
+      "admin"
+    ],
+    "x-meta": {
+      "domain": "users",
+      "uses_common": [
+        "pagination"
+      ],
+      "keywords": [
+        "사용자",
+        "회원",
+        "유저",
+        "회원조회",
+        "사용자조회",
+        "관리자",
+        "일반회원"
+      ],
+      "comment": "사용자 정보를 조회합니다.\n\n개인정보가 포함될 수 있으므로 관리자만 사용할 수 있습니다.\n\nidx는 사용자의 고유 IDX 값입니다.\n\nidx는 다른 API의 create_user_idx와 연결되는 값입니다.\n\nname, nick_name은 포함 검색(LIKE)을 지원합니다.\n\nemail, address, phone, ip 등 개인정보가 응답에 포함될 수 있으므로 외부 노출에 주의해야 합니다.",
+      "fieldLabels": {
+        "idx": "사용자 IDX",
+        "name": "사용자명",
+        "nick_name": "닉네임",
+        "sex": "성별",
+        "email": "이메일",
+        "address": "주소",
+        "phone": "휴대폰번호",
+        "ip": "접속 IP",
+        "last_access_datetime": "최근접속일시",
+        "personal_info_agree": "개인정보동의여부",
+        "marketing_info_agree": "마케팅동의여부",
+        "push_notification_agree": "푸시알림수신여부",
+        "level_label": "회원등급",
+        "memo": "비고",
+        "create_datetime": "등록일시",
+        "create_user_idx": "등록자 사용자 IDX"
+      }
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "idx": {
+          "type": "integer",
+          "description": "사용자 고유 IDX 정확히 일치 검색(=). 다른 API의 create_user_idx와 연결되는 값입니다. 예: 1"
+        },
+        "name": {
+          "type": "string",
+          "description": "사용자명 포함 검색(LIKE '%키워드%'). 예: 이태희"
+        },
+        "nick_name": {
+          "type": "string",
+          "description": "닉네임 포함 검색(LIKE '%키워드%'). 예: 광개토태왕"
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "M",
+            "W"
+          ],
+          "description": "성별 정확히 일치 검색(=). 남성 M, 여성 W"
+        },
+        "marketing_info_agree": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "description": "마케팅 수신 동의 여부 정확히 일치 검색(=). 동의 1, 미동의 0"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "admin"
+          ],
+          "description": "회원 등급 정확히 일치 검색(=). normal은 일반회원, admin은 관리자"
+        },
+        "page": {
+          "type": "integer",
+          "description": "조회 페이지 번호. 기본값 1"
+        },
+        "per_page": {
+          "type": "integer",
+          "description": "페이지당 조회 개수. 기본값 20, 최대 100"
+        }
+      },
+      "required": []
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array"
+        },
+        "pagination": {
+          "type": "object"
+        }
+      }
+    }
+  }
+]

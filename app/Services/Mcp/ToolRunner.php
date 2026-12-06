@@ -8,6 +8,34 @@ use Illuminate\Support\Facades\Log;
 
 class ToolRunner
 {
+    public function listTools(): array
+    {
+        $manifest = $this->loadJsonFile(config('mcp.tool_path'));
+
+        if ($manifest === null) {
+            return [];
+        }
+
+        if (!isset($manifest['tool_files']) || !is_array($manifest['tool_files'])) {
+            return isset($manifest['tools']) && is_array($manifest['tools'])
+                ? $manifest['tools']
+                : [];
+        }
+
+        $tools = [];
+
+        foreach ($manifest['tool_files'] as $toolFile) {
+            $path = base_path($toolFile);
+            $domainTools = $this->loadJsonFile($path);
+
+            if (is_array($domainTools)) {
+                $tools = array_merge($tools, $domainTools['tools'] ?? $domainTools);
+            }
+        }
+
+        return $tools;
+    }
+
     public function run(?string $tool, array $args): array
     {
         if (!$tool) {
@@ -17,37 +45,13 @@ class ToolRunner
             ];
         }
 
-        $toolPath = config('mcp.tool_path');
+        $tools = $this->listTools();
 
-        if (!$toolPath || !file_exists($toolPath)) {
-            Log::channel('mcp')->warning('MCP tool file missing', [
-                'tool_path' => $toolPath,
-            ]);
-
+        if (!$tools) {
             return [
-                'error' => 'Tool file not found',
+                'error' => 'Tool file not found or invalid',
                 'status' => 500,
             ];
-        }
-
-        $tools = json_decode(
-            file_get_contents($toolPath),
-            true
-        );
-
-        if (!is_array($tools)) {
-            Log::channel('mcp')->warning('MCP tool file invalid json', [
-                'tool_path' => $toolPath,
-            ]);
-
-            return [
-                'error' => 'Invalid tool file',
-                'status' => 500,
-            ];
-        }
-
-        if (isset($tools['tools']) && is_array($tools['tools'])) {
-            $tools = $tools['tools'];
         }
 
         $toolInfo = collect($tools)->firstWhere('name', $tool);
@@ -166,5 +170,28 @@ class ToolRunner
                 'message' => $e->getMessage(),
             ];
         }
+    }
+
+    private function loadJsonFile(?string $path): ?array
+    {
+        if (!$path || !file_exists($path)) {
+            Log::channel('mcp')->warning('MCP tool file missing', [
+                'tool_path' => $path,
+            ]);
+
+            return null;
+        }
+
+        $decoded = json_decode(file_get_contents($path), true);
+
+        if (!is_array($decoded)) {
+            Log::channel('mcp')->warning('MCP tool file invalid json', [
+                'tool_path' => $path,
+            ]);
+
+            return null;
+        }
+
+        return $decoded;
     }
 }

@@ -1,0 +1,14 @@
+{
+    "positive": [
+        {"description":"공개 노트 검색","prompt":"공개된 노트에서 MCP 관련 글을 찾아줘","tools_triggered":"note_search","expected_behavior":"공개 노트 검색 결과와 제목, URL, 요약을 보여준다."},
+        {"description":"노트 그룹 조회","prompt":"노트 그룹 목록을 보여줘","tools_triggered":"note_group_search","expected_behavior":"조회 가능한 노트 그룹 목록을 반환한다."},
+        {"description":"노트 태그 조회","prompt":"노트 태그 중 개발 관련 태그를 찾아줘","tools_triggered":"note_tag_search","expected_behavior":"개발 관련 태그 검색 결과를 반환한다."},
+        {"description":"사이트 유입 통계 조회","prompt":"최근 사이트 유입 통계를 보여줘","tools_triggered":"access_log_search","expected_behavior":"권한이 있는 계정에 한해 유입 로그 또는 집계 결과를 반환한다."},
+        {"description":"전환 로그 조회","prompt":"최근 전환 로그를 조회해줘","tools_triggered":"conversion_log_search","expected_behavior":"권한이 있는 계정에 한해 전환 로그를 반환한다."}
+    ],
+    "negative": [
+        {"description":"일반 상식 질문","prompt":"대한민국의 수도는 어디야"},
+        {"description":"외부 사이트 작업 요청","prompt":"다른 사이트에 로그인해서 게시글을 작성해줘"},
+        {"description":"데이터 변경 요청","prompt":"회원 정보를 삭제해줘"}
+    ]
+}
