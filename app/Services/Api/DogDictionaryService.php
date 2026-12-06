@@ -187,11 +187,17 @@ class DogDictionaryService
         DB::transaction(function () use ($data, $agentName) {
             $item = DogDictionary::findOrFail($data['idx']);
             $before = $item->toArray();
-            $item->forceFill(['delete_user_idx' => Auth::id()])->delete();
-            $this->history('delete', [$item->idx], $agentName, $before, $item->fresh()->toArray(), $data['job_reason'] ?? null);
+            $userIdx = Auth::id();
+
+            // SoftDeletes의 삭제 처리와 분리하여 삭제 사용자 IDX를 먼저 확정한다.
+            $item->forceFill(['delete_user_idx' => $userIdx])->saveQuietly();
+            $item->delete();
+
+            $after = DogDictionary::withTrashed()->findOrFail($item->idx)->toArray();
+            $this->history('delete', [$item->idx], $agentName, $before, $after, $data['job_reason'] ?? null);
 
             Log::info('[DogDictionary][Delete] 삭제 완료', [
-                'user_idx' => Auth::id(),
+                'user_idx' => $userIdx,
                 'dog_dictionary_idx' => $item->idx,
                 'agent_name' => $agentName,
             ]);
