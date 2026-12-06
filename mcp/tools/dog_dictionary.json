@@ -219,7 +219,7 @@
     "annotations": {
       "readOnlyHint": false,
       "openWorldHint": false,
-      "destructiveHint": false
+      "destructiveHint": true
     },
     "x-meta": {
       "domain": "dictionary",
@@ -322,7 +322,7 @@
     "annotations": {
       "readOnlyHint": false,
       "openWorldHint": false,
-      "destructiveHint": false
+      "destructiveHint": true
     },
     "x-meta": {
       "domain": "dictionary",
@@ -411,7 +411,7 @@
     "annotations": {
       "readOnlyHint": false,
       "openWorldHint": false,
-      "destructiveHint": false
+      "destructiveHint": true
     },
     "x-meta": {
       "domain": "dictionary",
