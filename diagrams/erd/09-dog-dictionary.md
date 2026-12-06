@@ -27,7 +27,7 @@ erDiagram
         json before_data
         json after_data
         text job_reason
-        bigint request_user_idx
+        bigint request_user_idx "nullable; authenticated request user"
         datetime create_datetime
     }
     DOG_DICTIONARIES ||--o{ DOG_DICTIONARY_NOTE_MAP : maps

@@ -328,7 +328,7 @@ class DogDictionaryService
             'before_data' => $before,
             'after_data' => $after,
             'job_reason' => $reason,
-            'create_user_idx' => Auth::id(),
+            'request_user_idx' => Auth::id(),
             'create_datetime' => now(),
         ]);
     }

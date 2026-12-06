@@ -17,11 +17,11 @@ return new class extends Migration
             $table->json('before_data')->nullable();
             $table->json('after_data')->nullable();
             $table->text('job_reason')->nullable();
-            $table->unsignedBigInteger('create_user_idx')->nullable();
+            $table->unsignedBigInteger('request_user_idx')->nullable();
             $table->dateTime('create_datetime');
             $table->index(['target_table', 'job_type']);
             $table->index('agent_name');
-            $table->index('create_user_idx');
+            $table->index('request_user_idx');
             $table->index('create_datetime');
         });
     }

@@ -1709,4 +1709,4 @@ tail -f /var/www/th-study/storage/logs/schedule-logs-cleanup-$(date +%F).log
 
 ## 개사전 MCP
 
-티에이치스터디 개사전은 `dog_dictionaries`와 노트 매핑을 통해 개인 용어와 관련 노트를 관리합니다. MCP API는 `POST /api/mcp/tools/dog-dictionaries` 계열 엔드포인트로 검색·단건 조회·등록·수정·삭제·노트 연결·작업 이력 조회를 제공합니다. 변경 작업은 관리자 권한과 검증된 `agent_name`이 필요하고, 다건 등록은 전체 트랜잭션으로 처리됩니다. 작업 이력에는 실제 DB 컬럼인 `request_user_idx`로 요청 사용자를 기록합니다.
+티에이치스터디 개사전은 `dog_dictionaries`와 노트 매핑을 통해 개인 용어와 관련 노트를 관리합니다. MCP API는 `POST /api/mcp/tools/dog-dictionaries` 계열 엔드포인트로 검색·단건 조회·등록·수정·삭제·노트 연결·작업 이력 조회를 제공합니다. 변경 작업은 관리자 권한과 검증된 `agent_name`이 필요하고, 다건 등록은 전체 트랜잭션으로 처리됩니다. `term`은 DB Unique 제약으로 중복을 차단하며, 작업 이력에는 실제 DB 컬럼인 `request_user_idx`로 요청 사용자를 기록합니다. 기존 DB는 `2026_12_06_000004_align_dog_dictionary_audit_schema` Migration으로 컬럼과 Unique 제약을 보정합니다.

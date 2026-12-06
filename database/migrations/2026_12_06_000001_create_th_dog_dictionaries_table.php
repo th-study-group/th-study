@@ -20,7 +20,7 @@ return new class extends Migration
             $table->dateTime('create_datetime');
             $table->dateTime('update_datetime')->nullable();
             $table->dateTime('delete_datetime')->nullable();
-            $table->index('term');
+            $table->unique('term');
             $table->index('category');
             $table->index('create_user_idx');
             $table->index(['term', 'delete_datetime']);

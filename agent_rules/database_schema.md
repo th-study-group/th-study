@@ -1,5 +1,10 @@
 # Database Schema
 
+## 개사전 스키마 정합성 메모
+
+- `ai_agent_job_histories`의 요청 사용자 컬럼은 `request_user_idx`를 사용한다. 기존 DB에는 정합성 보정 Migration `2026_12_06_000004_align_dog_dictionary_audit_schema`를 적용한다.
+- `dog_dictionaries.term`은 Unique 제약을 사용하며, 개사전 등록은 애플리케이션 중복 검사와 DB 제약을 함께 적용한다.
+
 ## 개사전 및 AI 작업 이력 상세
 
 ### `dog_dictionaries` -> `th_dog_dictionaries`
