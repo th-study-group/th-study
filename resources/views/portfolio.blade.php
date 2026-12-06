@@ -860,7 +860,7 @@ sudo systemctl status th-study-queue</code></pre>
 <div><dt>보호 API</dt><dd><code>McpJwtAuthenticate</code>에서 Bearer 토큰 존재 여부, <code>token_type=access</code>, 이메일 인증 완료 여부와 <code>api_access_status=approved</code> 상태를 검증합니다. 승인 시각은 <code>api_access_approved_datetime</code>에 기록합니다.</dd></div>
 <div><dt>MCP 메서드</dt><dd><code>McpApiController</code>에서 <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>을 JSON-RPC 형식으로 응답하고, tool 정의는 공통 로더를 통해 도메인별 JSON에서 조회합니다.</dd></div>
 <div><dt>툴 라우팅</dt><dd><code>ToolRunner</code>가 <code>mcp/tool.json</code>의 도메인 파일 목록을 통합 로딩하고 로그인 계정의 <code>user.level</code>이 tool의 <code>levels</code>에 포함되는지 확인한 뒤, 허용된 경우에만 내부 서브 요청으로 개별 Laravel 컨트롤러/서비스에 연결합니다.</dd></div>
-<div><dt>현재 tool 구성</dt><dd>노트 계열 5개 tool(<code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>)은 <code>normal</code>, <code>admin</code> 계정에서 조회 가능하고, <code>user_search</code>, <code>access_log_search</code>, <code>bot_access_log_search</code>, <code>conversion_log_search</code>, <code>daily_page_stat_search</code>는 개인정보 또는 식별 가능 정보가 포함될 수 있어 <code>admin</code> 전용으로 분리했습니다.</dd></div>
+<div><dt>현재 tool 구성</dt><dd>노트 계열 5개 tool(<code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>)과 개사전 관리·관계·이력 tool을 기능별 이름으로 분리했습니다. 개사전은 <code>dog_dictionary_search</code>, <code>dog_dictionary_get</code>, <code>dog_dictionary_create</code>, <code>dog_dictionary_bulk_create</code>, <code>dog_dictionary_update</code>, <code>dog_dictionary_delete</code>, <code>dog_dictionary_note_link</code>, <code>dog_dictionary_note_unlink</code>, <code>dog_dictionary_notes_search</code>, <code>note_dog_dictionary_search</code>, <code>ai_agent_job_history_search</code>로 구성하며, 변경 작업은 <code>admin</code> 전용으로 분리했습니다.</dd></div>
 <div><dt>심사 대응 포인트</dt><dd>모든 MCP tool에 <code>readOnlyHint=true</code>, <code>openWorldHint=false</code>, <code>destructiveHint=false</code>를 적용했고, 운영 데이터와 분리된 심사 DB·read-only 계정으로 안전한 검증 환경을 구성했습니다.</dd></div>
 </dl>
       <div class="p-3 border rounded-4 mt-4">
@@ -869,7 +869,7 @@ sudo systemctl status th-study-queue</code></pre>
           <li>OpenAI Apps MCP 심사를 통과했고 ChatGPT에 반영 완료되었습니다.</li>
           <li>현재 공개 버전은 <code>v1.0.0</code> 입니다.</li>
           <li><code>/.well-known/openai-apps-challenge</code> 경로로 도메인 인증을 통과</li>
-          <li>MCP는 TH-Study 내부 데이터만 조회하며 생성, 수정, 삭제, 결제, 외부 인터넷 호출을 하지 않음</li>
+          <li>MCP는 TH-Study 내부 데이터만 다루며, 개사전 관리 Tool은 관리자 권한으로 생성·수정·삭제·노트 연결을 수행하고 결제나 외부 인터넷 호출은 하지 않음</li>
           <li>심사용 계정은 이메일 인증이 완료된 <code>normal</code> 권한 read-only 계정으로 분리</li>
           <li>날씨, 계산, 일반 대화처럼 서비스와 무관한 질문에는 MCP tool을 호출하지 않도록 네거티브 테스트까지 정리</li>
         </ul>

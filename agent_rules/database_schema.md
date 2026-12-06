@@ -1,5 +1,45 @@
 # Database Schema
 
+## 개사전 및 AI 작업 이력 상세
+
+### `dog_dictionaries` -> `th_dog_dictionaries`
+
+- 용도: 티에이치스터디 개사전 명칭과 실제 의미를 저장하는 마스터 테이블
+- PK: `idx`
+- `term`: `string(100)`, not null, unique
+- `meaning`: `string(255)`, not null
+- `category`: `string(50)`, nullable, 자유 입력 카테고리
+- `comment`: `text`, nullable, 상세 코멘트
+- `create_user_idx`, `update_user_idx`, `delete_user_idx`: 사용자 IDX 감사 컬럼
+- `create_datetime`, `update_datetime`, `delete_datetime`: 등록·수정·삭제 일시
+- 인덱스: `term` unique, `category`, `create_user_idx`, `term + delete_datetime`
+- `delete_datetime`을 사용하는 Soft Delete 구조
+
+### `dog_dictionary_note_map` -> `th_dog_dictionary_note_map`
+
+- 용도: 개사전과 노트의 다대다 매핑
+- PK: `dog_dictionary_idx + note_idx` 복합 Primary Key
+- `dog_dictionary_idx`: `unsignedBigInteger`, not null
+- `note_idx`: `unsignedBigInteger`, not null
+- 인덱스: 복합 Primary Key, `note_idx`
+- 동일 개사전과 노트의 중복 연결을 복합키로 차단
+- 개사전 삭제 시 매핑은 보존하고 일반 조회에서 제외
+
+### `ai_agent_job_histories` -> `th_ai_agent_job_histories`
+
+- 용도: 개사전·실시간 키워드·AI 지침 등 AI 기능의 공통 감사 이력
+- PK: `idx`
+- `target_table`: `string(64)`, not null
+- `target_identifier`: `json`, not null, 단일 또는 복수 대상 식별자
+- `job_type`: `string(30)`, not null
+- `agent_name`: `string(20)`, nullable, `chatgpt`·`claude`·`gemini`
+- `before_data`, `after_data`: `json`, nullable
+- `job_reason`: `text`, nullable
+- `request_user_idx`: `unsignedBigInteger`, nullable, 서버 인증 사용자 IDX
+- `create_datetime`: `dateTime`, not null
+- 인덱스: `target_table + job_type`, `agent_name`, `request_user_idx`, `create_datetime`
+- 단건은 단일 IDX, 다건은 IDX 배열을 `target_identifier`에 저장
+
 ## 1. 기준
 
 - 기준 파일
@@ -723,3 +763,9 @@
 - FK 제약은 마이그레이션에 명시적으로 걸려 있지 않은 경우가 많아, 컬럼명/주석 기준 논리 관계로 분리 정리
 - `post_histories`는 초기 `view_datetime`, `view_user_idx`에서 최종적으로 `create_datetime`, `create_user_idx`로 변경된 상태 기준
 - `users.level` 기본값은 코드상 `nomal`이므로 문서에도 실제 코드값 그대로 기록
+## 개사전 및 AI 작업 이력
+
+- `dog_dictionaries`: 개사전 명칭, 의미, 자유 입력 카테고리, 코멘트와 등록·수정·삭제 감사 정보를 저장한다.
+- `dog_dictionary_note_map`: `dog_dictionary_idx + note_idx` 복합 PK로 개사전과 노트를 연결한다.
+- `ai_agent_job_histories`: 대상 테이블과 JSON 식별자, 작업 전·후 데이터, AI 에이전트와 인증 사용자를 저장하는 공통 감사 이력이다.
+- 개사전 명칭은 활성·삭제 상태를 포함해 단일 행으로 유지하며, 삭제된 명칭 재등록은 기존 행 복구로 처리한다.

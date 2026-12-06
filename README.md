@@ -269,6 +269,8 @@ MCP의 개별 조회 도구 10종은 컨트롤러 OpenAPI 속성으로 문서화
 
 TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP(Model Context Protocol)용 인증 흐름과 툴 호출 구조를 별도로 정리했습니다.
 
+개사전 MCP는 하나의 `action` 필드로 작업을 구분하지 않고 Tool 이름을 기능별로 분리합니다. `dog_dictionary_search`, `dog_dictionary_get`, `dog_dictionary_create`, `dog_dictionary_bulk_create`, `dog_dictionary_update`, `dog_dictionary_delete`, `dog_dictionary_note_link`, `dog_dictionary_note_unlink`, `dog_dictionary_notes_search`, `note_dog_dictionary_search`, `ai_agent_job_history_search`를 `POST /api/mcp`의 `tools/call`에서 호출합니다. 등록·수정·삭제·연결 작업은 관리자 권한이 필요하며, 노트 관계 조회와 작업 이력 조회는 인증된 조회 권한으로 수행합니다.
+
 ### OpenAI MCP 플러그인 ZIP 생성
 
 운영 배포용 ZIP은 현재 서버의 `APP_URL`, MCP OAuth 설정, 심사 테스트 케이스를 바탕으로 생성합니다.
@@ -1701,3 +1703,7 @@ tail -f /var/www/th-study/storage/logs/schedule-logs-cleanup-$(date +%F).log
 - OG 이미지 생성은 `Intervention Image` + `ImageManager::gd()`를 사용하며, 성공 후에만 `og_image_path`를 갱신하고 이전 OG 파일을 정리합니다.
 - `gd` 확장은 공유용/썸네일 생성에 필요하므로 `php.ini`에서 활성화 여부를 확인해야 합니다.
 - `orient()`로 사진 방향 보정을 하므로 `exif` 확장도 같이 활성화해 두면 모바일/휴대폰 사진 업로드 시 원본 방향을 더 안정적으로 적용할 수 있습니다.
+
+## 개사전 MCP
+
+티에이치스터디 개사전은 `dog_dictionaries`와 노트 매핑을 통해 개인 용어와 관련 노트를 관리합니다. MCP API는 `POST /api/mcp/tools/dog-dictionaries` 계열 엔드포인트로 검색·단건 조회·등록·수정·삭제·노트 연결·작업 이력 조회를 제공합니다. 변경 작업은 관리자 권한과 검증된 `agent_name`이 필요하고, 다건 등록은 전체 트랜잭션으로 처리됩니다. 작업 이력에는 실제 DB 컬럼인 `request_user_idx`로 요청 사용자를 기록합니다.

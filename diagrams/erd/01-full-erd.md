@@ -342,3 +342,5 @@ erDiagram
     th_users |o..o{ th_access_logs : user_idx
     th_users |o..o{ th_conversion_logs : user_idx
 ```
+
+개사전 및 AI 공통 작업 이력 상세 구조는 `09-dog-dictionary.md`를 참고합니다.

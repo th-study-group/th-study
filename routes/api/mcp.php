@@ -10,6 +10,7 @@ use App\Http\Controllers\Mcp\Tools\NoteTagController;
 use App\Http\Controllers\Mcp\Tools\NoteTopicController;
 use App\Http\Controllers\Mcp\Tools\TrafficLogController;
 use App\Http\Controllers\Mcp\Tools\UserController;
+use App\Http\Controllers\Mcp\Tools\DogDictionaryController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/oauth/token', [McpOAuthController::class, 'token'])
@@ -57,4 +58,37 @@ Route::middleware([
 
     Route::post('tools/daily-page-stat-logs', [TrafficLogController::class, 'getDailyPageStatLogs'])
         ->name('mcp.tools.traffic.daily-page-stat-log');
+
+    Route::post('/tools/dog-dictionaries', [DogDictionaryController::class, 'index'])
+        ->name('mcp.tools.dog-dictionary.index');
+
+    Route::post('/tools/dog-dictionaries/show/{idx}', [DogDictionaryController::class, 'show'])
+        ->name('mcp.tools.dog-dictionary.show');
+
+    Route::post('/tools/dog-dictionaries/store', [DogDictionaryController::class, 'store'])
+        ->name('mcp.tools.dog-dictionary.store');
+
+    Route::post('/tools/dog-dictionaries/bulk-store', [DogDictionaryController::class, 'bulkStore'])
+        ->name('mcp.tools.dog-dictionary.bulk-store');
+
+    Route::post('/tools/dog-dictionaries/update', [DogDictionaryController::class, 'update'])
+        ->name('mcp.tools.dog-dictionary.update');
+
+    Route::post('/tools/dog-dictionaries/destroy', [DogDictionaryController::class, 'destroy'])
+        ->name('mcp.tools.dog-dictionary.destroy');
+
+    Route::post('/tools/dog-dictionaries/link-note', [DogDictionaryController::class, 'linkNote'])
+        ->name('mcp.tools.dog-dictionary.link-note');
+
+    Route::post('/tools/dog-dictionaries/unlink-note', [DogDictionaryController::class, 'unlinkNote'])
+        ->name('mcp.tools.dog-dictionary.unlink-note');
+
+    Route::post('/tools/dog-dictionaries/history', [DogDictionaryController::class, 'history'])
+        ->name('mcp.tools.dog-dictionary.history');
+
+    Route::post('/tools/dog-dictionaries/notes', [DogDictionaryController::class, 'notes'])
+        ->name('mcp.tools.dog-dictionary.notes');
+
+    Route::post('/tools/dog-dictionaries/by-note', [DogDictionaryController::class, 'byNote'])
+        ->name('mcp.tools.dog-dictionary.by-note');
 });

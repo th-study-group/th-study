@@ -14,9 +14,9 @@ class Note extends Base
     protected $table = 'notes';
 
     protected $fillable = [
-        //'group_idx',
-        //'categories_idx',
-        //'topic_idx',
+        // 'group_idx',
+        // 'categories_idx',
+        // 'topic_idx',
         'group_code',
         'categories_code',
         'subject',
@@ -25,12 +25,12 @@ class Note extends Base
         'og_image_path',
         'use_flag',
         'access_page',
-        //'create_user_idx',
-        //'update_user_idx',
-        //'delete_user_idx',
-        //'create_datetime',
-        //'update_datetime',
-        //'delete_datetime',
+        // 'create_user_idx',
+        // 'update_user_idx',
+        // 'delete_user_idx',
+        // 'create_datetime',
+        // 'update_datetime',
+        // 'delete_datetime',
     ];
 
     protected $casts = [
@@ -83,17 +83,17 @@ class Note extends Base
         return $this->hasMany(NoteTagMap::class, 'note_idx', 'idx');
     }
 
-    public function accessLogs() : HasMany
+    public function accessLogs(): HasMany
     {
         return $this->hasMany(AccessLog::class, 'access_page', 'access_page');
     }
 
-    public function botAccessLogs() : HasMany
+    public function botAccessLogs(): HasMany
     {
         return $this->hasMany(BotAccessLog::class, 'access_page', 'access_page');
     }
 
-    public function conversionLogs() : HasMany
+    public function conversionLogs(): HasMany
     {
         return $this->hasMany(ConversionLog::class, 'access_page', 'access_page');
     }
@@ -105,6 +105,18 @@ class Note extends Base
             'note_tag_map',
             'note_idx',
             'tag_idx',
+            'idx',
+            'idx'
+        );
+    }
+
+    public function dogDictionaries(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            DogDictionary::class,
+            'dog_dictionary_note_map',
+            'note_idx',
+            'dog_dictionary_idx',
             'idx',
             'idx'
         );

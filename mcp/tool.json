@@ -49,11 +49,38 @@
         "note_category_search",
         "note_topic_search"
       ]
+    },
+    "dog_dictionary_policy": {
+      "summary": "개사전 용어와 의미를 조회하고 관리합니다.",
+      "tools": [
+        "dog_dictionary_search",
+        "dog_dictionary_get",
+        "dog_dictionary_create",
+        "dog_dictionary_bulk_create",
+        "dog_dictionary_update",
+        "dog_dictionary_delete",
+        "dog_dictionary_note_link",
+        "dog_dictionary_note_unlink",
+        "dog_dictionary_notes_search",
+        "note_dog_dictionary_search",
+        "ai_agent_job_history_search"
+      ],
+      "usage": "먼저 개사전 검색으로 기존 용어를 확인한 뒤 상세 조회 또는 등록·수정·삭제·노트 연결·관계 조회·작업 이력 조회를 수행합니다. 확인되지 않은 날짜·경험·유래는 임의로 생성하지 않습니다.",
+      "recommended_flow": [
+        "dog_dictionary_search",
+        "dog_dictionary_get",
+        "dog_dictionary_create or dog_dictionary_bulk_create",
+        "dog_dictionary_update or dog_dictionary_delete",
+        "dog_dictionary_note_link or dog_dictionary_note_unlink",
+        "dog_dictionary_notes_search or note_dog_dictionary_search",
+        "ai_agent_job_history_search"
+      ]
     }
   },
   "tool_files": [
     "mcp/tools/notes.json",
     "mcp/tools/users.json",
-    "mcp/tools/traffic.json"
+    "mcp/tools/traffic.json",
+    "mcp/tools/dog_dictionary.json"
   ]
 }
