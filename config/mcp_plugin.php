@@ -4,7 +4,7 @@ $appName = preg_replace('/[^A-Za-z0-9_-]/', '', (string) env('APP_NAME', 'TH-Stu
 $appUrl = rtrim((string) env('APP_URL', 'http://localhost'), '/');
 
 return [
-    'name' => env('MCP_PLUGIN_NAME', 'th-study'),
+    'name' => env('MCP_PLUGIN_NAME', 'app-6a1c1dd908a4819184b43b373c0ccbb8'),
     'version' => env('MCP_PLUGIN_VERSION', '3.0.0'),
     'display_name' => env('MCP_PLUGIN_DISPLAY_NAME', '티에이치스터디'),
     'description' => env('MCP_PLUGIN_DESCRIPTION', '티에이치스터디 콘텐츠 조회 서비스'),
