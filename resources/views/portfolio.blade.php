@@ -35,7 +35,7 @@
             <li>백업: <code style="color:#fff;">/backup/mysql</code> + <code style="color:#fff;">/backup/laravel_files</code> 14일 보관</li>
             <li>수익화: 카카오 애드핏 광고 단위를 PC/모바일/슬림/정사각형으로 분리 운영</li>
             <li>학습 확장: Python 3 + FastAPI 로컬 API 기초 정리</li>
-            <li>API 문서화: OpenAPI 속성 기반 Swagger UI에 MCP 조회 도구 10종의 요청·응답·JWT Bearer 인증 명세를 반영하고, 관리자 다중 접근 제어 구성</li>
+            <li>API 문서화: OpenAPI 속성 기반 Swagger UI에 MCP 조회 API의 요청·응답·JWT Bearer 인증 명세를 반영하고, 관리자 다중 접근 제어 구성</li>
             <li>분석: 유입 로그, 전환 로그, 일별 통계 집계 구조와 구글애널리틱스4 허용 경로/IP 제한 적용</li>
             <li>MongoDB: 비정형 데이터 및 Raw 데이터 정리 방향과 Windows/macOS/Ubuntu 설치 기준 문서화</li>
           </ul>
@@ -828,7 +828,7 @@ sudo systemctl status th-study-queue</code></pre>
               <li>API 승인 시각은 <code>api_access_approved_datetime</code>에 기록해 승인 이력을 관리</li>
               <li><code>/.well-known/*</code> 메타데이터를 노출해 클라이언트가 인증 서버 정보를 찾도록 구성</li>
               <li><code>mcp/tool.json</code>과 <code>mcp/tools/*.json</code>을 통합 로딩하여 <code>tools/list</code>, <code>tools/call</code>을 처리하고 tool별 <code>levels</code>로 허용 계정 레벨 관리</li>
-              <li>현재는 <code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>, <code>user_search</code>, <code>access_log_search</code>, <code>bot_access_log_search</code>, <code>conversion_log_search</code>, <code>daily_page_stat_search</code>를 공개</li>
+              <li>현재는 노트·사용자·트래픽 조회와 개사전 관리·Note 관계·AI 작업 이력을 포함한 MCP tool 21종을 공개</li>
             </ul>
           </div>
         </div>
@@ -850,7 +850,17 @@ sudo systemctl status th-study-queue</code></pre>
   -> /api/mcp/tools/access-logs
   -> /api/mcp/tools/bot-access-logs
   -> /api/mcp/tools/conversion-logs
-  -> /api/mcp/tools/daily-page-stat-logs</code></pre>
+  -> /api/mcp/tools/daily-page-stat-logs
+  -> /api/mcp/tools/dog-dictionaries
+  -> /api/mcp/tools/dog-dictionaries/store
+  -> /api/mcp/tools/dog-dictionaries/bulk-store
+  -> /api/mcp/tools/dog-dictionaries/update
+  -> /api/mcp/tools/dog-dictionaries/destroy
+  -> /api/mcp/tools/dog-dictionaries/link-note
+  -> /api/mcp/tools/dog-dictionaries/unlink-note
+  -> /api/mcp/tools/dog-dictionaries/history
+  -> /api/mcp/tools/dog-dictionaries/notes
+  -> /api/mcp/tools/dog-dictionaries/by-note</code></pre>
           </div>
         </div>
       </div>
@@ -860,7 +870,7 @@ sudo systemctl status th-study-queue</code></pre>
 <div><dt>보호 API</dt><dd><code>McpJwtAuthenticate</code>에서 Bearer 토큰 존재 여부, <code>token_type=access</code>, 이메일 인증 완료 여부와 <code>api_access_status=approved</code> 상태를 검증합니다. 승인 시각은 <code>api_access_approved_datetime</code>에 기록합니다.</dd></div>
 <div><dt>MCP 메서드</dt><dd><code>McpApiController</code>에서 <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>을 JSON-RPC 형식으로 응답하고, tool 정의는 공통 로더를 통해 도메인별 JSON에서 조회합니다.</dd></div>
 <div><dt>툴 라우팅</dt><dd><code>ToolRunner</code>가 <code>mcp/tool.json</code>의 도메인 파일 목록을 통합 로딩하고 로그인 계정의 <code>user.level</code>이 tool의 <code>levels</code>에 포함되는지 확인한 뒤, 허용된 경우에만 내부 서브 요청으로 개별 Laravel 컨트롤러/서비스에 연결합니다.</dd></div>
-<div><dt>현재 tool 구성</dt><dd>노트 계열 5개 tool(<code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>)과 개사전 관리·관계·이력 tool을 기능별 이름으로 분리했습니다. 개사전은 <code>dog_dictionary_search</code>, <code>dog_dictionary_get</code>, <code>dog_dictionary_create</code>, <code>dog_dictionary_bulk_create</code>, <code>dog_dictionary_update</code>, <code>dog_dictionary_delete</code>, <code>dog_dictionary_note_link</code>, <code>dog_dictionary_note_unlink</code>, <code>dog_dictionary_notes_search</code>, <code>note_dog_dictionary_search</code>, <code>ai_agent_job_history_search</code>로 구성하며, 변경 작업은 <code>admin</code> 전용으로 분리했습니다. 용어 중복은 DB Unique 제약으로 차단하고 작업 이력은 인증 사용자 컬럼으로 기록합니다.</dd></div>
+<div><dt>현재 tool 구성</dt><dd>노트 계열 5개 tool(<code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>)과 개사전 관리·관계·이력 tool을 기능별 이름으로 분리했습니다. 개사전은 <code>dog_dictionary_search</code>, <code>dog_dictionary_get</code>, <code>dog_dictionary_create</code>, <code>dog_dictionary_bulk_create</code>, <code>dog_dictionary_update</code>, <code>dog_dictionary_delete</code>, <code>dog_dictionary_note_link</code>, <code>dog_dictionary_note_unlink</code>, <code>dog_dictionary_notes_search</code>, <code>note_dog_dictionary_search</code>, <code>ai_agent_job_history_search</code>로 구성하며, Tool별 <code>levels</code>와 입력 검증으로 접근을 제한합니다. 용어 중복은 DB Unique 제약으로 차단하고 작업 이력은 인증 사용자 컬럼으로 기록합니다.</dd></div>
         <div><dt>심사 대응 포인트</dt><dd>조회 MCP tool은 <code>readOnlyHint=true</code>, 변경 tool은 <code>readOnlyHint=false</code>로 구분하고, 기존 데이터 복구·덮어쓰기·수정·삭제가 가능한 tool에는 <code>destructiveHint=true</code>를 적용해 <code>tools/list</code> 최종 응답까지 실제 동작과 일치시켰습니다. 운영 데이터와 분리된 심사 DB 환경도 함께 구성했습니다.</dd></div>
 </dl>
       <div class="p-3 border rounded-4 mt-4">

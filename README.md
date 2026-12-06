@@ -269,7 +269,7 @@ MCP의 개별 조회 도구 10종은 컨트롤러 OpenAPI 속성으로 문서화
 
 TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP(Model Context Protocol)용 인증 흐름과 툴 호출 구조를 별도로 정리했습니다.
 
-개사전 MCP는 하나의 `action` 필드로 작업을 구분하지 않고 Tool 이름을 기능별로 분리합니다. `dog_dictionary_search`, `dog_dictionary_get`, `dog_dictionary_create`, `dog_dictionary_bulk_create`, `dog_dictionary_update`, `dog_dictionary_delete`, `dog_dictionary_note_link`, `dog_dictionary_note_unlink`, `dog_dictionary_notes_search`, `note_dog_dictionary_search`, `ai_agent_job_history_search`를 `POST /api/mcp`의 `tools/call`에서 호출합니다. 등록·수정·삭제·연결 작업은 관리자 권한이 필요하며, 노트 관계 조회와 작업 이력 조회는 인증된 조회 권한으로 수행합니다.
+개사전 MCP는 하나의 `action` 필드로 작업을 구분하지 않고 Tool 이름을 기능별로 분리합니다. `dog_dictionary_search`, `dog_dictionary_get`, `dog_dictionary_create`, `dog_dictionary_bulk_create`, `dog_dictionary_update`, `dog_dictionary_delete`, `dog_dictionary_note_link`, `dog_dictionary_note_unlink`, `dog_dictionary_notes_search`, `note_dog_dictionary_search`, `ai_agent_job_history_search`를 `POST /api/mcp`의 `tools/call`에서 호출합니다. 각 Tool은 `levels`와 실제 요청 검증에 따라 접근을 제한하며, 등록·수정·삭제·연결 작업은 `agent_name`과 작업 사유를 포함한 검증·이력 기록을 적용합니다.
 
 ### OpenAI MCP 플러그인 ZIP 생성
 
@@ -333,6 +333,16 @@ php artisan mcp:plugin-build
   - `POST /api/mcp/tools/bot-access-logs`
   - `POST /api/mcp/tools/conversion-logs`
   - `POST /api/mcp/tools/daily-page-stat-logs`
+  - `POST /api/mcp/tools/dog-dictionaries`
+  - `POST /api/mcp/tools/dog-dictionaries/store`
+  - `POST /api/mcp/tools/dog-dictionaries/bulk-store`
+  - `POST /api/mcp/tools/dog-dictionaries/update`
+  - `POST /api/mcp/tools/dog-dictionaries/destroy`
+  - `POST /api/mcp/tools/dog-dictionaries/link-note`
+  - `POST /api/mcp/tools/dog-dictionaries/unlink-note`
+  - `POST /api/mcp/tools/dog-dictionaries/history`
+  - `POST /api/mcp/tools/dog-dictionaries/notes`
+  - `POST /api/mcp/tools/dog-dictionaries/by-note`
 - Well-known 메타데이터:
   - `GET /.well-known/oauth-protected-resource`
   - `GET /.well-known/oauth-authorization-server`
@@ -387,10 +397,31 @@ php artisan mcp:plugin-build
 - `daily_page_stat_search`
   - 허용 레벨: `admin`
   - 일별 유입/전환 통계를 날짜 범위와 노트 분류 기준으로 조회
+- `dog_dictionary_search`
+  - 허용 레벨: `normal`, `admin`
+  - 개사전 명칭·실제 의미·분류 검색
+- `dog_dictionary_get`
+  - 허용 레벨: `normal`, `admin`
+  - 개사전 IDX 기준 단건 조회
+- `dog_dictionary_create`, `dog_dictionary_bulk_create`
+  - 허용 레벨: `normal`, `admin`
+  - 개사전 단건·다건 등록 및 중복 검증
+- `dog_dictionary_update`, `dog_dictionary_delete`
+  - 허용 레벨: `normal`, `admin`
+  - 개사전 수정 및 Soft Delete
+- `dog_dictionary_note_link`, `dog_dictionary_note_unlink`
+  - 허용 레벨: `normal`, `admin`
+  - 개사전과 Note의 연결·연결 해제
+- `dog_dictionary_notes_search`, `note_dog_dictionary_search`
+  - 허용 레벨: `normal`, `admin`
+  - 개사전 또는 Note 기준 연결 관계 조회
+- `ai_agent_job_history_search`
+  - 허용 레벨: `normal`, `admin`
+  - 개사전 관련 AI 작업 이력 조회
 
 공통 포인트:
 
-- 공통 설정과 파일 목록은 `mcp/tool.json`, 개별 tool 정의는 `mcp/tools/notes.json`, `mcp/tools/users.json`, `mcp/tools/traffic.json`에서 관리
+- 공통 설정과 파일 목록은 `mcp/tool.json`, 개별 tool 정의는 `mcp/tools/notes.json`, `mcp/tools/users.json`, `mcp/tools/traffic.json`, `mcp/tools/dog_dictionary.json`에서 관리
 - 노트 계열 tool은 공통 pagination 응답(`current_page`, `per_page`, `total`, `last_page`, `has_more`, `next_page`)을 사용
 - 트래픽 분석 tool인 `access_log_search`, `bot_access_log_search`, `conversion_log_search`, `daily_page_stat_search`는 모두 관리자 전용으로 분리하고, 사람 유입/봇 유입/전환 로그/일별 집계를 각각 조회할 수 있게 구성
 - 실제 실행은 각 MCP 전용 컨트롤러와 `app/Services/Mcp/Tools/*Service.php` 계층으로 분리해 기존 Laravel 구조 안에서 재사용
@@ -400,7 +431,7 @@ php artisan mcp:plugin-build
 - MCP 관련 로그는 별도 `mcp` 로그 채널로 분리
 - OAuth client 정보와 code TTL은 `config/mcp.php` + `.env`에서 관리
 - MCP 툴을 늘릴 때는 해당 도메인 파일에 정의를 추가하고 `levels`까지 선언하며, 새 도메인은 `mcp/tool.json`의 `tool_files`에 등록
-- 현재는 노트/사용자 조회에 더해 관리자용 사람 유입 로그, 봇 유입 로그, 전환 로그, 일별 유입/전환 통계까지 MCP tool 세트를 확장해 두었고, 같은 방식으로 다른 내부 데이터 도구도 계속 추가할 수 있게 설계
+- 현재 MCP는 노트·사용자·트래픽 조회와 개사전 관리·Note 관계·AI 작업 이력까지 총 21개 tool로 구성되어 있으며, 같은 방식으로 다른 내부 데이터 도구도 계속 추가할 수 있게 설계
 
 OpenAI Apps 심사 반영 핵심:
 
