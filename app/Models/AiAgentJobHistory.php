@@ -20,7 +20,7 @@ class AiAgentJobHistory extends Model
         'before_data',
         'after_data',
         'job_reason',
-        'request_user_idx',
+        'create_user_idx',
         'create_datetime',
     ];
 
