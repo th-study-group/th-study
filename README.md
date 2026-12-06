@@ -263,7 +263,7 @@ MCP의 개별 조회 도구 10종은 컨트롤러 OpenAPI 속성으로 문서화
 
 ## 2.2 MCP 연동 메모
 
-심사 DB 분기: `MCP_REVIEW_EMAILS`에 등록된 이메일은 OAuth/JWT 로그인 시 `mcp_review` 연결에서 인증하며, 토큰에 `rv` claim을 포함합니다. `McpJwtAuthenticate`는 이 claim이 있는 요청을 심사 DB 사용자로 복원하고, 일반 토큰은 기존 기본 DB를 사용합니다. 연결값은 `MCP_REVIEW_DB_HOST`, `MCP_REVIEW_DB_PORT`, `MCP_REVIEW_DB_DATABASE`, `MCP_REVIEW_DB_USERNAME`, `MCP_REVIEW_DB_PASSWORD`로 관리하며 비밀번호는 저장소에 기록하지 않습니다.
+심사 DB 분기: 이메일이 `openai`로 시작하거나 `MCP_REVIEW_EMAILS`에 등록된 계정은 OAuth/JWT 로그인 시 `mcp_review` 연결에서 인증하며, 토큰에 `rv` claim을 포함합니다. `McpJwtAuthenticate`는 이 claim이 있는 요청을 심사 DB 사용자로 복원하고, MCP 요청 실행 범위의 기본 DB 연결도 `mcp_review`로 전환합니다. 따라서 Eloquent 모델과 `DB` Facade를 사용하는 모든 MCP Tool이 심사 DB를 조회합니다. 일반 토큰은 기존 기본 DB를 사용합니다. 연결값은 `MCP_REVIEW_DB_HOST`, `MCP_REVIEW_DB_PORT`, `MCP_REVIEW_DB_DATABASE`, `MCP_REVIEW_DB_USERNAME`, `MCP_REVIEW_DB_PASSWORD`로 관리하며 비밀번호는 저장소에 기록하지 않습니다.
 
 서버 설정은 `.env`의 `MCP_REVIEW_DB_*`와 `MCP_REVIEW_EMAILS`만 관리하며, 심사 DB는 운영 데이터와 분리된 읽기 전용 DB로 구성합니다.
 

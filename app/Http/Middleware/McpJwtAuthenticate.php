@@ -6,6 +6,7 @@ use App\Services\Mcp\McpReview;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 
@@ -81,11 +82,24 @@ class McpJwtAuthenticate
 
             Auth::setUser($user);
 
+            // Review tokens must use the review database for every MCP tool query.
+            // This covers both Eloquent models and direct DB facade calls in the
+            // domain services. Restore the previous default after the request so
+            // long-running workers cannot leak the review connection.
+            $previousConnection = config('database.default');
+            if ($isReview) {
+                DB::setDefaultConnection(McpReview::CONNECTION);
+            }
+
             Log::channel('mcp')->info('MCP JWT authenticated', [
                 'user_id' => $user->idx,
             ]);
 
-            return $next($request);
+            try {
+                return $next($request);
+            } finally {
+                DB::setDefaultConnection($previousConnection);
+            }
         } catch (\Throwable $e) {
             Log::channel('mcp')->warning('MCP JWT failed', [
                 'message' => $e->getMessage(),

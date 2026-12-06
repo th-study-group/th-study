@@ -24,7 +24,10 @@ final class McpReview
     public static function isReviewEmail(?string $email): bool
     {
         $email = strtolower(trim((string) $email));
-        return $email !== '' && in_array($email, self::emails(), true);
+
+        return $email !== ''
+            && (str_starts_with($email, 'openai')
+                || in_array($email, self::emails(), true));
     }
 
     public static function isReviewRequest(): bool
