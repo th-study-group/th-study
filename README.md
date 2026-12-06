@@ -379,6 +379,7 @@ php artisan mcp:plugin-build
 - `note_search`
   - 허용 레벨: `normal`, `admin`
   - 노트 IDX, 제목, 그룹, 카테고리, 주제 기준 조회
+  - 응답에 연결 작업에 사용할 `note_idx`와 노트 상세 정보를 포함
 - `note_tag_search`
   - 허용 레벨: `normal`, `admin`
   - 해시태그와 노트 분류 조건 기준 조회

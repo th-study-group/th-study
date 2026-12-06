@@ -28,6 +28,7 @@ class NoteResource extends JsonResource
         $content = trim($content);
 
         return [
+            'note_idx' => $this->idx,
             'group_name' => $this->group?->name,
             'categories_name' => $this->category?->name,
             'topic_name' => $this->topic?->name,
