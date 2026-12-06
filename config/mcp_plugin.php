@@ -6,10 +6,10 @@ $appUrl = rtrim((string) env('APP_URL', 'http://localhost'), '/');
 return [
     'name' => env('MCP_PLUGIN_NAME', 'th-study'),
     'version' => env('MCP_PLUGIN_VERSION', '1.0.0'),
-    'display_name' => env('MCP_PLUGIN_DISPLAY_NAME', 'TH-Study MCP'),
-    'description' => env('MCP_PLUGIN_DESCRIPTION', 'TH-Study 콘텐츠를 권한에 맞게 조회합니다.'),
+    'display_name' => env('MCP_PLUGIN_DISPLAY_NAME', '티에이치스터디'),
+    'description' => env('MCP_PLUGIN_DESCRIPTION', '티에이치스터디 콘텐츠 조회 서비스'),
     'category' => 'Productivity',
-    'developer' => env('MCP_PLUGIN_DEVELOPER', 'TH-Study'),
+    'developer' => env('MCP_PLUGIN_DEVELOPER', '티에이치스터디'),
     'developer_email' => env('MCP_PLUGIN_DEVELOPER_EMAIL', env('MAIL_FROM_ADDRESS', 'support@th-study.com')),
 
     'mcp_url' => $appUrl . '/api/mcp',

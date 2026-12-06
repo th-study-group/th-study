@@ -277,7 +277,30 @@ TH-Study 안에 ChatGPT/Codex 같은 클라이언트가 붙을 수 있도록 MCP
 php artisan mcp:plugin-build
 ```
 
-로컬 HTTP 환경에서만 확인할 때는 `--allow-http`를 사용할 수 있으며, 실제 업로드 전에는 HTTPS 운영 URL로 다시 생성합니다. 결과는 `storage/app/openai_plugin/{plugin-name}.zip`이며 `.codex-plugin/plugin.json`, `.mcp.json`, `assets/logo.png`를 포함합니다.
+로컬 HTTP 환경에서만 확인할 때는 `--allow-http`를 사용할 수 있으며, 실제 업로드 전에는 `.env`의 `APP_URL`을 HTTPS 운영 주소로 설정한 뒤 다시 생성합니다. 결과는 `storage/app/openai_plugin/{plugin-name}.zip`이며 `.codex-plugin/plugin.json`, `.mcp.json`, `assets/logo.png`를 포함합니다.
+
+플러그인 메타데이터는 `config/mcp_plugin.php`에서 관리합니다. `name`은 OpenAI에 등록된 Package name인 `th-study`를 유지하고, `display_name`과 `developer`는 사용자에게 표시되는 브랜드명인 `티에이치스터디`를 사용합니다. 표시 이름에 `MCP`를 붙이면 OpenAI 플러그인 심사에서 이름 수정이 요구될 수 있습니다. 필요하면 `MCP_PLUGIN_NAME`, `MCP_PLUGIN_DISPLAY_NAME`, `MCP_PLUGIN_DEVELOPER`, `MCP_PLUGIN_VERSION` 환경변수로 기본값을 덮어쓸 수 있습니다.
+
+로컬 빌드 예:
+
+```bash
+php artisan mcp:plugin-build --allow-http
+```
+
+OpenAI 업로드용 빌드 전 확인:
+
+```dotenv
+APP_URL=https://www.th-study.com
+MCP_PLUGIN_NAME=th-study
+MCP_PLUGIN_DISPLAY_NAME=티에이치스터디
+MCP_PLUGIN_DEVELOPER=티에이치스터디
+```
+
+운영 URL로 설정한 뒤 다음 명령으로 ZIP을 생성합니다.
+
+```bash
+php artisan mcp:plugin-build
+```
 
 구현 목적:
 
