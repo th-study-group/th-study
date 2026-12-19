@@ -3,7 +3,7 @@
 ## 개사전 스키마 정합성 메모
 
 - `ai_agent_job_histories`의 요청 사용자 컬럼은 `request_user_idx`를 사용한다. 기존 DB에는 정합성 보정 Migration `2026_12_06_000004_align_dog_dictionary_audit_schema`를 적용한다.
-- `dog_dictionaries.term`은 Unique 제약을 사용하며, 개사전 등록은 애플리케이션 중복 검사와 DB 제약을 함께 적용한다.
+- `dog_dictionaries.term`은 일반 인덱스를 사용하며, 동일한 명칭을 여러 의미로 등록할 수 있다.
 
 ## 개사전 및 AI 작업 이력 상세
 
@@ -11,13 +11,13 @@
 
 - 용도: 티에이치스터디 개사전 명칭과 실제 의미를 저장하는 마스터 테이블
 - PK: `idx`
-- `term`: `string(100)`, not null, unique
+- `term`: `string(100)`, not null
 - `meaning`: `string(255)`, not null
 - `category`: `string(50)`, nullable, 자유 입력 카테고리
 - `comment`: `text`, nullable, 상세 코멘트
 - `create_user_idx`, `update_user_idx`, `delete_user_idx`: 사용자 IDX 감사 컬럼
 - `create_datetime`, `update_datetime`, `delete_datetime`: 등록·수정·삭제 일시
-- 인덱스: `term` unique, `category`, `create_user_idx`, `term + delete_datetime`
+- 인덱스: `term`, `category`, `create_user_idx`, `term + delete_datetime`
 - `delete_datetime`을 사용하는 Soft Delete 구조
 
 ### `dog_dictionary_note_map` -> `th_dog_dictionary_note_map`
@@ -773,4 +773,4 @@
 - `dog_dictionaries`: 개사전 명칭, 의미, 자유 입력 카테고리, 코멘트와 등록·수정·삭제 감사 정보를 저장한다.
 - `dog_dictionary_note_map`: `dog_dictionary_idx + note_idx` 복합 PK로 개사전과 노트를 연결한다.
 - `ai_agent_job_histories`: 대상 테이블과 JSON 식별자, 작업 전·후 데이터, AI 에이전트와 인증 사용자를 저장하는 공통 감사 이력이다.
-- 개사전 명칭은 활성·삭제 상태를 포함해 단일 행으로 유지하며, 삭제된 명칭 재등록은 기존 행 복구로 처리한다.
+- 개사전 명칭은 동일한 용어를 여러 의미로 등록할 수 있으며, 각 등록 건은 별도 행과 이력으로 관리한다.

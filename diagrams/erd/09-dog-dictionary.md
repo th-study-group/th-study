@@ -2,7 +2,7 @@
 erDiagram
     DOG_DICTIONARIES {
         bigint idx PK "PK"
-        varchar term UK "개사전 변환 대상 명칭"
+        varchar term "개사전 변환 대상 명칭"
         varchar meaning "개사전 변환 결과 또는 의미"
         varchar category "자유 입력 카테고리"
         text comment "상세 코멘트"

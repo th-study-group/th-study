@@ -406,7 +406,7 @@ php artisan mcp:plugin-build
   - 개사전 IDX 기준 단건 조회
 - `dog_dictionary_create`, `dog_dictionary_bulk_create`
   - 허용 레벨: `normal`, `admin`
-  - 개사전 단건·다건 등록 및 중복 검증
+  - 개사전 단건·다건 등록 및 동일 용어의 복수 의미 지원
 - `dog_dictionary_update`, `dog_dictionary_delete`
   - 허용 레벨: `normal`, `admin`
   - 개사전 수정 및 Soft Delete
@@ -1741,4 +1741,4 @@ tail -f /var/www/th-study/storage/logs/schedule-logs-cleanup-$(date +%F).log
 
 ## 개사전 MCP
 
-티에이치스터디 개사전은 `dog_dictionaries`와 노트 매핑을 통해 개인 용어와 관련 노트를 관리합니다. MCP API는 `POST /api/mcp/tools/dog-dictionaries` 계열 엔드포인트로 검색·단건 조회·등록·수정·삭제·노트 연결·작업 이력 조회를 제공합니다. 변경 작업은 관리자 권한과 검증된 `agent_name`이 필요하고, 다건 등록은 전체 트랜잭션으로 처리됩니다. `term`은 DB Unique 제약으로 중복을 차단하며, 작업 이력에는 실제 DB 컬럼인 `request_user_idx`로 요청 사용자를 기록합니다. 기존 DB는 `2026_12_06_000004_align_dog_dictionary_audit_schema` Migration으로 컬럼과 Unique 제약을 보정합니다.
+티에이치스터디 개사전은 `dog_dictionaries`와 노트 매핑을 통해 개인 용어와 관련 노트를 관리합니다. MCP API는 `POST /api/mcp/tools/dog-dictionaries` 계열 엔드포인트로 검색·단건 조회·등록·수정·삭제·노트 연결·작업 이력 조회를 제공합니다. 변경 작업은 관리자 권한과 검증된 `agent_name`이 필요하고, 다건 등록은 전체 트랜잭션으로 처리됩니다. `term`은 일반 인덱스를 사용하므로 하나의 명칭을 여러 의미로 등록할 수 있으며, 작업 이력에는 실제 DB 컬럼인 `request_user_idx`로 요청 사용자를 기록합니다.

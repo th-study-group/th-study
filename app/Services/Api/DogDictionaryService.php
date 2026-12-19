@@ -6,7 +6,6 @@ use App\Models\AiAgentJobHistory;
 use App\Models\DogDictionary;
 use App\Models\Note;
 use App\Repositories\Api\DogDictionaryRepository;
-use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -52,7 +51,7 @@ class DogDictionaryService
     }
 
     /**
-     * 개사전 항목을 등록하거나 삭제된 항목을 복구한다.
+     * 개사전 항목을 등록한다.
      *
      * @param array $data 개사전 정보 및 작업 메타데이터
      * @param string $agentName 이력에 기록할 AI 에이전트명
@@ -60,28 +59,7 @@ class DogDictionaryService
     public function create(array $data, string $agentName): DogDictionary
     {
         return DB::transaction(function () use ($data, $agentName) {
-            $dictionary = $this->findOrFailDeletedOrActive($data['term']);
-            if ($dictionary?->delete_datetime !== null) {
-                $before = $dictionary->toArray();
-                $dictionary->forceFill(array_merge($this->attributes($data), ['delete_datetime' => null, 'delete_user_idx' => null, 'update_user_idx' => Auth::id()]))->save();
-                $this->history('restore', [$dictionary->idx], $agentName, $before, $dictionary->fresh()->toArray(), $data['job_reason'] ?? null);
-
-                Log::info('[DogDictionary][Restore] 복구 완료', [
-                    'user_idx' => Auth::id(),
-                    'dog_dictionary_idx' => $dictionary->idx,
-                    'agent_name' => $agentName,
-                ]);
-
-                return $dictionary->fresh();
-            }
-            if ($dictionary) {
-                throw ValidationException::withMessages(['term' => '활성 개사전 명칭이 이미 존재합니다.']);
-            }
-            try {
-                $dictionary = DogDictionary::create(array_merge($this->attributes($data), ['create_user_idx' => Auth::id()]));
-            } catch (UniqueConstraintViolationException $e) {
-                throw ValidationException::withMessages(['term' => '개사전 명칭이 중복되었습니다.']);
-            }
+            $dictionary = DogDictionary::create(array_merge($this->attributes($data), ['create_user_idx' => Auth::id()]));
             $this->history(
                 'create',
                 [$dictionary->idx],
@@ -102,7 +80,7 @@ class DogDictionaryService
     }
 
     /**
-     * 여러 개사전 항목을 하나의 트랜잭션으로 등록하거나 복구한다.
+     * 여러 개사전 항목을 하나의 트랜잭션으로 등록한다.
      *
      * @param array $data 등록 항목 및 작업 메타데이터
      * @param string $agentName 이력에 기록할 AI 에이전트명
@@ -111,22 +89,9 @@ class DogDictionaryService
     {
         return DB::transaction(function () use ($data, $agentName) {
             $items = $data['items'];
-            $terms = array_column($items, 'term');
-            if (count($terms) !== count(array_unique($terms))) {
-                throw ValidationException::withMessages(['items' => '요청 내부에 중복된 개사전 명칭이 있습니다.']);
-            }
             $created = [];
             foreach ($items as $item) {
-                $existing = DogDictionary::withTrashed()->where('term', $item['term'])->lockForUpdate()->first();
-                if ($existing && $existing->delete_datetime === null) {
-                    throw ValidationException::withMessages(['items' => "활성 명칭이 이미 존재합니다: {$item['term']}"]);
-                }
-                if ($existing) {
-                    $existing->forceFill(array_merge($this->attributes($item), ['delete_datetime' => null, 'delete_user_idx' => null, 'update_user_idx' => Auth::id()]))->save();
-                    $created[] = $existing;
-                } else {
-                    $created[] = DogDictionary::create(array_merge($this->attributes($item), ['create_user_idx' => Auth::id()]));
-                }
+                $created[] = DogDictionary::create(array_merge($this->attributes($item), ['create_user_idx' => Auth::id()]));
             }
             $ids = array_map(fn ($item) => $item->idx, $created);
             $this->history(
@@ -160,9 +125,6 @@ class DogDictionaryService
         return DB::transaction(function () use ($data, $agentName) {
             $item = DogDictionary::findOrFail($data['idx']);
             $before = $item->toArray();
-            if (isset($data['term']) && DogDictionary::where('term', $data['term'])->where('idx', '!=', $item->idx)->exists()) {
-                throw ValidationException::withMessages(['term' => '활성 개사전 명칭이 이미 존재합니다.']);
-            }
             $item->forceFill(array_merge($this->attributes($data), ['update_user_idx' => Auth::id()]))->save();
             $this->history('update', [$item->idx], $agentName, $before, $item->fresh()->toArray(), $data['job_reason'] ?? null);
 
@@ -305,14 +267,6 @@ class DogDictionaryService
     private function map(int $dictionaryIdx, int $noteIdx): array
     {
         return ['dog_dictionary_idx' => $dictionaryIdx, 'note_idx' => $noteIdx];
-    }
-
-    /**
-     * 행 잠금을 유지하면서 활성 또는 소프트 삭제된 항목을 조회한다.
-     */
-    private function findOrFailDeletedOrActive(string $term): ?DogDictionary
-    {
-        return DogDictionary::withTrashed()->where('term', $term)->lockForUpdate()->first();
     }
 
     /**
