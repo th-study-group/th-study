@@ -322,6 +322,93 @@ erDiagram
         longText exception "not null"
         timestamp failed_at "not null, default CURRENT_TIMESTAMP"
     }
+    th_ai_diaries {
+        bigIncrements idx PK
+        unsignedBigInteger user_idx "소유 사용자 IDX"
+        string_255 title
+        string_255 conversation_identifier "nullable"
+        string_255 topic "nullable"
+        string_100 category "nullable"
+        text summary "nullable"
+        unsignedBigInteger create_user_idx
+        unsignedBigInteger update_user_idx "nullable"
+        unsignedBigInteger delete_user_idx "nullable"
+        dateTime create_datetime
+        dateTime update_datetime "nullable"
+        dateTime delete_datetime "nullable"
+    }
+    th_ai_diary_details {
+        bigIncrements idx PK
+        unsignedBigInteger diary_idx
+        date conversation_date
+        string_255 title
+        text summary "nullable"
+        longText ideas "nullable"
+        longText decisions "nullable"
+        longText result "nullable"
+        longText next_plan "nullable"
+        string_20 agent_name
+        unsignedBigInteger create_user_idx
+        unsignedBigInteger update_user_idx "nullable"
+        unsignedBigInteger delete_user_idx "nullable"
+        dateTime create_datetime
+        dateTime update_datetime "nullable"
+        dateTime delete_datetime "nullable"
+    }
+    th_ai_diary_dog_dictionary_map {
+        unsignedBigInteger diary_detail_idx PK
+        unsignedBigInteger dog_dictionary_idx PK
+    }
+    th_ai_diary_note_map {
+        unsignedBigInteger diary_detail_idx PK
+        unsignedBigInteger note_idx PK
+        string_20 relation_type PK "reference/result"
+    }
+    th_trending_keyword_groups {
+        bigIncrements idx PK
+        unsignedBigInteger user_idx
+        date research_date
+        string_255 title
+        string_100 category "nullable"
+        text summary "nullable"
+        text opinion "nullable"
+        unsignedBigInteger create_user_idx
+        unsignedBigInteger update_user_idx "nullable"
+        unsignedBigInteger delete_user_idx "nullable"
+        dateTime create_datetime
+        dateTime update_datetime "nullable"
+        dateTime delete_datetime "nullable"
+    }
+    th_trending_keywords {
+        bigIncrements idx PK
+        unsignedBigInteger keyword_group_idx
+        unsignedBigInteger user_idx
+        string_255 keyword
+        string_100 category "nullable"
+        string_255 recommended_title "nullable"
+        unsignedInteger recommended_rank "nullable"
+        string_50 recommended_platform "nullable"
+        decimal recommendation_score "nullable"
+        unsignedInteger publication_priority "nullable"
+        tinyInteger use_flag
+        dateTime create_datetime
+    }
+    th_blog_publications {
+        bigIncrements idx PK
+        unsignedBigInteger user_idx
+        string_50 platform
+        string_255 title
+        longText content
+        string_100 category "nullable"
+        string_255 primary_keyword "nullable"
+        text writing_direction "nullable"
+        unsignedBigInteger trending_keyword_idx "nullable"
+        unsignedBigInteger diary_detail_idx "nullable"
+        unsignedBigInteger note_idx "nullable"
+        dateTime written_datetime "nullable"
+        dateTime published_datetime "nullable"
+        dateTime create_datetime
+    }
     th_users ||..o{ th_posts : user_idx
     th_users ||..o{ th_comments : user_idx
     th_posts ||..o{ th_comments : post_idx
@@ -341,6 +428,19 @@ erDiagram
     th_users ||..o{ th_web_push_messages : user_idx
     th_users |o..o{ th_access_logs : user_idx
     th_users |o..o{ th_conversion_logs : user_idx
+    th_users ||..o{ th_ai_diaries : user_idx
+    th_ai_diaries ||..o{ th_ai_diary_details : diary_idx
+    th_ai_diary_details ||--o{ th_ai_diary_dog_dictionary_map : diary_detail_idx
+    th_dog_dictionaries ||--o{ th_ai_diary_dog_dictionary_map : dog_dictionary_idx
+    th_ai_diary_details ||--o{ th_ai_diary_note_map : diary_detail_idx
+    th_notes ||--o{ th_ai_diary_note_map : note_idx
+    th_users ||..o{ th_trending_keyword_groups : user_idx
+    th_trending_keyword_groups ||..o{ th_trending_keywords : keyword_group_idx
+    th_users ||..o{ th_trending_keywords : user_idx
+    th_users ||..o{ th_blog_publications : user_idx
+    th_trending_keywords |o..o{ th_blog_publications : trending_keyword_idx
+    th_ai_diary_details |o..o{ th_blog_publications : diary_detail_idx
+    th_notes |o..o{ th_blog_publications : note_idx
 ```
 
 개사전 및 AI 공통 작업 이력 상세 구조는 `09-dog-dictionary.md`를 참고합니다.

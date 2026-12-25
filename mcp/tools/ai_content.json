@@ -1,0 +1,77 @@
+{
+  "tools": [
+    {
+      "name": "ai_diary_search",
+      "description": "인증 사용자의 AI 다이어리 기본 기록을 제목 기준으로 조회합니다.",
+      "url": "/api/mcp/tools/ai-diaries",
+      "method": "POST",
+      "levels": ["normal", "admin"],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {"type": "integer", "minimum": 1},
+          "title": {"type": "string", "description": "다이어리 제목 포함 검색"},
+          "page": {"type": "integer", "minimum": 1, "default": 1},
+          "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}
+        },
+        "required": []
+      },
+      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
+      "x-meta": {"domain": "ai_diary", "keywords": ["AI 다이어리", "대화 기록"], "comment": "인증 사용자의 AI 다이어리 기본 기록을 조회합니다."}
+    },
+    {
+      "name": "ai_diary_detail_search",
+      "description": "인증 사용자의 AI 다이어리 상세 대화 기록을 조회합니다.",
+      "url": "/api/mcp/tools/ai-diary-details",
+      "method": "POST",
+      "levels": ["normal", "admin"],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {"type": "integer", "minimum": 1},
+          "diary_idx": {"type": "integer", "minimum": 1},
+          "page": {"type": "integer", "minimum": 1, "default": 1},
+          "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}
+        },
+        "required": []
+      },
+      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
+      "x-meta": {"domain": "ai_diary_detail", "keywords": ["AI 다이어리 상세", "대화 상세"], "comment": "인증 사용자의 AI 다이어리 상세 기록을 조회합니다."}
+    },
+    {
+      "name": "trending_keyword_group_search",
+      "description": "인증 사용자의 실시간 키워드 조사 기본 정보를 조회합니다.",
+      "url": "/api/mcp/tools/trending-keyword-groups",
+      "method": "POST",
+      "levels": ["normal", "admin"],
+      "inputSchema": {"type": "object", "properties": {"idx": {"type": "integer", "minimum": 1}, "title": {"type": "string", "description": "조사 제목 포함 검색"}, "page": {"type": "integer", "minimum": 1, "default": 1}, "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}, "required": []},
+      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
+      "x-meta": {"domain": "trending_keyword_group", "keywords": ["실시간 키워드", "키워드 조사"], "comment": "실시간 키워드 조사 기본 정보를 조회합니다."}
+    },
+    {
+      "name": "trending_keyword_search",
+      "description": "인증 사용자의 실시간 키워드 상세 결과를 조회합니다.",
+      "url": "/api/mcp/tools/trending-keywords",
+      "method": "POST",
+      "levels": ["normal", "admin"],
+      "inputSchema": {"type": "object", "properties": {"keyword_group_idx": {"type": "integer", "minimum": 1}, "keyword": {"type": "string", "description": "키워드 포함 검색"}, "page": {"type": "integer", "minimum": 1, "default": 1}, "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}, "required": []},
+      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
+      "x-meta": {"domain": "trending_keyword", "keywords": ["키워드", "추천 키워드"], "comment": "실시간 키워드 상세 결과를 조회합니다."}
+    },
+    {
+      "name": "blog_publication_search",
+      "description": "인증 사용자의 플랫폼별 실제 포스팅 이력을 조회합니다.",
+      "url": "/api/mcp/tools/blog-publications",
+      "method": "POST",
+      "levels": ["normal", "admin"],
+      "inputSchema": {"type": "object", "properties": {"idx": {"type": "integer", "minimum": 1}, "platform": {"type": "string"}, "title": {"type": "string", "description": "포스팅 제목 포함 검색"}, "trending_keyword_idx": {"type": "integer", "minimum": 1}, "diary_detail_idx": {"type": "integer", "minimum": 1}, "page": {"type": "integer", "minimum": 1, "default": 1}, "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}, "required": []},
+      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
+      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
+      "x-meta": {"domain": "blog_publication", "keywords": ["포스팅 이력", "플랫폼 발행"], "comment": "실제 발행된 플랫폼별 포스팅 이력을 조회합니다."}
+    }
+  ]
+}

@@ -774,3 +774,63 @@
 - `dog_dictionary_note_map`: `dog_dictionary_idx + note_idx` 복합 PK로 개사전과 노트를 연결한다.
 - `ai_agent_job_histories`: 대상 테이블과 JSON 식별자, 작업 전·후 데이터, AI 에이전트와 인증 사용자를 저장하는 공통 감사 이력이다.
 - 개사전 명칭은 동일한 용어를 여러 의미로 등록할 수 있으며, 각 등록 건은 별도 행과 이력으로 관리한다.
+
+## AI 다이어리·키워드·포스팅 이력
+
+현재 Migration에 반영된 AI 콘텐츠 관리 테이블은 다음 7개다. 사용자 화면과 MCP Controller·Resource·Tool 연결은 별도 구현 범위이며, 아래 내용은 현재 DB·Model·Repository·Service에 반영된 구조 기준이다.
+
+### `ai_diaries` -> `th_ai_diaries`
+
+- 용도: 인증 사용자별 AI 대화 다이어리 기본 정보
+- PK: `idx`
+- 주요 컬럼: `user_idx`, `title`, `conversation_identifier`, `topic`, `category`, `summary`
+- 감사 컬럼: `create_user_idx`, `update_user_idx`, `delete_user_idx`, `create_datetime`, `update_datetime`, `delete_datetime`
+- `user_idx`와 제목·주제·카테고리는 일반 검색 인덱스를 사용한다.
+
+### `ai_diary_details` -> `th_ai_diary_details`
+
+- 용도: AI 다이어리의 날짜별 상세 대화 기록
+- PK: `idx`
+- 논리 관계: `diary_idx` -> `th_ai_diaries.idx`
+- 주요 컬럼: `conversation_date`, `title`, `summary`, `ideas`, `decisions`, `result`, `next_plan`, `agent_name`
+- `agent_name`은 `chatgpt`, `claude`, `gemini` 입력을 애플리케이션에서 검증한다.
+- 감사 컬럼은 일반 업무 테이블과 동일한 Soft Delete 구조를 사용한다.
+
+### `ai_diary_dog_dictionary_map` -> `th_ai_diary_dog_dictionary_map`
+
+- 용도: AI 다이어리 상세와 개사전의 다대다 연결
+- PK: `diary_detail_idx + dog_dictionary_idx`
+- 동일 상세와 개사전의 중복 연결을 복합키로 차단한다.
+
+### `ai_diary_note_map` -> `th_ai_diary_note_map`
+
+- 용도: AI 다이어리 상세와 노트의 역할별 연결
+- PK: `diary_detail_idx + note_idx + relation_type`
+- `relation_type`: `reference` 또는 `result`
+- 동일 노트가 하나의 다이어리 상세에서 참조와 결과물 역할을 동시에 가질 수 있다.
+
+### `trending_keyword_groups` -> `th_trending_keyword_groups`
+
+- 용도: 실시간 키워드 조사 기본 정보
+- PK: `idx`
+- 주요 컬럼: `user_idx`, `research_date`, `title`, `category`, `summary`, `opinion`
+- 조사일과 제목은 반복 조사를 허용하므로 Unique Index를 사용하지 않는다.
+- 감사 컬럼은 일반 업무 테이블과 동일한 Soft Delete 구조를 사용한다.
+
+### `trending_keywords` -> `th_trending_keywords`
+
+- 용도: 키워드 조사별 개별 추천 결과
+- PK: `idx`
+- 논리 관계: `keyword_group_idx` -> `th_trending_keyword_groups.idx`
+- 주요 컬럼: 키워드, 추천 제목·순위·플랫폼, 예상 유입, 수익 잠재력, 추천 점수, 콘텐츠 방향, 출처 정보, 발행 우선순위
+- `use_flag`는 기존 Note의 공개·사용 여부 명명 규칙을 따른다.
+- 추천 키워드와 발행 우선순위는 서로 다른 컬럼으로 관리한다.
+
+### `blog_publications` -> `th_blog_publications`
+
+- 용도: 실제 발행이 확인된 플랫폼별 포스팅 이력
+- PK: `idx`
+- 주요 컬럼: `user_idx`, `platform`, `title`, `content`, `category`, `primary_keyword`, `writing_direction`
+- 선택 관계: `trending_keyword_idx`, `diary_detail_idx`, `note_idx`
+- 실제 게시일을 모르는 경우 `published_datetime`은 NULL을 허용한다.
+- URL 컬럼은 현재 스키마에 포함하지 않는다.

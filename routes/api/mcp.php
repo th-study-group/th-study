@@ -11,6 +11,9 @@ use App\Http\Controllers\Mcp\Tools\NoteTopicController;
 use App\Http\Controllers\Mcp\Tools\TrafficLogController;
 use App\Http\Controllers\Mcp\Tools\UserController;
 use App\Http\Controllers\Mcp\Tools\DogDictionaryController;
+use App\Http\Controllers\Mcp\Tools\AiDiaryController;
+use App\Http\Controllers\Mcp\Tools\TrendingKeywordController;
+use App\Http\Controllers\Mcp\Tools\BlogPublicationController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/oauth/token', [McpOAuthController::class, 'token'])
@@ -91,4 +94,19 @@ Route::middleware([
 
     Route::post('/tools/dog-dictionaries/by-note', [DogDictionaryController::class, 'byNote'])
         ->name('mcp.tools.dog-dictionary.by-note');
+
+    Route::post('/tools/ai-diaries', [AiDiaryController::class, 'index'])
+        ->name('mcp.tools.ai-diary.index');
+
+    Route::post('/tools/ai-diary-details', [AiDiaryController::class, 'details'])
+        ->name('mcp.tools.ai-diary.detail.index');
+
+    Route::post('/tools/trending-keyword-groups', [TrendingKeywordController::class, 'groups'])
+        ->name('mcp.tools.trending-keyword.group.index');
+
+    Route::post('/tools/trending-keywords', [TrendingKeywordController::class, 'keywords'])
+        ->name('mcp.tools.trending-keyword.index');
+
+    Route::post('/tools/blog-publications', [BlogPublicationController::class, 'index'])
+        ->name('mcp.tools.blog-publication.index');
 });

@@ -1742,3 +1742,9 @@ tail -f /var/www/th-study/storage/logs/schedule-logs-cleanup-$(date +%F).log
 ## 개사전 MCP
 
 티에이치스터디 개사전은 `dog_dictionaries`와 노트 매핑을 통해 개인 용어와 관련 노트를 관리합니다. MCP API는 `POST /api/mcp/tools/dog-dictionaries` 계열 엔드포인트로 검색·단건 조회·등록·수정·삭제·노트 연결·작업 이력 조회를 제공합니다. 변경 작업은 관리자 권한과 검증된 `agent_name`이 필요하고, 다건 등록은 전체 트랜잭션으로 처리됩니다. `term`은 일반 인덱스를 사용하므로 하나의 명칭을 여러 의미로 등록할 수 있으며, 작업 이력에는 실제 DB 컬럼인 `request_user_idx`로 요청 사용자를 기록합니다.
+
+### AI 콘텐츠 관리 데이터 계층
+
+AI 다이어리·실시간 키워드·플랫폼별 포스팅 이력의 DB Migration과 Model, Repository, Service 계층을 추가했습니다. AI 다이어리는 사용자 소유 기본·상세 기록으로 나뉘며, 상세 기록은 개사전과 노트에 연결할 수 있습니다. 노트 연결은 `reference`와 `result` 역할을 구분합니다. 실시간 키워드는 조사 기본과 개별 결과로 분리하고, `use_flag`를 기존 Note 명명 규칙에 맞춰 사용합니다. 포스팅 이력은 실제 발행이 확인된 플랫폼별 데이터를 저장합니다.
+
+현재 해당 기능의 Controller, Resource, MCP Route 및 Tool 정의는 별도 구현 범위이며, 위 설명은 현재 반영된 데이터 계층 기준입니다.

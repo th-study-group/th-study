@@ -6,6 +6,7 @@
 - 기본 확인 순서는 `mcp/tools/*.json` → `mcp/tool.json` 및 `ToolRunner` → `routes/api/mcp.php` → Middleware/인증 → Controller → FormRequest → Service → Repository/Model → Resource/응답 → 로그·예외 처리다.
 - 조회 Tool은 조회 조건·정렬·페이지네이션을, 변경 Tool은 권한·Validation·중복 방지·트랜잭션·작업 이력·실패 시 무결성을 추가로 대조한다.
 - 계획이 필요한 작업은 참고한 기존 Tool과 소스 파일, 재사용할 패턴, 실제 API와 Schema의 차이 여부를 계획에 명시한다.
+- MCP가 아닌 일반 API·배치·도메인 기능을 포함한 모든 백엔드 변경에도 동일한 기존 구현 분석과 코딩 컨벤션 비교 원칙을 적용한다.
 
 ## 1. 목적
 
@@ -14,6 +15,10 @@
 MCP 작업에서는 일반적인 MCP 구현 방식을 임의로 적용하지 않는다.
 
 반드시 현재 TH-STUDY의 기존 MCP 구조와 실제 구현을 먼저 확인하고 동일한 패턴을 우선한다.
+
+여러 MCP 기능을 함께 작업할 때는 요청된 기능별 전체 Tool과 관련 계층을 먼저
+목록화한다. 노트 MCP는 비교 기준으로 사용하되, 대표 Tool 하나만 비교한 뒤
+전체 범위를 완료했다고 판단하지 않는다.
 
 
 # 2. 작업 전 확인
@@ -66,6 +71,16 @@ MCP 관련 작업에서는 작업 계획을 작성하기 전에 다음을 확인
 - MCP API 전용 로그와 Controller/Service의 기능 로그는 서로 대체하지 않는다. 요청 진입·Tool dispatch·권한 거부·Validation 실패·성공·예외 및 변경 이력의 기존 기록 방식을 유지한다.
 
 기존 패턴과 다른 구조가 필요한 경우 임의로 변경하지 않고 작업 계획에 이유를 명시한다.
+
+구현 완료 전 대상 전체 파일을 다시 검토하여 누락된 Tool, Route, Controller, Request,
+Service, Repository, Resource, Model, Migration, 문서 및 테스트가 없는지 확인한다.
+기존 구현과 일치하지 않는 코드가 발견되면 수정 후 같은 비교를 반복한다. 기능이
+동작하거나 테스트가 통과해도 기존 프로젝트의 구조와 컨벤션을 지키지 않으면 완료로
+보고하지 않는다.
+
+Tool 계층의 PHP 코드도 프로젝트 공통 컨벤션을 따른다. 클래스·메서드·배열·쿼리는 멀티라인으로 작성하고 `fn` 대신 `function` 클로저를 사용한다.
+- MCP Controller의 모든 public Tool 메서드는 기존 Note MCP Controller와 같은 OpenAPI attribute 구조를 사용한다. OA가 없는 메서드를 남기지 않으며, 입력 `requestBody`, 응답 `content`, `success`, `message`, `data` 및 페이지네이션 프로퍼티를 실제 API 응답과 대조한다.
+- OA 정의도 포맷터 결과만 믿지 말고 Controller 전체를 대상으로 프로퍼티 누락, 축약된 한 줄 정의, 들여쓰기 불일치를 확인한다.
 
 
 # 4. Tool 기본 구조

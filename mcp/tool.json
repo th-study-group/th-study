@@ -81,6 +81,7 @@
     "mcp/tools/notes.json",
     "mcp/tools/users.json",
     "mcp/tools/traffic.json",
-    "mcp/tools/dog_dictionary.json"
+    "mcp/tools/dog_dictionary.json",
+    "mcp/tools/ai_content.json"
   ]
 }

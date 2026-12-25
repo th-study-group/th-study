@@ -19,7 +19,20 @@ class DogDictionaryRepository
     public function paginateDogDictionaries(array $data): LengthAwarePaginator
     {
         return DogDictionary::query()
-            ->with('notes:idx,subject')
+            ->select([
+                'idx',
+                'term',
+                'meaning',
+                'category',
+                'comment',
+                'create_user_idx',
+                'update_user_idx',
+                'create_datetime',
+                'update_datetime',
+            ])
+            ->with([
+                'notes:idx,subject',
+            ])
             ->when($data['idx'] ?? null, function ($query, $value) {
                 $query->where('idx', $value);
             })
