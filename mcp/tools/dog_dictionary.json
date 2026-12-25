@@ -13,13 +13,16 @@
       "properties": {
         "idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "개사전 IDX 정확히 일치 검색(=). 특정 항목을 조회할 때 사용합니다."
         },
         "term": {
-          "type": "string"
+          "type": "string",
+          "description": "개사전 명칭 포함 검색(LIKE '%키워드%')."
         },
         "meaning": {
-          "type": "string"
+          "type": "string",
+          "description": "개사전에 기록된 실제 의미 포함 검색(LIKE '%키워드%')."
         },
         "category": {
           "type": "string",
@@ -28,13 +31,15 @@
         "page": {
           "type": "integer",
           "minimum": 1,
-          "default": 1
+          "default": 1,
+          "description": "조회 페이지 번호입니다. 기본값은 1입니다."
         },
         "per_page": {
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "default": 20
+          "default": 20,
+          "description": "페이지당 조회 개수입니다. 기본값은 20, 최댓값은 100입니다."
         }
       },
       "required": []
@@ -43,16 +48,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "검색된 개사전 항목 목록입니다. 각 항목은 개사전 IDX, 명칭, 실제 의미, 분류, 코멘트와 등록·수정 정보를 포함합니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     },
@@ -108,7 +117,8 @@
       "properties": {
         "idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "조회할 개사전 항목의 고유 IDX입니다."
         }
       },
       "required": [
@@ -119,16 +129,19 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
           "type": [
             "object",
             "null"
-          ]
+          ],
+          "description": "조회된 개사전 항목입니다. 결과가 없으면 null이며, IDX·명칭·실제 의미·분류·코멘트와 등록·수정 정보를 포함합니다."
         }
       }
     },
@@ -169,11 +182,13 @@
       "properties": {
         "term": {
           "type": "string",
-          "maxLength": 100
+          "maxLength": 100,
+          "description": "등록할 개사전 명칭입니다. 최대 100자입니다."
         },
         "meaning": {
           "type": "string",
-          "maxLength": 255
+          "maxLength": 255,
+          "description": "명칭이 실제로 뜻하는 의미입니다. 최대 255자입니다."
         },
         "category": {
           "type": "string",
@@ -190,10 +205,12 @@
             "chatgpt",
             "claude",
             "gemini"
-          ]
+          ],
+          "description": "이 작업을 수행한 AI 에이전트 이름입니다. chatgpt, claude, gemini 중 하나입니다."
         },
         "job_reason": {
-          "type": "string"
+          "type": "string",
+          "description": "작업을 수행한 이유 또는 요청 배경입니다."
         }
       },
       "required": [
@@ -206,13 +223,16 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "object"
+          "type": "object",
+          "description": "등록된 개사전 항목의 IDX, 명칭, 실제 의미, 분류, 코멘트와 등록·수정 정보를 담은 객체입니다."
         }
       }
     },
@@ -267,26 +287,32 @@
             "properties": {
               "term": {
                 "type": "string",
-                "maxLength": 100
+                "maxLength": 100,
+                "description": "개사전 명칭입니다."
               },
               "meaning": {
                 "type": "string",
-                "maxLength": 255
+                "maxLength": 255,
+                "description": "개사전에 기록된 실제 의미입니다."
               },
               "category": {
                 "type": "string",
-                "maxLength": 50
+                "maxLength": 50,
+                "description": "분류 또는 카테고리 값입니다."
               },
               "comment": {
-                "type": "string"
+                "type": "string",
+                "description": "보충 코멘트입니다."
               }
             },
             "required": [
               "term",
               "meaning"
             ],
-            "additionalProperties": false
-          }
+            "additionalProperties": false,
+            "description": "일괄 처리할 항목 목록입니다."
+          },
+          "description": "일괄 처리할 항목 목록입니다."
         },
         "agent_name": {
           "type": "string",
@@ -294,10 +320,12 @@
             "chatgpt",
             "claude",
             "gemini"
-          ]
+          ],
+          "description": "작업을 수행한 AI 에이전트 이름입니다."
         },
         "job_reason": {
-          "type": "string"
+          "type": "string",
+          "description": "작업을 수행한 이유 또는 요청 배경입니다."
         }
       },
       "required": [
@@ -309,13 +337,16 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "요청 결과 데이터입니다."
         }
       }
     },
@@ -360,22 +391,27 @@
       "properties": {
         "idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "대상 항목의 고유 IDX입니다."
         },
         "term": {
           "type": "string",
-          "maxLength": 100
+          "maxLength": 100,
+          "description": "개사전 명칭입니다."
         },
         "meaning": {
           "type": "string",
-          "maxLength": 255
+          "maxLength": 255,
+          "description": "개사전에 기록된 실제 의미입니다."
         },
         "category": {
           "type": "string",
-          "maxLength": 50
+          "maxLength": 50,
+          "description": "분류 또는 카테고리 값입니다."
         },
         "comment": {
-          "type": "string"
+          "type": "string",
+          "description": "보충 코멘트입니다."
         },
         "agent_name": {
           "type": "string",
@@ -383,10 +419,12 @@
             "chatgpt",
             "claude",
             "gemini"
-          ]
+          ],
+          "description": "작업을 수행한 AI 에이전트 이름입니다."
         },
         "job_reason": {
-          "type": "string"
+          "type": "string",
+          "description": "작업을 수행한 이유 또는 요청 배경입니다."
         }
       },
       "required": [
@@ -398,13 +436,16 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "object"
+          "type": "object",
+          "description": "data 값입니다."
         }
       }
     },
@@ -451,7 +492,8 @@
       "properties": {
         "idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "대상 항목의 고유 IDX입니다."
         },
         "agent_name": {
           "type": "string",
@@ -459,10 +501,12 @@
             "chatgpt",
             "claude",
             "gemini"
-          ]
+          ],
+          "description": "작업을 수행한 AI 에이전트 이름입니다."
         },
         "job_reason": {
-          "type": "string"
+          "type": "string",
+          "description": "작업을 수행한 이유 또는 요청 배경입니다."
         }
       },
       "required": [
@@ -474,10 +518,12 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         }
       }
     },
@@ -521,11 +567,13 @@
       "properties": {
         "idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "대상 항목의 고유 IDX입니다."
         },
         "note_idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "노트의 고유 IDX입니다."
         },
         "agent_name": {
           "type": "string",
@@ -533,10 +581,12 @@
             "chatgpt",
             "claude",
             "gemini"
-          ]
+          ],
+          "description": "작업을 수행한 AI 에이전트 이름입니다."
         },
         "job_reason": {
-          "type": "string"
+          "type": "string",
+          "description": "작업을 수행한 이유 또는 요청 배경입니다."
         }
       },
       "required": [
@@ -549,10 +599,12 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         }
       }
     },
@@ -597,11 +649,13 @@
       "properties": {
         "idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "대상 항목의 고유 IDX입니다."
         },
         "note_idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "노트의 고유 IDX입니다."
         },
         "agent_name": {
           "type": "string",
@@ -609,10 +663,12 @@
             "chatgpt",
             "claude",
             "gemini"
-          ]
+          ],
+          "description": "작업을 수행한 AI 에이전트 이름입니다."
         },
         "job_reason": {
-          "type": "string"
+          "type": "string",
+          "description": "작업을 수행한 이유 또는 요청 배경입니다."
         }
       },
       "required": [
@@ -625,10 +681,12 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         }
       }
     },
@@ -678,13 +736,15 @@
         "page": {
           "type": "integer",
           "minimum": 1,
-          "default": 1
+          "default": 1,
+          "description": "조회 페이지 번호입니다. 기본값은 1입니다."
         },
         "per_page": {
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "default": 20
+          "default": 20,
+          "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
         }
       },
       "required": []
@@ -693,16 +753,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "AI 작업 이력 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     },
@@ -751,18 +815,21 @@
       "properties": {
         "idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "대상 항목의 고유 IDX입니다."
         },
         "page": {
           "type": "integer",
           "minimum": 1,
-          "default": 1
+          "default": 1,
+          "description": "조회 페이지 번호입니다. 기본값은 1입니다."
         },
         "per_page": {
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "default": 20
+          "default": 20,
+          "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
         }
       },
       "required": [
@@ -773,16 +840,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "해당 개사전 항목과 연결된 노트 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     },
@@ -828,18 +899,21 @@
       "properties": {
         "note_idx": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "노트의 고유 IDX입니다."
         },
         "page": {
           "type": "integer",
           "minimum": 1,
-          "default": 1
+          "default": 1,
+          "description": "조회 페이지 번호입니다. 기본값은 1입니다."
         },
         "per_page": {
           "type": "integer",
           "minimum": 1,
           "maximum": 100,
-          "default": 20
+          "default": 20,
+          "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
         }
       },
       "required": [
@@ -850,16 +924,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "해당 노트에 연결된 개사전 항목 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     },

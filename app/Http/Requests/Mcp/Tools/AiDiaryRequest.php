@@ -34,7 +34,7 @@ class AiDiaryRequest extends FormRequest
         return [
             'idx' => ['nullable', 'required_if:action,update,destroy,detail_update,detail_destroy', 'integer', 'min:1'],
             'target_table' => ['nullable', 'required_with:target_idx', 'in:th_ai_diaries,th_ai_diary_details,dog_dictionaries,th_trending_keyword_groups,th_trending_keywords,th_blog_publications'],
-            'target_idx' => ['nullable', 'required_with:target_table', 'integer', 'min:1'],
+            'target_idx' => ['nullable', 'integer', 'min:1'],
             'diary_idx' => ['nullable', 'required_if:action,detail_store', 'integer', 'min:1'],
             'diary_detail_idx' => ['nullable', 'required_if:action,map,unmap', 'integer', 'min:1'],
             'title' => ['nullable', 'required_if:action,store,detail_store', 'string', 'max:255'],

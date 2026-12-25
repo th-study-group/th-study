@@ -63,16 +63,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "노트 그룹 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     }
@@ -149,16 +153,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "지정한 그룹의 노트 카테고리 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     }
@@ -235,16 +243,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "지정한 그룹과 카테고리의 노트 주제 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     }
@@ -343,16 +355,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "검색된 노트 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     }
@@ -441,16 +457,20 @@
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "요청 처리 성공 여부입니다."
         },
         "message": {
-          "type": "string"
+          "type": "string",
+          "description": "요청 처리 결과를 설명하는 메시지입니다."
         },
         "data": {
-          "type": "array"
+          "type": "array",
+          "description": "해시태그와 연결된 노트 목록입니다."
         },
         "pagination": {
-          "type": "object"
+          "type": "object",
+          "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
         }
       }
     }

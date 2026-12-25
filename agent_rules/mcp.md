@@ -152,6 +152,15 @@ description은 GPT가 Tool의 용도를 판단할 수 있도록 작성한다.
 블로그 게시글을 제목, 상태, 작성일 기준으로 조회합니다.
 ```
 
+## Schema property 설명
+
+- 새 Tool을 추가하거나 기존 Tool Schema를 수정할 때 같은 도메인의 기존 Tool을 먼저 확인하고, `inputSchema`와 `outputSchema`의 구조·표현·상세 수준을 일관되게 맞춘다.
+- `inputSchema.properties`와 `outputSchema.properties`의 모든 프로퍼티에 `description`을 작성한다. `items.properties` 등 중첩된 객체의 프로퍼티도 빠뜨리지 않는다.
+- 입력 설명에는 값의 의미, 검색 방식(정확히 일치·포함 등), 필수 여부, 기본값·허용 범위 및 다른 필드와 함께 써야 하는 조건을 실제 Request/Service 동작에 맞게 적는다.
+- 출력 설명에는 반환 데이터의 의미와 형식, nullable 여부 및 페이지네이션 정보를 실제 Resource와 응답 구조에 맞게 적는다. `success`, `message`, `data`, `pagination`도 각각 설명한다.
+- 설명을 위해 API가 지원하지 않는 제약이나 응답 필드를 Schema에 추가하지 않는다. 기존 설명을 복사할 때는 대상 Tool의 실제 입력·응답과 일치하는지 확인한다.
+- 구현 완료 전 대상 Tool 전체의 입력·출력 Schema를 재귀적으로 확인하여 설명 누락과 실제 Backend 불일치가 없는지 검증한다.
+
 
 # 7. levels
 
@@ -501,7 +510,7 @@ Tool Schema 작성 시 다음 원칙을 따른다.
 - AI 다이어리 기본 응답과 상세 응답은 별도 Resource를 사용한다. 기본 PK는 `ai_diary_idx`, 상세 PK는 `ai_diary_detail_idx`, 상위 기본 다이어리를 가리키는 FK는 `diary_idx`로 표현한다. 상세의 `ai_diary_idx`는 상세 PK alias가 아니라 `diary_idx`와 같은 부모 FK의 기존 호환 alias다. 기존 응답 필드를 제거하거나 바꿀 때는 MCP 클라이언트 호환성을 확인하고, 유지하는 alias는 Tool 설명과 outputSchema에 표시한다.
 - 실시간 키워드 그룹과 상세 결과도 별도 Resource를 사용한다. 그룹 PK는 `trending_keyword_group_idx`, 상세 PK는 `trending_keyword_idx`, 상세의 부모 그룹 FK는 `keyword_group_idx`로 구분한다. 그룹 조회와 그룹 CRUD에는 그룹 Resource를, 상세 조회·CRUD·Bulk Store에는 상세 Resource를 일관되게 적용한다. Resource 필드에 필요한 Repository `select()` 컬럼, Controller OpenAPI 응답 스키마, Tool `outputSchema`와 description을 함께 맞춘다. 기존 호환 alias를 유지하면 실제 PK/FK 의미를 설명에 명시한다.
 - `agent_name`은 상세 기록에만 반환한다. 기본 다이어리 등록·수정 요청의 `agent_name`은 공통 작업 이력의 실행 에이전트 정보로 취급하며 기본 레코드 필드로 응답하지 않는다.
-- `conversation_date`는 날짜 전용 `YYYY-MM-DD`로, `*_datetime`은 기존 `Y-m-d H:i:s` 문자열과 애플리케이션 시간대를 사용한다. 공통 AI 작업 이력 조회 Tool의 범위는 `target_table` 입력과 Repository 조건을 확인해 설명한다. 개사전 작업 이력의 기존 `target_table` 값은 `dog_dictionaries`다.
+- `conversation_date`는 날짜 전용 `YYYY-MM-DD`로, `*_datetime`은 기존 `Y-m-d H:i:s` 문자열과 애플리케이션 시간대를 사용한다. 공통 AI 작업 이력 조회는 필터가 없으면 요청 사용자 전체, `target_table`만 있으면 해당 도메인 전체, 두 조건이 있으면 특정 대상 이력을 조회한다. `target_idx` 단독 입력은 도메인 간 PK 중복을 막기 위해 허용하지 않는다. 개사전 작업 이력은 기존 `target_table` 값 `dog_dictionaries`와 배열형 `target_identifier` 식별 규칙을 유지한다.
 - 조회 Tool과 변경 Tool은 이름·description·`annotations`를 분리한다. 변경 Tool의 `readOnlyHint`와 `destructiveHint`는 실제 Route 동작과 일치해야 한다.
 - AI 콘텐츠 변경 Tool은 FormRequest의 허용 필드, 필수값, `agent_name`, 매핑 관계 유형과 실제 Controller 응답을 기준으로 `inputSchema`를 작성한다.
 - Tool JSON에 Tool을 추가한 뒤 `ToolRunner::listTools()` 로딩, `routes/api/mcp.php` 연결, Controller OpenAPI 정의와 실제 응답을 함께 확인한다.

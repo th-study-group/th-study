@@ -14,7 +14,8 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "title": {
             "type": "string",
@@ -23,13 +24,15 @@
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "조회 페이지 번호입니다. 기본값은 1입니다."
           },
           "per_page": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 20
+            "default": 20,
+            "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
           }
         },
         "required": []
@@ -38,7 +41,8 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "data": {
             "type": "array",
@@ -46,32 +50,56 @@
               "type": "object",
               "properties": {
                 "ai_diary_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "AI 다이어리 고유 IDX입니다."
                 },
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "제목입니다."
                 },
                 "conversation_identifier": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "대화 식별자입니다."
                 },
                 "topic": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "주제입니다."
                 },
                 "category": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "분류 또는 카테고리 값입니다."
                 },
                 "summary": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "요약 내용입니다."
                 },
                 "create_datetime": {
-                  "type": ["string", "null"],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "Y-m-d H:i:s, application timezone"
                 }
-              }
-            }
+              },
+              "description": "일괄 처리할 항목 목록입니다."
+            },
+            "description": "요청 결과 데이터입니다."
           },
           "pagination": {
-            "type": "object"
+            "type": "object",
+            "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
           }
         }
       },
@@ -104,22 +132,26 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "diary_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "부모 AI 다이어리 IDX입니다."
           },
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "조회 페이지 번호입니다. 기본값은 1입니다."
           },
           "per_page": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 20
+            "default": 20,
+            "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
           }
         },
         "required": []
@@ -128,7 +160,8 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "data": {
             "type": "array",
@@ -136,7 +169,8 @@
               "type": "object",
               "properties": {
                 "ai_diary_detail_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "AI 다이어리 상세 기록 고유 IDX입니다."
                 },
                 "ai_diary_idx": {
                   "type": "integer",
@@ -147,24 +181,32 @@
                   "description": "부모 AI 다이어리 FK"
                 },
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "제목입니다."
                 },
                 "conversation_date": {
                   "type": "string",
                   "description": "YYYY-MM-DD"
                 },
                 "agent_name": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "작업을 수행한 AI 에이전트 이름입니다."
                 },
                 "create_datetime": {
-                  "type": ["string", "null"],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "Y-m-d H:i:s, application timezone"
                 }
-              }
-            }
+              },
+              "description": "일괄 처리할 항목 목록입니다."
+            },
+            "description": "요청 결과 데이터입니다."
           },
           "pagination": {
-            "type": "object"
+            "type": "object",
+            "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
           }
         }
       },
@@ -197,7 +239,8 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "title": {
             "type": "string",
@@ -206,13 +249,15 @@
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "조회 페이지 번호입니다. 기본값은 1입니다."
           },
           "per_page": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 20
+            "default": 20,
+            "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
           }
         },
         "required": []
@@ -221,7 +266,8 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "data": {
             "type": "array",
@@ -229,56 +275,101 @@
               "type": "object",
               "properties": {
                 "trending_keyword_group_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "키워드 조사 그룹 고유 IDX입니다."
                 },
                 "trending_keyword_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "연결된 추천 키워드 IDX입니다."
                 },
                 "user_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "로그인 사용자 IDX입니다."
                 },
                 "research_date": {
                   "type": "string",
-                  "format": "date"
+                  "format": "date",
+                  "description": "조사 날짜입니다."
                 },
                 "title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "제목입니다."
                 },
                 "category": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "분류 또는 카테고리 값입니다."
                 },
                 "summary": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "요약 내용입니다."
                 },
                 "opinion": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "조사 의견입니다."
                 },
                 "create_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "등록한 사용자 IDX입니다."
                 },
                 "update_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "수정한 사용자 IDX입니다."
                 },
                 "delete_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "삭제한 사용자 IDX입니다."
                 },
                 "create_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "등록 일시입니다."
                 },
                 "update_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "수정 일시입니다."
                 },
                 "delete_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "삭제 일시입니다."
                 }
-              }
-            }
+              },
+              "description": "일괄 처리할 항목 목록입니다."
+            },
+            "description": "요청 결과 데이터입니다."
           },
           "pagination": {
-            "type": "object"
+            "type": "object",
+            "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           }
         }
       },
@@ -310,11 +401,13 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "keyword_group_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "키워드 조사 그룹 IDX입니다."
           },
           "keyword": {
             "type": "string",
@@ -323,13 +416,15 @@
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "조회 페이지 번호입니다. 기본값은 1입니다."
           },
           "per_page": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 20
+            "default": 20,
+            "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
           }
         },
         "required": []
@@ -338,7 +433,8 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "data": {
             "type": "array",
@@ -346,88 +442,177 @@
               "type": "object",
               "properties": {
                 "trending_keyword_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "연결된 추천 키워드 IDX입니다."
                 },
                 "keyword_group_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "키워드 조사 그룹 IDX입니다."
                 },
                 "user_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "로그인 사용자 IDX입니다."
                 },
                 "keyword": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "키워드입니다."
                 },
                 "category": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "분류 또는 카테고리 값입니다."
                 },
                 "recommended_title": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "추천 제목입니다."
                 },
                 "recommended_rank": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "추천 순위입니다."
                 },
                 "recommended_platform": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "추천 플랫폼입니다."
                 },
                 "expected_traffic": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "예상 유입 정보입니다."
                 },
                 "revenue_potential": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "예상 수익성 정보입니다."
                 },
                 "recommendation_score": {
-                  "type": ["number", "null"]
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "추천 점수입니다."
                 },
                 "selection_reason": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "추천 이유입니다."
                 },
                 "core_content": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "핵심 콘텐츠 요약입니다."
                 },
                 "writing_direction": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "작성 방향입니다."
                 },
                 "traffic_type": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "예상 유입 유형입니다."
                 },
                 "source_info": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "출처 정보입니다."
                 },
                 "publication_priority": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "발행 우선순위입니다."
                 },
                 "comment": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "보충 코멘트입니다."
                 },
                 "use_flag": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "사용 여부 값입니다."
                 },
                 "create_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "등록한 사용자 IDX입니다."
                 },
                 "update_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "수정한 사용자 IDX입니다."
                 },
                 "delete_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "삭제한 사용자 IDX입니다."
                 },
                 "create_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "등록 일시입니다."
                 },
                 "update_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "수정 일시입니다."
                 },
                 "delete_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "삭제 일시입니다."
                 }
-              }
-            }
+              },
+              "description": "일괄 처리할 항목 목록입니다."
+            },
+            "description": "요청 결과 데이터입니다."
           },
           "pagination": {
-            "type": "object"
+            "type": "object",
+            "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           }
         }
       },
@@ -459,10 +644,12 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "platform": {
-            "type": "string"
+            "type": "string",
+            "description": "발행 플랫폼 이름입니다."
           },
           "title": {
             "type": "string",
@@ -470,22 +657,26 @@
           },
           "trending_keyword_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "연결된 추천 키워드 IDX입니다."
           },
           "diary_detail_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "연결된 AI 다이어리 상세 IDX입니다."
           },
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "조회 페이지 번호입니다. 기본값은 1입니다."
           },
           "per_page": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 20
+            "default": 20,
+            "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
           }
         },
         "required": []
@@ -494,13 +685,16 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "data": {
-            "type": "array"
+            "type": "array",
+            "description": "요청 결과 데이터입니다."
           },
           "pagination": {
-            "type": "object"
+            "type": "object",
+            "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
           }
         }
       },
@@ -520,7 +714,7 @@
     },
     {
       "name": "ai_diary_history_search",
-      "description": "인증 사용자가 수행한 공통 AI 작업 이력을 조회합니다. 다이어리·상세·개사전·키워드·포스팅 도메인의 이력을 포함하며, target_table은 저장된 대상명으로 필터링하고 target_idx는 대상 IDX로 필터링합니다.",
+      "description": "인증 사용자의 공통 AI 작업 이력을 조회합니다. 필터가 없으면 전체 이력, target_table만 전달하면 해당 도메인 전체 이력을 조회합니다. 특정 대상 이력 조회에는 target_table과 target_idx를 함께 전달해야 합니다. target_idx만 전달하는 요청은 허용하지 않습니다.",
       "url": "/api/mcp/tools/ai-diary-history",
       "method": "POST",
       "levels": [
@@ -539,22 +733,26 @@
               "th_trending_keyword_groups",
               "th_trending_keywords",
               "th_blog_publications"
-            ]
+            ],
+            "description": "저장된 대상 도메인명으로 필터링합니다. 단독 전달 시 해당 도메인의 전체 작업 이력을 조회합니다."
           },
           "target_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 IDX입니다. target_table과 함께 전달해야 합니다."
           },
           "page": {
             "type": "integer",
             "minimum": 1,
-            "default": 1
+            "default": 1,
+            "description": "조회 페이지 번호입니다. 기본값은 1입니다."
           },
           "per_page": {
             "type": "integer",
             "minimum": 1,
             "maximum": 100,
-            "default": 20
+            "default": 20,
+            "description": "페이지당 조회 개수입니다. 기본값과 최댓값은 Tool 정의를 따릅니다."
           }
         },
         "required": []
@@ -563,13 +761,16 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "data": {
-            "type": "array"
+            "type": "array",
+            "description": "요청 결과 데이터입니다."
           },
           "pagination": {
-            "type": "object"
+            "type": "object",
+            "description": "현재 페이지, 페이지당 개수, 전체 결과 수 등 페이지네이션 정보입니다."
           }
         }
       },
@@ -601,19 +802,24 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "conversation_identifier": {
-            "type": "string"
+            "type": "string",
+            "description": "대화 식별자입니다."
           },
           "topic": {
-            "type": "string"
+            "type": "string",
+            "description": "주제입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "summary": {
-            "type": "string"
+            "type": "string",
+            "description": "요약 내용입니다."
           },
           "agent_name": {
             "type": "string",
@@ -621,10 +827,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -659,22 +867,28 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "conversation_identifier": {
-            "type": "string"
+            "type": "string",
+            "description": "대화 식별자입니다."
           },
           "topic": {
-            "type": "string"
+            "type": "string",
+            "description": "주제입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "summary": {
-            "type": "string"
+            "type": "string",
+            "description": "요약 내용입니다."
           },
           "agent_name": {
             "type": "string",
@@ -682,10 +896,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -720,10 +936,12 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           },
           "agent_name": {
             "type": "string",
@@ -731,7 +949,8 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           }
         },
         "required": [
@@ -766,7 +985,8 @@
         "properties": {
           "keyword_group_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "키워드 조사 그룹 IDX입니다."
           },
           "items": {
             "type": "array",
@@ -774,66 +994,84 @@
               "type": "object",
               "properties": {
                 "keyword": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "키워드입니다."
                 },
                 "category": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "분류 또는 카테고리 값입니다."
                 },
                 "recommended_title": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "추천 제목입니다."
                 },
                 "recommended_rank": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "description": "추천 순위입니다."
                 },
                 "recommended_platform": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "추천 플랫폼입니다."
                 },
                 "expected_traffic": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "예상 유입 정보입니다."
                 },
                 "revenue_potential": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "예상 수익성 정보입니다."
                 },
                 "recommendation_score": {
                   "type": "number",
                   "minimum": 0,
-                  "maximum": 100
+                  "maximum": 100,
+                  "description": "추천 점수입니다."
                 },
                 "selection_reason": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "추천 이유입니다."
                 },
                 "core_content": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "핵심 콘텐츠 요약입니다."
                 },
                 "writing_direction": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "작성 방향입니다."
                 },
                 "traffic_type": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "예상 유입 유형입니다."
                 },
                 "source_info": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "출처 정보입니다."
                 },
                 "publication_priority": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "description": "발행 우선순위입니다."
                 },
                 "comment": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "보충 코멘트입니다."
                 },
                 "use_flag": {
                   "type": "integer",
                   "enum": [
                     0,
                     1
-                  ]
+                  ],
+                  "description": "사용 여부 값입니다."
                 }
               },
               "required": [
                 "keyword"
-              ]
-            }
+              ],
+              "description": "일괄 처리할 항목 목록입니다."
+            },
+            "description": "일괄 처리할 항목 목록입니다."
           },
           "agent_name": {
             "type": "string",
@@ -841,10 +1079,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -868,10 +1108,12 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           },
           "data": {
             "type": "array",
@@ -879,82 +1121,169 @@
               "type": "object",
               "properties": {
                 "trending_keyword_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "연결된 추천 키워드 IDX입니다."
                 },
                 "keyword_group_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "키워드 조사 그룹 IDX입니다."
                 },
                 "user_idx": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "로그인 사용자 IDX입니다."
                 },
                 "keyword": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "키워드입니다."
                 },
                 "category": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "분류 또는 카테고리 값입니다."
                 },
                 "recommended_title": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "추천 제목입니다."
                 },
                 "recommended_rank": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "추천 순위입니다."
                 },
                 "recommended_platform": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "추천 플랫폼입니다."
                 },
                 "expected_traffic": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "예상 유입 정보입니다."
                 },
                 "revenue_potential": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "예상 수익성 정보입니다."
                 },
                 "recommendation_score": {
-                  "type": ["number", "null"]
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "추천 점수입니다."
                 },
                 "selection_reason": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "추천 이유입니다."
                 },
                 "core_content": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "핵심 콘텐츠 요약입니다."
                 },
                 "writing_direction": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "작성 방향입니다."
                 },
                 "traffic_type": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "예상 유입 유형입니다."
                 },
                 "source_info": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "출처 정보입니다."
                 },
                 "publication_priority": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "발행 우선순위입니다."
                 },
                 "comment": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "보충 코멘트입니다."
                 },
                 "use_flag": {
-                  "type": "integer"
+                  "type": "integer",
+                  "description": "사용 여부 값입니다."
                 },
                 "create_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "등록한 사용자 IDX입니다."
                 },
                 "update_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "수정한 사용자 IDX입니다."
                 },
                 "delete_user_idx": {
-                  "type": ["integer", "null"]
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "삭제한 사용자 IDX입니다."
                 },
                 "create_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "등록 일시입니다."
                 },
                 "update_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "수정 일시입니다."
                 },
                 "delete_datetime": {
-                  "type": ["string", "null"]
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "삭제 일시입니다."
                 }
-              }
-            }
+              },
+              "description": "일괄 처리할 항목 목록입니다."
+            },
+            "description": "요청 결과 데이터입니다."
           }
         }
       }
@@ -973,29 +1302,37 @@
         "properties": {
           "diary_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "부모 AI 다이어리 IDX입니다."
           },
           "conversation_date": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "대화 날짜입니다."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "summary": {
-            "type": "string"
+            "type": "string",
+            "description": "요약 내용입니다."
           },
           "ideas": {
-            "type": "string"
+            "type": "string",
+            "description": "기록된 아이디어입니다."
           },
           "decisions": {
-            "type": "string"
+            "type": "string",
+            "description": "기록된 결정 사항입니다."
           },
           "result": {
-            "type": "string"
+            "type": "string",
+            "description": "작업 결과입니다."
           },
           "next_plan": {
-            "type": "string"
+            "type": "string",
+            "description": "후속 계획입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1003,10 +1340,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1043,29 +1382,37 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "conversation_date": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "대화 날짜입니다."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "summary": {
-            "type": "string"
+            "type": "string",
+            "description": "요약 내용입니다."
           },
           "ideas": {
-            "type": "string"
+            "type": "string",
+            "description": "기록된 아이디어입니다."
           },
           "decisions": {
-            "type": "string"
+            "type": "string",
+            "description": "기록된 결정 사항입니다."
           },
           "result": {
-            "type": "string"
+            "type": "string",
+            "description": "작업 결과입니다."
           },
           "next_plan": {
-            "type": "string"
+            "type": "string",
+            "description": "후속 계획입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1073,10 +1420,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1110,10 +1459,12 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1121,7 +1472,8 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           }
         },
         "required": [
@@ -1155,22 +1507,26 @@
         "properties": {
           "diary_detail_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "연결된 AI 다이어리 상세 IDX입니다."
           },
           "dog_dictionary_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "dog_dictionary_idx 값입니다."
           },
           "note_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "노트의 고유 IDX입니다."
           },
           "relation_type": {
             "type": "string",
             "enum": [
               "reference",
               "result"
-            ]
+            ],
+            "description": "relation_type 값입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1178,10 +1534,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1216,22 +1574,26 @@
         "properties": {
           "diary_detail_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "연결된 AI 다이어리 상세 IDX입니다."
           },
           "dog_dictionary_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "dog_dictionary_idx 값입니다."
           },
           "note_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "노트의 고유 IDX입니다."
           },
           "relation_type": {
             "type": "string",
             "enum": [
               "reference",
               "result"
-            ]
+            ],
+            "description": "relation_type 값입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1239,10 +1601,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1277,19 +1641,24 @@
         "properties": {
           "research_date": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "조사 날짜입니다."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "summary": {
-            "type": "string"
+            "type": "string",
+            "description": "요약 내용입니다."
           },
           "opinion": {
-            "type": "string"
+            "type": "string",
+            "description": "조사 의견입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1297,10 +1666,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1324,58 +1695,102 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           },
           "data": {
             "type": "object",
             "properties": {
               "trending_keyword_group_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "키워드 조사 그룹 고유 IDX입니다."
               },
               "trending_keyword_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "연결된 추천 키워드 IDX입니다."
               },
               "user_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "로그인 사용자 IDX입니다."
               },
               "research_date": {
                 "type": "string",
-                "format": "date"
+                "format": "date",
+                "description": "조사 날짜입니다."
               },
               "title": {
-                "type": "string"
+                "type": "string",
+                "description": "제목입니다."
               },
               "category": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "분류 또는 카테고리 값입니다."
               },
               "summary": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "요약 내용입니다."
               },
               "opinion": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "조사 의견입니다."
               },
               "create_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "등록한 사용자 IDX입니다."
               },
               "update_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "수정한 사용자 IDX입니다."
               },
               "delete_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "삭제한 사용자 IDX입니다."
               },
               "create_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "등록 일시입니다."
               },
               "update_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "수정 일시입니다."
               },
               "delete_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "삭제 일시입니다."
               }
-            }
+            },
+            "description": "data 값입니다."
           }
         }
       }
@@ -1394,23 +1809,29 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "research_date": {
             "type": "string",
-            "format": "date"
+            "format": "date",
+            "description": "조사 날짜입니다."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "summary": {
-            "type": "string"
+            "type": "string",
+            "description": "요약 내용입니다."
           },
           "opinion": {
-            "type": "string"
+            "type": "string",
+            "description": "조사 의견입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1418,10 +1839,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1444,58 +1867,102 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           },
           "data": {
             "type": "object",
             "properties": {
               "trending_keyword_group_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "키워드 조사 그룹 고유 IDX입니다."
               },
               "trending_keyword_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "연결된 추천 키워드 IDX입니다."
               },
               "user_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "로그인 사용자 IDX입니다."
               },
               "research_date": {
                 "type": "string",
-                "format": "date"
+                "format": "date",
+                "description": "조사 날짜입니다."
               },
               "title": {
-                "type": "string"
+                "type": "string",
+                "description": "제목입니다."
               },
               "category": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "분류 또는 카테고리 값입니다."
               },
               "summary": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "요약 내용입니다."
               },
               "opinion": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "조사 의견입니다."
               },
               "create_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "등록한 사용자 IDX입니다."
               },
               "update_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "수정한 사용자 IDX입니다."
               },
               "delete_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "삭제한 사용자 IDX입니다."
               },
               "create_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "등록 일시입니다."
               },
               "update_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "수정 일시입니다."
               },
               "delete_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "삭제 일시입니다."
               }
-            }
+            },
+            "description": "data 값입니다."
           }
         }
       }
@@ -1514,7 +1981,8 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1522,10 +1990,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1548,58 +2018,102 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           },
           "data": {
             "type": "object",
             "properties": {
               "trending_keyword_group_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "키워드 조사 그룹 고유 IDX입니다."
               },
               "trending_keyword_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "연결된 추천 키워드 IDX입니다."
               },
               "user_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "로그인 사용자 IDX입니다."
               },
               "research_date": {
                 "type": "string",
-                "format": "date"
+                "format": "date",
+                "description": "조사 날짜입니다."
               },
               "title": {
-                "type": "string"
+                "type": "string",
+                "description": "제목입니다."
               },
               "category": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "분류 또는 카테고리 값입니다."
               },
               "summary": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "요약 내용입니다."
               },
               "opinion": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "조사 의견입니다."
               },
               "create_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "등록한 사용자 IDX입니다."
               },
               "update_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "수정한 사용자 IDX입니다."
               },
               "delete_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "삭제한 사용자 IDX입니다."
               },
               "create_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "등록 일시입니다."
               },
               "update_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "수정 일시입니다."
               },
               "delete_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "삭제 일시입니다."
               }
-            }
+            },
+            "description": "data 값입니다."
           }
         }
       }
@@ -1618,59 +2132,76 @@
         "properties": {
           "keyword_group_idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "키워드 조사 그룹 IDX입니다."
           },
           "keyword": {
-            "type": "string"
+            "type": "string",
+            "description": "키워드입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "recommended_title": {
-            "type": "string"
+            "type": "string",
+            "description": "추천 제목입니다."
           },
           "recommended_rank": {
-            "type": "integer"
+            "type": "integer",
+            "description": "추천 순위입니다."
           },
           "recommended_platform": {
-            "type": "string"
+            "type": "string",
+            "description": "추천 플랫폼입니다."
           },
           "expected_traffic": {
-            "type": "string"
+            "type": "string",
+            "description": "예상 유입 정보입니다."
           },
           "revenue_potential": {
-            "type": "string"
+            "type": "string",
+            "description": "예상 수익성 정보입니다."
           },
           "recommendation_score": {
-            "type": "number"
+            "type": "number",
+            "description": "추천 점수입니다."
           },
           "selection_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "추천 이유입니다."
           },
           "core_content": {
-            "type": "string"
+            "type": "string",
+            "description": "핵심 콘텐츠 요약입니다."
           },
           "writing_direction": {
-            "type": "string"
+            "type": "string",
+            "description": "작성 방향입니다."
           },
           "traffic_type": {
-            "type": "string"
+            "type": "string",
+            "description": "예상 유입 유형입니다."
           },
           "source_info": {
-            "type": "string"
+            "type": "string",
+            "description": "출처 정보입니다."
           },
           "publication_priority": {
-            "type": "integer"
+            "type": "integer",
+            "description": "발행 우선순위입니다."
           },
           "comment": {
-            "type": "string"
+            "type": "string",
+            "description": "보충 코멘트입니다."
           },
           "use_flag": {
             "type": "integer",
             "enum": [
               0,
               1
-            ]
+            ],
+            "description": "사용 여부 값입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1678,10 +2209,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1705,90 +2238,178 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           },
           "data": {
             "type": "object",
             "properties": {
               "trending_keyword_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "연결된 추천 키워드 IDX입니다."
               },
               "keyword_group_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "키워드 조사 그룹 IDX입니다."
               },
               "user_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "로그인 사용자 IDX입니다."
               },
               "keyword": {
-                "type": "string"
+                "type": "string",
+                "description": "키워드입니다."
               },
               "category": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "분류 또는 카테고리 값입니다."
               },
               "recommended_title": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 제목입니다."
               },
               "recommended_rank": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "추천 순위입니다."
               },
               "recommended_platform": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 플랫폼입니다."
               },
               "expected_traffic": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 유입 정보입니다."
               },
               "revenue_potential": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 수익성 정보입니다."
               },
               "recommendation_score": {
-                "type": ["number", "null"]
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "추천 점수입니다."
               },
               "selection_reason": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 이유입니다."
               },
               "core_content": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "핵심 콘텐츠 요약입니다."
               },
               "writing_direction": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "작성 방향입니다."
               },
               "traffic_type": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 유입 유형입니다."
               },
               "source_info": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "출처 정보입니다."
               },
               "publication_priority": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "발행 우선순위입니다."
               },
               "comment": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "보충 코멘트입니다."
               },
               "use_flag": {
-                "type": "integer"
+                "type": "integer",
+                "description": "사용 여부 값입니다."
               },
               "create_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "등록한 사용자 IDX입니다."
               },
               "update_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "수정한 사용자 IDX입니다."
               },
               "delete_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "삭제한 사용자 IDX입니다."
               },
               "create_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "등록 일시입니다."
               },
               "update_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "수정 일시입니다."
               },
               "delete_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "삭제 일시입니다."
               }
-            }
+            },
+            "description": "data 값입니다."
           }
         }
       }
@@ -1807,59 +2428,76 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "keyword": {
-            "type": "string"
+            "type": "string",
+            "description": "키워드입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "recommended_title": {
-            "type": "string"
+            "type": "string",
+            "description": "추천 제목입니다."
           },
           "recommended_rank": {
-            "type": "integer"
+            "type": "integer",
+            "description": "추천 순위입니다."
           },
           "recommended_platform": {
-            "type": "string"
+            "type": "string",
+            "description": "추천 플랫폼입니다."
           },
           "expected_traffic": {
-            "type": "string"
+            "type": "string",
+            "description": "예상 유입 정보입니다."
           },
           "revenue_potential": {
-            "type": "string"
+            "type": "string",
+            "description": "예상 수익성 정보입니다."
           },
           "recommendation_score": {
-            "type": "number"
+            "type": "number",
+            "description": "추천 점수입니다."
           },
           "selection_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "추천 이유입니다."
           },
           "core_content": {
-            "type": "string"
+            "type": "string",
+            "description": "핵심 콘텐츠 요약입니다."
           },
           "writing_direction": {
-            "type": "string"
+            "type": "string",
+            "description": "작성 방향입니다."
           },
           "traffic_type": {
-            "type": "string"
+            "type": "string",
+            "description": "예상 유입 유형입니다."
           },
           "source_info": {
-            "type": "string"
+            "type": "string",
+            "description": "출처 정보입니다."
           },
           "publication_priority": {
-            "type": "integer"
+            "type": "integer",
+            "description": "발행 우선순위입니다."
           },
           "comment": {
-            "type": "string"
+            "type": "string",
+            "description": "보충 코멘트입니다."
           },
           "use_flag": {
             "type": "integer",
             "enum": [
               0,
               1
-            ]
+            ],
+            "description": "사용 여부 값입니다."
           },
           "agent_name": {
             "type": "string",
@@ -1867,10 +2505,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -1893,90 +2533,178 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           },
           "data": {
             "type": "object",
             "properties": {
               "trending_keyword_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "연결된 추천 키워드 IDX입니다."
               },
               "keyword_group_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "키워드 조사 그룹 IDX입니다."
               },
               "user_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "로그인 사용자 IDX입니다."
               },
               "keyword": {
-                "type": "string"
+                "type": "string",
+                "description": "키워드입니다."
               },
               "category": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "분류 또는 카테고리 값입니다."
               },
               "recommended_title": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 제목입니다."
               },
               "recommended_rank": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "추천 순위입니다."
               },
               "recommended_platform": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 플랫폼입니다."
               },
               "expected_traffic": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 유입 정보입니다."
               },
               "revenue_potential": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 수익성 정보입니다."
               },
               "recommendation_score": {
-                "type": ["number", "null"]
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "추천 점수입니다."
               },
               "selection_reason": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 이유입니다."
               },
               "core_content": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "핵심 콘텐츠 요약입니다."
               },
               "writing_direction": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "작성 방향입니다."
               },
               "traffic_type": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 유입 유형입니다."
               },
               "source_info": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "출처 정보입니다."
               },
               "publication_priority": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "발행 우선순위입니다."
               },
               "comment": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "보충 코멘트입니다."
               },
               "use_flag": {
-                "type": "integer"
+                "type": "integer",
+                "description": "사용 여부 값입니다."
               },
               "create_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "등록한 사용자 IDX입니다."
               },
               "update_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "수정한 사용자 IDX입니다."
               },
               "delete_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "삭제한 사용자 IDX입니다."
               },
               "create_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "등록 일시입니다."
               },
               "update_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "수정 일시입니다."
               },
               "delete_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "삭제 일시입니다."
               }
-            }
+            },
+            "description": "data 값입니다."
           }
         }
       }
@@ -1995,7 +2723,8 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "agent_name": {
             "type": "string",
@@ -2003,10 +2732,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -2029,90 +2760,178 @@
         "type": "object",
         "properties": {
           "success": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "요청 처리 성공 여부입니다."
           },
           "message": {
-            "type": "string"
+            "type": "string",
+            "description": "요청 처리 결과를 설명하는 메시지입니다."
           },
           "data": {
             "type": "object",
             "properties": {
               "trending_keyword_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "연결된 추천 키워드 IDX입니다."
               },
               "keyword_group_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "키워드 조사 그룹 IDX입니다."
               },
               "user_idx": {
-                "type": "integer"
+                "type": "integer",
+                "description": "로그인 사용자 IDX입니다."
               },
               "keyword": {
-                "type": "string"
+                "type": "string",
+                "description": "키워드입니다."
               },
               "category": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "분류 또는 카테고리 값입니다."
               },
               "recommended_title": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 제목입니다."
               },
               "recommended_rank": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "추천 순위입니다."
               },
               "recommended_platform": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 플랫폼입니다."
               },
               "expected_traffic": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 유입 정보입니다."
               },
               "revenue_potential": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 수익성 정보입니다."
               },
               "recommendation_score": {
-                "type": ["number", "null"]
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "추천 점수입니다."
               },
               "selection_reason": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "추천 이유입니다."
               },
               "core_content": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "핵심 콘텐츠 요약입니다."
               },
               "writing_direction": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "작성 방향입니다."
               },
               "traffic_type": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "예상 유입 유형입니다."
               },
               "source_info": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "출처 정보입니다."
               },
               "publication_priority": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "발행 우선순위입니다."
               },
               "comment": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "보충 코멘트입니다."
               },
               "use_flag": {
-                "type": "integer"
+                "type": "integer",
+                "description": "사용 여부 값입니다."
               },
               "create_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "등록한 사용자 IDX입니다."
               },
               "update_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "수정한 사용자 IDX입니다."
               },
               "delete_user_idx": {
-                "type": ["integer", "null"]
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "삭제한 사용자 IDX입니다."
               },
               "create_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "등록 일시입니다."
               },
               "update_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "수정 일시입니다."
               },
               "delete_datetime": {
-                "type": ["string", "null"]
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "삭제 일시입니다."
               }
-            }
+            },
+            "description": "data 값입니다."
           }
         }
       }
@@ -2130,39 +2949,50 @@
         "type": "object",
         "properties": {
           "platform": {
-            "type": "string"
+            "type": "string",
+            "description": "발행 플랫폼 이름입니다."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "노트 본문 텍스트입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "primary_keyword": {
-            "type": "string"
+            "type": "string",
+            "description": "대표 키워드입니다."
           },
           "writing_direction": {
-            "type": "string"
+            "type": "string",
+            "description": "작성 방향입니다."
           },
           "trending_keyword_idx": {
-            "type": "integer"
+            "type": "integer",
+            "description": "연결된 추천 키워드 IDX입니다."
           },
           "diary_detail_idx": {
-            "type": "integer"
+            "type": "integer",
+            "description": "연결된 AI 다이어리 상세 IDX입니다."
           },
           "note_idx": {
-            "type": "integer"
+            "type": "integer",
+            "description": "노트의 고유 IDX입니다."
           },
           "written_datetime": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "원고 작성 일시입니다."
           },
           "published_datetime": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "실제 발행 일시입니다."
           },
           "agent_name": {
             "type": "string",
@@ -2170,10 +3000,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -2209,42 +3041,54 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "platform": {
-            "type": "string"
+            "type": "string",
+            "description": "발행 플랫폼 이름입니다."
           },
           "title": {
-            "type": "string"
+            "type": "string",
+            "description": "제목입니다."
           },
           "content": {
-            "type": "string"
+            "type": "string",
+            "description": "노트 본문 텍스트입니다."
           },
           "category": {
-            "type": "string"
+            "type": "string",
+            "description": "분류 또는 카테고리 값입니다."
           },
           "primary_keyword": {
-            "type": "string"
+            "type": "string",
+            "description": "대표 키워드입니다."
           },
           "writing_direction": {
-            "type": "string"
+            "type": "string",
+            "description": "작성 방향입니다."
           },
           "trending_keyword_idx": {
-            "type": "integer"
+            "type": "integer",
+            "description": "연결된 추천 키워드 IDX입니다."
           },
           "diary_detail_idx": {
-            "type": "integer"
+            "type": "integer",
+            "description": "연결된 AI 다이어리 상세 IDX입니다."
           },
           "note_idx": {
-            "type": "integer"
+            "type": "integer",
+            "description": "노트의 고유 IDX입니다."
           },
           "written_datetime": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "원고 작성 일시입니다."
           },
           "published_datetime": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "실제 발행 일시입니다."
           },
           "agent_name": {
             "type": "string",
@@ -2252,10 +3096,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
@@ -2289,7 +3135,8 @@
         "properties": {
           "idx": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "대상 항목의 고유 IDX입니다."
           },
           "agent_name": {
             "type": "string",
@@ -2297,10 +3144,12 @@
               "chatgpt",
               "claude",
               "gemini"
-            ]
+            ],
+            "description": "작업을 수행한 AI 에이전트 이름입니다."
           },
           "job_reason": {
-            "type": "string"
+            "type": "string",
+            "description": "작업을 수행한 이유 또는 요청 배경입니다."
           }
         },
         "required": [
