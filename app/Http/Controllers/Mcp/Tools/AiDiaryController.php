@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Mcp\Tools;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Mcp\Tools\AiDiaryRequest;
+use App\Http\Resources\Mcp\Tools\AiDiaryDetailResource;
 use App\Http\Resources\Mcp\Tools\AiDiaryResource;
 use App\Services\Api\AiDiaryService;
 use Illuminate\Http\JsonResponse;
@@ -86,7 +87,23 @@ class AiDiaryController extends Controller
                         new OA\Property(
                             property: 'data',
                             type: 'array',
-                            items: new OA\Items(type: 'object')
+                            items: new OA\Items(
+                                properties: [
+                                    new OA\Property(property: 'ai_diary_idx', type: 'integer'),
+                                    new OA\Property(property: 'title', type: 'string'),
+                                    new OA\Property(property: 'conversation_identifier', type: 'string', nullable: true),
+                                    new OA\Property(property: 'topic', type: 'string', nullable: true),
+                                    new OA\Property(property: 'category', type: 'string', nullable: true),
+                                    new OA\Property(property: 'summary', type: 'string', nullable: true),
+                                    new OA\Property(
+                                        property: 'create_datetime',
+                                        type: 'string',
+                                        nullable: true,
+                                        description: 'Y-m-d H:i:s, 애플리케이션 시간대'
+                                    ),
+                                ],
+                                type: 'object'
+                            )
                         ),
                         new OA\Property(
                             property: 'pagination',
@@ -188,7 +205,28 @@ class AiDiaryController extends Controller
                         new OA\Property(
                             property: 'data',
                             type: 'array',
-                            items: new OA\Items(type: 'object')
+                            items: new OA\Items(
+                                properties: [
+                                    new OA\Property(property: 'ai_diary_detail_idx', type: 'integer'),
+                                    new OA\Property(property: 'ai_diary_idx', type: 'integer', description: '기존 호환용 상세 IDX alias'),
+                                    new OA\Property(property: 'diary_idx', type: 'integer', description: '상위 기본 다이어리 IDX'),
+                                    new OA\Property(property: 'title', type: 'string'),
+                                    new OA\Property(
+                                        property: 'conversation_date',
+                                        type: 'string',
+                                        example: '2026-12-25',
+                                        description: 'YYYY-MM-DD 날짜 전용 값'
+                                    ),
+                                    new OA\Property(property: 'agent_name', type: 'string'),
+                                    new OA\Property(
+                                        property: 'create_datetime',
+                                        type: 'string',
+                                        nullable: true,
+                                        description: 'Y-m-d H:i:s, 애플리케이션 시간대'
+                                    ),
+                                ],
+                                type: 'object'
+                            )
                         ),
                         new OA\Property(
                             property: 'pagination',
@@ -215,7 +253,7 @@ class AiDiaryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'AI 다이어리 상세 목록 조회 성공',
-            'data' => AiDiaryResource::collection($details->items()),
+            'data' => AiDiaryDetailResource::collection($details->items()),
             'pagination' => [
                 'current_page' => $details->currentPage(),
                 'per_page' => $details->perPage(),
@@ -285,7 +323,7 @@ class AiDiaryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'AI 일기 상세 등록 성공',
-            'data' => new AiDiaryResource($this->service->createDetail($request->validated())),
+            'data' => new AiDiaryDetailResource($this->service->createDetail($request->validated())),
         ]);
     }
 
@@ -300,7 +338,7 @@ class AiDiaryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'AI 일기 상세 수정 성공',
-            'data' => new AiDiaryResource($this->service->updateDetail($request->validated())),
+            'data' => new AiDiaryDetailResource($this->service->updateDetail($request->validated())),
         ]);
     }
 
@@ -315,7 +353,7 @@ class AiDiaryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'AI 일기 상세 삭제 성공',
-            'data' => new AiDiaryResource($this->service->deleteDetail($request->validated())),
+            'data' => new AiDiaryDetailResource($this->service->deleteDetail($request->validated())),
         ]);
     }
 
@@ -330,7 +368,7 @@ class AiDiaryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'AI 일기 매핑 성공',
-            'data' => new AiDiaryResource($this->service->map($request->validated())),
+            'data' => new AiDiaryDetailResource($this->service->map($request->validated())),
         ]);
     }
 
@@ -345,7 +383,7 @@ class AiDiaryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'AI 일기 매핑 해제 성공',
-            'data' => new AiDiaryResource($this->service->unmap($request->validated())),
+            'data' => new AiDiaryDetailResource($this->service->unmap($request->validated())),
         ]);
     }
     /**

@@ -1755,6 +1755,8 @@ DB 연결의 `th_` prefix는 실제 물리 테이블명에 한 번 적용합니�
 - 요청 단계에서 대상 존재 여부와 소유권을 먼저 검증하고 Repository도 소유권 조건을 포함해 조회합니다. 삭제된 상위 다이어리 아래의 상세 삭제는 삭제 전용 조회에서 `withTrashed()`를 적용해 상위 다이어리 소유권을 확인합니다.
 - 수정·삭제와 자식 등록은 요청 단계에서 대상 존재 여부 및 인증 사용자 소유권을 확인합니다. 대상이 없거나 소유하지 않은 경우 내부 예외를 노출하지 않고 `success: false`, HTTP 422와 대상별 한글 검증 오류를 반환합니다.
 - 삭제 감사 사용자 IDX를 저장한 뒤 Model의 `delete()`를 호출해 `delete_datetime`을 Soft Delete가 기록합니다. 삭제 Tool 응답의 Resource에도 삭제 시각을 포함합니다.
+- 기본 다이어리 응답은 기본 필드만 반환하고 `ai_diary_idx`를 기본 레코드 PK로 사용합니다. 상세 응답은 `ai_diary_detail_idx`를 상세 PK, `diary_idx`를 상위 다이어리 FK로 사용하며, 기존 호출 호환을 위해 `ai_diary_idx` 상세 alias도 유지합니다. 기본 다이어리에는 저장되지 않는 `agent_name`을 반환하지 않습니다.
+- `conversation_date`는 `YYYY-MM-DD` 날짜 전용 값이며, `*_datetime`은 기존 `Y-m-d H:i:s` 형식을 유지하고 애플리케이션 시간대를 적용합니다. 공통 AI 작업 이력 Tool은 요청 사용자 기준으로 다이어리·개사전·키워드·포스팅 도메인의 이력을 조회할 수 있습니다. 개사전 이력의 기존 `target_table` 값은 `dog_dictionaries`입니다.
 - 관련 구현은 `app/Http/Controllers/Mcp/Tools`, `app/Http/Requests/Mcp/Tools`, `app/Http/Resources/Mcp/Tools`, `app/Services/Api`, `app/Repositories/Api`에서 확인할 수 있습니다.
 
 AI 콘텐츠 변경 작업은 다이어리·키워드·포스팅 이력의 소유권을 인증 사용자 기준으로 확인하고, 변경 전·후 상태를 공통 `ai_agent_job_histories`에 기록합니다. MCP Tool 정의는 `mcp/tools/ai_content.json`에 분리하며, Tool JSON·Route·Controller·Request·Service·Repository·Resource의 정합성을 함께 유지합니다.

@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "ai_diary_search",
-      "description": "인증 사용자의 AI 다이어리(AI 일기) 기본 기록을 제목 기준으로 조회합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 기본 정보를 제목 기준으로 조회합니다. 응답은 기본 정보만 포함하며 ai_diary_idx를 기본 기록의 IDX로 반환합니다. 날짜·시각 필드는 애플리케이션 시간대 기준 문자열입니다.",
       "url": "/api/mcp/tools/ai-diaries",
       "method": "POST",
       "levels": [
@@ -41,7 +41,34 @@
             "type": "boolean"
           },
           "data": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ai_diary_idx": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "conversation_identifier": {
+                  "type": ["string", "null"]
+                },
+                "topic": {
+                  "type": ["string", "null"]
+                },
+                "category": {
+                  "type": ["string", "null"]
+                },
+                "summary": {
+                  "type": ["string", "null"]
+                },
+                "create_datetime": {
+                  "type": ["string", "null"],
+                  "description": "Y-m-d H:i:s, application timezone"
+                }
+              }
+            }
           },
           "pagination": {
             "type": "object"
@@ -65,7 +92,7 @@
     },
     {
       "name": "ai_diary_detail_search",
-      "description": "인증 사용자의 AI 다이어리(AI 일기) 상세 대화 기록을 조회합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 상세 대화 기록을 조회합니다. 응답은 ai_diary_detail_idx를 상세 기록의 IDX로, diary_idx를 상위 기본 기록의 IDX로 반환합니다. conversation_date는 YYYY-MM-DD, 날짜·시각 필드는 애플리케이션 시간대 기준 문자열입니다. 기존 호환을 위해 ai_diary_idx alias도 함께 반환합니다.",
       "url": "/api/mcp/tools/ai-diary-details",
       "method": "POST",
       "levels": [
@@ -104,7 +131,37 @@
             "type": "boolean"
           },
           "data": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ai_diary_detail_idx": {
+                  "type": "integer"
+                },
+                "ai_diary_idx": {
+                  "type": "integer",
+                  "description": "Legacy alias of ai_diary_detail_idx"
+                },
+                "diary_idx": {
+                  "type": "integer",
+                  "description": "Parent AI diary IDX"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "conversation_date": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD"
+                },
+                "agent_name": {
+                  "type": "string"
+                },
+                "create_datetime": {
+                  "type": ["string", "null"],
+                  "description": "Y-m-d H:i:s, application timezone"
+                }
+              }
+            }
           },
           "pagination": {
             "type": "object"
@@ -329,7 +386,7 @@
     },
     {
       "name": "ai_diary_history_search",
-      "description": "인증 사용자의 AI 다이어리(AI 일기)와 상세 작업 이력을 조회합니다.",
+      "description": "인증 사용자가 수행한 공통 AI 작업 이력을 조회합니다. 다이어리·상세·개사전·키워드·포스팅 도메인의 이력을 포함하며, target_table은 저장된 대상명으로 필터링하고 target_idx는 대상 IDX로 필터링합니다.",
       "url": "/api/mcp/tools/ai-diary-history",
       "method": "POST",
       "levels": [
@@ -344,6 +401,7 @@
             "enum": [
               "th_ai_diaries",
               "th_ai_diary_details",
+              "dog_dictionaries",
               "th_trending_keyword_groups",
               "th_trending_keywords",
               "th_blog_publications"
@@ -393,7 +451,7 @@
           "다이어리 이력",
           "AI 일기 이력"
         ],
-        "comment": "AI 다이어리(AI 일기) 관련 작업 이력을 조회합니다."
+        "comment": "공통 AI 작업 이력을 요청 사용자 기준으로 조회하며 target_table로 다이어리·개사전·키워드·포스팅 도메인을 선택합니다. 개사전 이력 target_table 값은 dog_dictionaries입니다."
       }
     },
     {

@@ -1014,6 +1014,6 @@
 ### AI 콘텐츠 변경 이력 규칙
 
 - AI 다이어리, 실시간 키워드, 블로그 발행 이력 변경은 기존 `ai_agent_job_histories` 공통 테이블을 사용한다.
-- 작업 이력의 `target_table`은 실제 대상 테이블명(`th_ai_diaries`, `th_ai_diary_details`, `th_trending_keyword_groups`, `th_trending_keywords`, `th_blog_publications`)을 기록한다.
+- 작업 이력의 `target_table`은 변경 Service가 기록하는 값과 조회 Tool 허용값을 함께 확인한다. AI 다이어리·키워드·포스팅은 `th_ai_diaries`, `th_ai_diary_details`, `th_trending_keyword_groups`, `th_trending_keywords`, `th_blog_publications`를 기록하고, 기존 개사전 이력은 `dog_dictionaries`를 기록한다.
 - 대상 식별자는 `target_identifier` JSON에 `idx`를 저장하고, 변경 전·후 상태는 `before_data`·`after_data` JSON에 저장한다.
 - 별도 AI 작업 이력 테이블이나 대상 테이블의 불필요한 UNIQUE 인덱스를 추가하지 않는다.

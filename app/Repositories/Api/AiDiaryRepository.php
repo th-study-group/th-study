@@ -26,7 +26,12 @@ class AiDiaryRepository
             ->when($data['target_table'] ?? null, function ($query, $value): void {
                 $query->where('target_table', $value);
             })
-            ->when($data['target_idx'] ?? null, function ($query, $value): void {
+            ->when($data['target_idx'] ?? null, function ($query, $value) use ($data): void {
+                if (($data['target_table'] ?? null) === 'dog_dictionaries') {
+                    $query->whereJsonContains('target_identifier', (int) $value);
+                    return;
+                }
+
                 $query->whereJsonContains('target_identifier', ['idx' => (int) $value]);
             })
             ->orderByDesc('idx')
