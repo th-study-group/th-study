@@ -8,6 +8,57 @@ use Illuminate\Pagination\LengthAwarePaginator;
 class BlogPublicationRepository
 {
     /**
+     * 인증 사용자 소유의 포스팅 이력을 조회합니다.
+     *
+     * @param int $idx 포스팅 이력 IDX
+     * @param int $userIdx 인증 사용자 IDX
+     * @return BlogPublication 소유권이 확인된 포스팅 이력
+     */
+    public function findByUser(int $idx, int $userIdx): BlogPublication
+    {
+        return BlogPublication::query()
+            ->where('idx', $idx)
+            ->where('user_idx', $userIdx)
+            ->firstOrFail();
+    }
+
+    /**
+     * 포스팅 이력을 수정합니다.
+     *
+     * @param BlogPublication $model 수정할 포스팅 이력
+     * @param array $attributes 수정할 속성
+     * @return BlogPublication 수정된 포스팅 이력
+     */
+    public function update(BlogPublication $model, array $attributes): BlogPublication
+    {
+        $model->update($attributes);
+        return $model->refresh();
+    }
+
+    /**
+     * 포스팅 이력을 Soft Delete 처리합니다.
+     *
+     * @param BlogPublication $model 삭제할 포스팅 이력
+     * @param int $userIdx 삭제 사용자 IDX
+     * @return BlogPublication 삭제된 포스팅 이력
+     */
+    public function delete(BlogPublication $model, int $userIdx): BlogPublication
+    {
+        $model->update(['delete_user_idx' => $userIdx, 'delete_datetime' => now()]);
+        return $model->refresh();
+    }
+    /**
+     * 블로그 포스팅 이력을 생성한다.
+     *
+     * @param array $attributes 저장할 포스팅 이력 속성
+     * @return BlogPublication
+     */
+    public function create(array $attributes): BlogPublication
+    {
+        return BlogPublication::create($attributes);
+    }
+
+    /**
      * 포스팅 이력을 검색 조건과 페이지 단위로 조회한다.
      */
     public function paginateBlogPublications(array $data, int $userIdx): LengthAwarePaginator

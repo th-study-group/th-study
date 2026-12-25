@@ -184,4 +184,48 @@ class BlogPublicationController extends Controller
         ]);
     }
 
+    /**
+     * 포스팅 발행 이력을 등록합니다.
+     *
+     * @param BlogPublicationRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 등록된 포스팅 이력 응답
+     */
+    public function store(BlogPublicationRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '포스팅 이력 등록 성공',
+            'data' => new BlogPublicationResource($this->service->create($request->validated())),
+        ]);
+    }
+
+    /**
+     * 포스팅 발행 이력을 수정합니다.
+     *
+     * @param BlogPublicationRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 수정된 포스팅 이력 응답
+     */
+    public function update(BlogPublicationRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '포스팅 이력 수정 성공',
+            'data' => new BlogPublicationResource($this->service->update($request->validated())),
+        ]);
+    }
+
+    /**
+     * 포스팅 발행 이력을 Soft Delete 처리합니다.
+     *
+     * @param BlogPublicationRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 삭제된 포스팅 이력 응답
+     */
+    public function destroy(BlogPublicationRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '포스팅 이력 삭제 성공',
+            'data' => new BlogPublicationResource($this->service->delete($request->validated())),
+        ]);
+    }
 }

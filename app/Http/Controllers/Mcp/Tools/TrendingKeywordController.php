@@ -297,4 +297,102 @@ class TrendingKeywordController extends Controller
         ]);
     }
 
+    /**
+     * 키워드 조사 그룹을 등록합니다.
+     *
+     * @param TrendingKeywordRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 등록된 키워드 그룹 응답
+     */
+    public function storeGroup(TrendingKeywordRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '키워드 그룹 등록 성공',
+            'data' => new TrendingKeywordResource($this->service->createGroup($request->validated())),
+        ]);
+    }
+    /**
+     * 키워드 조사 그룹을 수정합니다.
+     *
+     * @param TrendingKeywordRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 수정된 키워드 그룹 응답
+     */
+    public function updateGroup(TrendingKeywordRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '키워드 그룹 수정 성공',
+            'data' => new TrendingKeywordResource($this->service->updateGroup($request->validated())),
+        ]);
+    }
+    /**
+     * 키워드 조사 그룹을 Soft Delete 처리합니다.
+     *
+     * @param TrendingKeywordRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 삭제된 키워드 그룹 응답
+     */
+    public function destroyGroup(TrendingKeywordRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '키워드 그룹 삭제 성공',
+            'data' => new TrendingKeywordResource($this->service->deleteGroup($request->validated())),
+        ]);
+    }
+    /**
+     * 개별 추천 키워드를 등록합니다.
+     *
+     * @param TrendingKeywordRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 등록된 키워드 응답
+     */
+    public function storeKeyword(TrendingKeywordRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '키워드 등록 성공',
+            'data' => new TrendingKeywordResource($this->service->createKeyword($request->validated())),
+        ]);
+    }
+    /**
+     * 추천 키워드를 여러 건 등록합니다.
+     *
+     * @param TrendingKeywordRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 등록된 키워드 목록 응답
+     */
+    public function bulkStoreKeyword(TrendingKeywordRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '키워드 일괄 등록 성공',
+            'data' => TrendingKeywordResource::collection($this->service->bulkCreateKeywords($request->validated())),
+        ]);
+    }
+    /**
+     * 개별 추천 키워드를 수정합니다.
+     *
+     * @param TrendingKeywordRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 수정된 키워드 응답
+     */
+    public function updateKeyword(TrendingKeywordRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '키워드 수정 성공',
+            'data' => new TrendingKeywordResource($this->service->updateKeyword($request->validated())),
+        ]);
+    }
+    /**
+     * 개별 추천 키워드를 Soft Delete 처리합니다.
+     *
+     * @param TrendingKeywordRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 삭제된 키워드 응답
+     */
+    public function destroyKeyword(TrendingKeywordRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => '키워드 삭제 성공',
+            'data' => new TrendingKeywordResource($this->service->deleteKeyword($request->validated())),
+        ]);
+    }
 }

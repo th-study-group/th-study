@@ -41,6 +41,7 @@ class BlogPublicationRequest extends FormRequest
             'written_datetime' => ['nullable', 'date'],
             'published_datetime' => ['nullable', 'date'],
             'agent_name' => ['nullable', 'in:chatgpt,claude,gemini'],
+            'job_reason' => ['nullable', 'string', 'max:1000'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
         ];

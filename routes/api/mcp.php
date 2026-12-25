@@ -100,13 +100,32 @@ Route::middleware([
 
     Route::post('/tools/ai-diary-details', [AiDiaryController::class, 'details'])
         ->name('mcp.tools.ai-diary.detail.index');
+    Route::post('/tools/ai-diaries/store', [AiDiaryController::class, 'store']);
+    Route::post('/tools/ai-diaries/update', [AiDiaryController::class, 'update']);
+    Route::post('/tools/ai-diaries/destroy', [AiDiaryController::class, 'destroy']);
+    Route::post('/tools/ai-diary-details/store', [AiDiaryController::class, 'storeDetail']);
+    Route::post('/tools/ai-diary-details/update', [AiDiaryController::class, 'updateDetail']);
+    Route::post('/tools/ai-diary-details/destroy', [AiDiaryController::class, 'destroyDetail']);
+    Route::post('/tools/ai-diary-details/map', [AiDiaryController::class, 'map']);
+    Route::post('/tools/ai-diary-details/unmap', [AiDiaryController::class, 'unmap']);
+    Route::post('/tools/ai-diary-history', [AiDiaryController::class, 'history']);
 
     Route::post('/tools/trending-keyword-groups', [TrendingKeywordController::class, 'groups'])
         ->name('mcp.tools.trending-keyword.group.index');
+    Route::post('/tools/trending-keyword-groups/store', [TrendingKeywordController::class, 'storeGroup']);
+    Route::post('/tools/trending-keyword-groups/update', [TrendingKeywordController::class, 'updateGroup']);
+    Route::post('/tools/trending-keyword-groups/destroy', [TrendingKeywordController::class, 'destroyGroup']);
 
     Route::post('/tools/trending-keywords', [TrendingKeywordController::class, 'keywords'])
         ->name('mcp.tools.trending-keyword.index');
+    Route::post('/tools/trending-keywords/store', [TrendingKeywordController::class, 'storeKeyword']);
+    Route::post('/tools/trending-keywords/bulk-store', [TrendingKeywordController::class, 'bulkStoreKeyword']);
+    Route::post('/tools/trending-keywords/update', [TrendingKeywordController::class, 'updateKeyword']);
+    Route::post('/tools/trending-keywords/destroy', [TrendingKeywordController::class, 'destroyKeyword']);
 
     Route::post('/tools/blog-publications', [BlogPublicationController::class, 'index'])
         ->name('mcp.tools.blog-publication.index');
+    Route::post('/tools/blog-publications/store', [BlogPublicationController::class, 'store']);
+    Route::post('/tools/blog-publications/update', [BlogPublicationController::class, 'update']);
+    Route::post('/tools/blog-publications/destroy', [BlogPublicationController::class, 'destroy']);
 });

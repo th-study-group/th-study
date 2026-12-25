@@ -30,6 +30,7 @@ class TrendingKeywordRequest extends FormRequest
         return [
             'idx' => ['nullable', 'integer', 'min:1'],
             'keyword_group_idx' => ['nullable', 'integer', 'min:1'],
+            'job_reason' => ['nullable', 'string', 'max:1000'],
             'research_date' => ['nullable', 'date'],
             'title' => ['nullable', 'string', 'max:255'],
             'category' => ['nullable', 'string', 'max:100'],

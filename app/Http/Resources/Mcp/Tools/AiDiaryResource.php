@@ -35,6 +35,24 @@ class AiDiaryResource extends JsonResource
             'update_user_idx' => $this->update_user_idx,
             'create_datetime' => $this->create_datetime?->format('Y-m-d H:i:s'),
             'update_datetime' => $this->update_datetime?->format('Y-m-d H:i:s'),
+            'dog_dictionaries' => $this->whenLoaded('dogDictionaries', function () {
+                return $this->dogDictionaries->map(function ($dictionary): array {
+                    return [
+                        'dog_dictionary_idx' => $dictionary->idx,
+                        'term' => $dictionary->term,
+                        'meaning' => $dictionary->meaning,
+                    ];
+                ]);
+            }),
+            'notes' => $this->whenLoaded('notes', function () {
+                return $this->notes->map(function ($note): array {
+                    return [
+                        'note_idx' => $note->idx,
+                        'subject' => $note->subject,
+                        'relation_type' => $note->pivot->relation_type,
+                    ];
+                ]);
+            }),
         ];
     }
 }

@@ -43,6 +43,7 @@
 - 단축 클로저 `fn`을 사용하지 않고 명시적인 `function` 클로저를 사용한다.
 - 자동 포맷터 실행만으로 구현 완료 처리하지 않는다. 포맷 후에도 기존 유사 구현과 구조·책임·조회 컬럼·응답을 직접 비교한다.
 - 구현 후에는 기존 유사 구현과 신규·변경 파일을 다시 직접 비교하여 구조, 책임 분리, PHPDoc, 줄바꿈·들여쓰기, 메서드명, 반환 방식 및 조회 컬럼의 불일치를 수정한 뒤 재검토한다. 테스트 통과만으로 컨벤션 검증을 대체하지 않는다.
+- 메서드 호출이나 인자 목록이 길어 한 줄이 과도하게 길어지는 경우 인자별 또는 의미 단위로 줄바꿈한다. 가로 스크롤 없이 호출 구조와 중첩 관계를 읽을 수 있도록 멀티라인 형식을 유지한다.
 - MCP Controller는 가장 가까운 기존 Controller의 OpenAPI 형식을 그대로 따른다. 모든 public API 메서드에 OA attribute가 있는지 확인하고, `requestBody`의 입력 프로퍼티와 응답 `success`, `message`, `data`, 페이지네이션 프로퍼티를 실제 응답과 일치하게 작성한다.
 - OpenAPI attribute의 클래스·메서드·프로퍼티·응답 구조도 멀티라인과 기존 들여쓰기를 유지한다. 메서드 하나만 작성한 뒤 끝내지 말고 Controller 전체 메서드의 OA 누락과 축약 정의를 함께 점검한다.
 - 단순히 원본 Model 또는 Collection을 전달하는 조회에는 불필요한 `map()`을 강제하지 않는다. Controller와 Blade에는 해당 사용처에서 바로 쓸 수 있는 최종 데이터를 전달하며, 가공 책임을 Repository 또는 Blade로 넘기지 않는다.
@@ -111,6 +112,13 @@
 - AJAX는 `response()->json()`으로 기능에 필요한 값과 `message`를 반환한다. JSON 공통 envelope는 현재 모든 API에 통일되어 있지 않다.
 - MCP/API 응답은 해당 Controller, Resource, OpenAPI 정의의 기존 형식을 따른다.
 - 현재 tests는 Laravel 기본 예제 수준이며 도메인별 테스트 패턴은 정립되어 있지 않다. 새 테스트 구조를 임의로 규칙화하지 않는다.
+
+## 11.1 AI 콘텐츠 변경 작업
+
+- AI 다이어리, 실시간 키워드, 블로그 발행 이력의 변경 요청은 Controller에서 직접 Model/DB를 조회하지 않고 `Service → Repository` 흐름으로 처리한다.
+- 등록·수정·Soft Delete·매핑 변경은 데이터 변경과 `ai_agent_job_histories` 기록을 같은 `DB::transaction()` 안에서 처리한다.
+- 작업 이력에는 `target_table`, `target_identifier`, `job_type`, `agent_name`, `before_data`, `after_data`, `job_reason`, `request_user_idx`, `create_datetime`을 기록한다.
+- Service와 Repository의 메서드는 기존 Note·개사전 구현과 같은 멀티라인 PHPDoc 형식을 사용하며, 축약 한 줄 메서드와 `fn` 클로저를 사용하지 않는다.
 
 ## 12. 운영 Nginx 설정과 검증
 

@@ -28,24 +28,27 @@ class AiDiaryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'idx' => ['nullable', 'integer', 'min:1'],
-            'diary_idx' => ['nullable', 'integer', 'min:1'],
-            'title' => ['nullable', 'string', 'max:255'],
+            'idx' => ['nullable', 'required_if:action,update,destroy', 'integer', 'min:1'],
+            'diary_idx' => ['nullable', 'required_if:action,detail_store', 'integer', 'min:1'],
+            'diary_detail_idx' => ['nullable', 'required_if:action,map,unmap', 'integer', 'min:1'],
+            'title' => ['nullable', 'required_if:action,store,detail_store', 'string', 'max:255'],
             'conversation_identifier' => ['nullable', 'string', 'max:255'],
             'topic' => ['nullable', 'string', 'max:255'],
             'category' => ['nullable', 'string', 'max:100'],
             'summary' => ['nullable', 'string'],
-            'conversation_date' => ['nullable', 'date'],
+            'conversation_date' => ['nullable', 'required_if:action,detail_store', 'date'],
             'ideas' => ['nullable', 'string'],
             'decisions' => ['nullable', 'string'],
             'result' => ['nullable', 'string'],
             'next_plan' => ['nullable', 'string'],
-            'agent_name' => ['nullable', 'in:chatgpt,claude,gemini'],
+            'agent_name' => ['nullable', 'required_if:action,detail_store', 'in:chatgpt,claude,gemini'],
             'note_idx' => ['nullable', 'integer', 'min:1'],
             'dog_dictionary_idx' => ['nullable', 'integer', 'min:1'],
             'relation_type' => ['nullable', 'in:reference,result'],
             'page' => ['nullable', 'integer', 'min:1'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'action' => ['nullable', 'in:store,update,destroy,detail_store,detail_update,detail_destroy,map,unmap'],
+            'job_reason' => ['nullable', 'string', 'max:1000'],
         ];
     }
 
@@ -54,7 +57,20 @@ class AiDiaryRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        $action = match (true) {
+            $this->is('*/tools/ai-diaries/store') => 'store',
+            $this->is('*/tools/ai-diaries/update') => 'update',
+            $this->is('*/tools/ai-diaries/destroy') => 'destroy',
+            $this->is('*/tools/ai-diary-details/store') => 'detail_store',
+            $this->is('*/tools/ai-diary-details/update') => 'detail_update',
+            $this->is('*/tools/ai-diary-details/destroy') => 'detail_destroy',
+            $this->is('*/tools/ai-diary-details/map') => 'map',
+            $this->is('*/tools/ai-diary-details/unmap') => 'unmap',
+            default => $this->input('action'),
+        };
+
         $this->merge([
+            'action' => $action,
             'page' => $this->page ?? 1,
             'per_page' => $this->per_page ?? 20,
         ]);

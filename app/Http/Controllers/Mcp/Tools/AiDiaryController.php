@@ -7,6 +7,7 @@ use App\Http\Requests\Mcp\Tools\AiDiaryRequest;
 use App\Http\Resources\Mcp\Tools\AiDiaryResource;
 use App\Services\Api\AiDiaryService;
 use Illuminate\Http\JsonResponse;
+use App\Http\Resources\Mcp\Tools\AiAgentJobHistoryResource;
 use OpenApi\Attributes as OA;
 
 /**
@@ -223,6 +224,152 @@ class AiDiaryController extends Controller
                 'has_more' => $details->hasMorePages(),
                 'next_page' => $details->hasMorePages()
                     ? $details->currentPage() + 1
+                    : null,
+            ],
+        ]);
+    }
+
+    /**
+     * AI 일기 기본 기록을 등록합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 등록된 AI 일기 응답
+     */
+    public function store(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 등록 성공',
+            'data' => new AiDiaryResource($this->service->createDiary($request->validated())),
+        ]);
+    }
+
+    /**
+     * AI 일기 기본 기록을 수정합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 수정된 AI 일기 응답
+     */
+    public function update(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 수정 성공',
+            'data' => new AiDiaryResource($this->service->updateDiary($request->validated())),
+        ]);
+    }
+
+    /**
+     * AI 일기 기본 기록을 Soft Delete 처리합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 삭제된 AI 일기 응답
+     */
+    public function destroy(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 삭제 성공',
+            'data' => new AiDiaryResource($this->service->deleteDiary($request->validated())),
+        ]);
+    }
+
+    /**
+     * AI 일기 상세 기록을 등록합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 등록된 AI 일기 상세 응답
+     */
+    public function storeDetail(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 상세 등록 성공',
+            'data' => new AiDiaryResource($this->service->createDetail($request->validated())),
+        ]);
+    }
+
+    /**
+     * AI 일기 상세 기록을 수정합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 수정된 AI 일기 상세 응답
+     */
+    public function updateDetail(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 상세 수정 성공',
+            'data' => new AiDiaryResource($this->service->updateDetail($request->validated())),
+        ]);
+    }
+
+    /**
+     * AI 일기 상세 기록을 Soft Delete 처리합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 삭제된 AI 일기 상세 응답
+     */
+    public function destroyDetail(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 상세 삭제 성공',
+            'data' => new AiDiaryResource($this->service->deleteDetail($request->validated())),
+        ]);
+    }
+
+    /**
+     * AI 일기 상세 기록을 개사전 또는 노트에 연결합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 매핑된 AI 일기 상세 응답
+     */
+    public function map(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 매핑 성공',
+            'data' => new AiDiaryResource($this->service->map($request->validated())),
+        ]);
+    }
+
+    /**
+     * AI 일기 상세 기록과 개사전 또는 노트의 연결을 해제합니다.
+     *
+     * @param AiDiaryRequest $request 검증이 완료된 MCP 요청
+     * @return JsonResponse 매핑 해제된 AI 일기 상세 응답
+     */
+    public function unmap(AiDiaryRequest $request): JsonResponse
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 매핑 해제 성공',
+            'data' => new AiDiaryResource($this->service->unmap($request->validated())),
+        ]);
+    }
+    /**
+     * 인증 사용자의 AI 일기 관련 작업 이력을 반환합니다.
+     *
+     * @param AiDiaryRequest $request 검증된 MCP 요청
+     * @return JsonResponse 페이지 단위 작업 이력 응답
+     */
+    public function history(AiDiaryRequest $request): JsonResponse
+    {
+        $histories = $this->service->getHistories($request->validated());
+
+        return response()->json([
+            'success' => true,
+            'message' => 'AI 일기 작업 이력 조회 성공',
+            'data' => AiAgentJobHistoryResource::collection($histories->items()),
+            'pagination' => [
+                'current_page' => $histories->currentPage(),
+                'per_page' => $histories->perPage(),
+                'total' => $histories->total(),
+                'last_page' => $histories->lastPage(),
+                'has_more' => $histories->hasMorePages(),
+                'next_page' => $histories->hasMorePages()
+                    ? $histories->currentPage() + 1
                     : null,
             ],
         ]);

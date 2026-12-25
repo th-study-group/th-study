@@ -781,46 +781,177 @@
 
 ### `ai_diaries` -> `th_ai_diaries`
 
-- 용도: 인증 사용자별 AI 대화 다이어리 기본 정보
-- PK: `idx`
-- 주요 컬럼: `user_idx`, `title`, `conversation_identifier`, `topic`, `category`, `summary`
-- 감사 컬럼: `create_user_idx`, `update_user_idx`, `delete_user_idx`, `create_datetime`, `update_datetime`, `delete_datetime`
+- 용도
+  - 인증 사용자별 AI 일기 기본 정보 저장
+- PK
+  - `idx`
+- 주요 컬럼
+  - `user_idx`: 인증 사용자 IDX
+  - `title`: AI 일기 제목
+  - `conversation_identifier`: 대화 식별자
+  - `topic`: 주제
+  - `category`: 분류
+  - `summary`: 요약
+- 전체 컬럼
+  - `idx`: `bigIncrements`, not null, default auto increment
+  - `user_idx`: `unsignedBigInteger`, not null, index
+  - `title`: `string(255)`, not null, index
+  - `conversation_identifier`: `string(255)`, null, index
+  - `topic`: `string(255)`, null, index
+  - `category`: `string(100)`, null, index
+  - `summary`: `text`, null
+  - `create_user_idx`: `unsignedBigInteger`, not null, index
+  - `update_user_idx`: `unsignedBigInteger`, null, index
+  - `delete_user_idx`: `unsignedBigInteger`, null, index
+  - `create_datetime`: `dateTime`, not null, index
+  - `update_datetime`: `dateTime`, null
+  - `delete_datetime`: `dateTime`, null, index
 - `user_idx`와 제목·주제·카테고리는 일반 검색 인덱스를 사용한다.
 
 ### `ai_diary_details` -> `th_ai_diary_details`
 
-- 용도: AI 다이어리의 날짜별 상세 대화 기록
-- PK: `idx`
+- 용도
+  - AI 일기 날짜별 상세 기록 저장
+- PK
+  - `idx`
+- 주요 컬럼
+  - `diary_idx`: AI 일기 IDX
+  - `conversation_date`: 대화 일자
+  - `title`: 상세 기록 제목
+  - `summary`: 요약
+  - `ideas`: 아이디어
+  - `decisions`: 결정 사항
+  - `result`: 결과
+  - `next_plan`: 다음 계획
+  - `agent_name`: AI 에이전트명
 - 논리 관계: `diary_idx` -> `th_ai_diaries.idx`
-- 주요 컬럼: `conversation_date`, `title`, `summary`, `ideas`, `decisions`, `result`, `next_plan`, `agent_name`
+- 전체 컬럼
+  - `idx`: `bigIncrements`, not null, default auto increment
+  - `diary_idx`: `unsignedBigInteger`, not null, index
+  - `conversation_date`: `date`, not null, index
+  - `title`: `string(255)`, not null, index
+  - `summary`: `text`, null
+  - `ideas`: `longText`, null
+  - `decisions`: `longText`, null
+  - `result`: `longText`, null
+  - `next_plan`: `longText`, null
+  - `agent_name`: `string(20)`, not null, index
+  - `create_user_idx`: `unsignedBigInteger`, not null, index
+  - `update_user_idx`: `unsignedBigInteger`, null, index
+  - `delete_user_idx`: `unsignedBigInteger`, null, index
+  - `create_datetime`: `dateTime`, not null, index
+  - `update_datetime`: `dateTime`, null
+  - `delete_datetime`: `dateTime`, null, index
 - `agent_name`은 `chatgpt`, `claude`, `gemini` 입력을 애플리케이션에서 검증한다.
 - 감사 컬럼은 일반 업무 테이블과 동일한 Soft Delete 구조를 사용한다.
 
 ### `ai_diary_dog_dictionary_map` -> `th_ai_diary_dog_dictionary_map`
 
-- 용도: AI 다이어리 상세와 개사전의 다대다 연결
-- PK: `diary_detail_idx + dog_dictionary_idx`
+- 용도
+  - AI 일기 상세와 개사전 연결
+- PK
+  - `diary_detail_idx + dog_dictionary_idx`
+- 주요 컬럼
+  - `diary_detail_idx`: AI 일기 상세 IDX
+  - `dog_dictionary_idx`: 개사전 IDX
+- 전체 컬럼
+  - `diary_detail_idx`: `unsignedBigInteger`, not null, primary key
+  - `dog_dictionary_idx`: `unsignedBigInteger`, not null, primary key, index
 - 동일 상세와 개사전의 중복 연결을 복합키로 차단한다.
 
 ### `ai_diary_note_map` -> `th_ai_diary_note_map`
 
-- 용도: AI 다이어리 상세와 노트의 역할별 연결
-- PK: `diary_detail_idx + note_idx + relation_type`
+- 용도
+  - AI 일기 상세와 노트의 역할별 연결
+- PK
+  - `diary_detail_idx + note_idx + relation_type`
+- 주요 컬럼
+  - `diary_detail_idx`: AI 일기 상세 IDX
+  - `note_idx`: 노트 IDX
+  - `relation_type`: 노트 연결 역할
+- 전체 컬럼
+  - `diary_detail_idx`: `unsignedBigInteger`, not null, primary key
+  - `note_idx`: `unsignedBigInteger`, not null, primary key, index
+  - `relation_type`: `string(20)`, not null, primary key
 - `relation_type`: `reference` 또는 `result`
 - 동일 노트가 하나의 다이어리 상세에서 참조와 결과물 역할을 동시에 가질 수 있다.
 
 ### `trending_keyword_groups` -> `th_trending_keyword_groups`
 
-- 용도: 실시간 키워드 조사 기본 정보
-- PK: `idx`
-- 주요 컬럼: `user_idx`, `research_date`, `title`, `category`, `summary`, `opinion`
+- 용도
+  - 실시간 키워드 조사 기본 정보 저장
+- PK
+  - `idx`
+- 주요 컬럼
+  - `user_idx`: 인증 사용자 IDX
+  - `research_date`: 조사 일자
+  - `title`: 조사 제목
+  - `category`: 분류
+  - `summary`: 요약
+  - `opinion`: 의견
+- 전체 컬럼
+  - `idx`: `bigIncrements`, not null, default auto increment
+  - `user_idx`: `unsignedBigInteger`, not null, index
+  - `research_date`: `date`, not null, index
+  - `title`: `string(255)`, not null, index
+  - `category`: `string(100)`, null, index
+  - `summary`: `text`, null
+  - `opinion`: `text`, null
+  - `create_user_idx`: `unsignedBigInteger`, not null, index
+  - `update_user_idx`: `unsignedBigInteger`, null, index
+  - `delete_user_idx`: `unsignedBigInteger`, null, index
+  - `create_datetime`: `dateTime`, not null, index
+  - `update_datetime`: `dateTime`, null
+  - `delete_datetime`: `dateTime`, null, index
 - 조사일과 제목은 반복 조사를 허용하므로 Unique Index를 사용하지 않는다.
 - 감사 컬럼은 일반 업무 테이블과 동일한 Soft Delete 구조를 사용한다.
 
 ### `trending_keywords` -> `th_trending_keywords`
 
-- 용도: 키워드 조사별 개별 추천 결과
-- PK: `idx`
+- 용도
+  - 실시간 키워드 조사별 개별 추천 결과 저장
+- PK
+  - `idx`
+- 주요 컬럼
+  - `keyword_group_idx`: 키워드 그룹 IDX
+  - `user_idx`: 인증 사용자 IDX
+  - `keyword`: 키워드
+  - `recommended_title`: 추천 제목
+  - `recommended_rank`: 추천 순위
+  - `recommended_platform`: 추천 플랫폼
+  - `expected_traffic`: 예상 유입
+  - `revenue_potential`: 수익 잠재력
+  - `recommendation_score`: 추천 점수
+  - `core_content`: 핵심 콘텐츠
+  - `writing_direction`: 작성 방향
+  - `source_info`: 출처 정보
+  - `publication_priority`: 발행 우선순위
+- 전체 컬럼
+  - `idx`: `bigIncrements`, not null, default auto increment
+  - `keyword_group_idx`: `unsignedBigInteger`, not null, index
+  - `user_idx`: `unsignedBigInteger`, not null, index
+  - `keyword`: `string(255)`, not null, index
+  - `category`: `string(100)`, null, index
+  - `recommended_title`: `string(255)`, null
+  - `recommended_rank`: `unsignedInteger`, null, index
+  - `recommended_platform`: `string(50)`, null, index
+  - `expected_traffic`: `string(50)`, null
+  - `revenue_potential`: `string(50)`, null
+  - `recommendation_score`: `decimal(5,2)`, null
+  - `selection_reason`: `text`, null
+  - `core_content`: `longText`, null
+  - `writing_direction`: `text`, null
+  - `traffic_type`: `string(100)`, null
+  - `source_info`: `text`, null
+  - `publication_priority`: `unsignedInteger`, null, index
+  - `comment`: `text`, null
+  - `use_flag`: `tinyInteger`, not null, default `0`, index
+  - `create_user_idx`: `unsignedBigInteger`, not null, index
+  - `update_user_idx`: `unsignedBigInteger`, null, index
+  - `delete_user_idx`: `unsignedBigInteger`, null, index
+  - `create_datetime`: `dateTime`, not null, index
+  - `update_datetime`: `dateTime`, null
+  - `delete_datetime`: `dateTime`, null, index
 - 논리 관계: `keyword_group_idx` -> `th_trending_keyword_groups.idx`
 - 주요 컬럼: 키워드, 추천 제목·순위·플랫폼, 예상 유입, 수익 잠재력, 추천 점수, 콘텐츠 방향, 출처 정보, 발행 우선순위
 - `use_flag`는 기존 Note의 공개·사용 여부 명명 규칙을 따른다.
@@ -828,9 +959,45 @@
 
 ### `blog_publications` -> `th_blog_publications`
 
-- 용도: 실제 발행이 확인된 플랫폼별 포스팅 이력
-- PK: `idx`
-- 주요 컬럼: `user_idx`, `platform`, `title`, `content`, `category`, `primary_keyword`, `writing_direction`
+- 용도
+  - 플랫폼별 블로그 발행 이력 저장
+- PK
+  - `idx`
+- 주요 컬럼
+  - `user_idx`: 인증 사용자 IDX
+  - `platform`: 플랫폼
+  - `title`: 게시물 제목
+  - `content`: 게시물 내용
+  - `category`: 분류
+  - `primary_keyword`: 주요 키워드
+  - `writing_direction`: 작성 방향
+- 전체 컬럼
+  - `idx`: `bigIncrements`, not null, default auto increment
+  - `user_idx`: `unsignedBigInteger`, not null, index
+  - `platform`: `string(50)`, not null, index
+  - `title`: `string(255)`, not null, index
+  - `content`: `longText`, not null
+  - `category`: `string(100)`, null, index
+  - `primary_keyword`: `string(255)`, null, index
+  - `writing_direction`: `text`, null
+  - `trending_keyword_idx`: `unsignedBigInteger`, null, index
+  - `diary_detail_idx`: `unsignedBigInteger`, null, index
+  - `note_idx`: `unsignedBigInteger`, null, index
+  - `written_datetime`: `dateTime`, null, index
+  - `published_datetime`: `dateTime`, null, index
+  - `create_user_idx`: `unsignedBigInteger`, not null, index
+  - `update_user_idx`: `unsignedBigInteger`, null, index
+  - `delete_user_idx`: `unsignedBigInteger`, null, index
+  - `create_datetime`: `dateTime`, not null, index
+  - `update_datetime`: `dateTime`, null
+  - `delete_datetime`: `dateTime`, null, index
 - 선택 관계: `trending_keyword_idx`, `diary_detail_idx`, `note_idx`
 - 실제 게시일을 모르는 경우 `published_datetime`은 NULL을 허용한다.
 - URL 컬럼은 현재 스키마에 포함하지 않는다.
+
+### AI 콘텐츠 변경 이력 규칙
+
+- AI 다이어리, 실시간 키워드, 블로그 발행 이력 변경은 기존 `ai_agent_job_histories` 공통 테이블을 사용한다.
+- 작업 이력의 `target_table`은 실제 대상 테이블명(`th_ai_diaries`, `th_ai_diary_details`, `th_trending_keyword_groups`, `th_trending_keywords`, `th_blog_publications`)을 기록한다.
+- 대상 식별자는 `target_identifier` JSON에 `idx`를 저장하고, 변경 전·후 상태는 `before_data`·`after_data` JSON에 저장한다.
+- 별도 AI 작업 이력 테이블이나 대상 테이블의 불필요한 UNIQUE 인덱스를 추가하지 않는다.

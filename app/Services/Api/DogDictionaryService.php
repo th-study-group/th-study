@@ -2,9 +2,7 @@
 
 namespace App\Services\Api;
 
-use App\Models\AiAgentJobHistory;
 use App\Models\DogDictionary;
-use App\Models\Note;
 use App\Repositories\Api\DogDictionaryRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
@@ -59,7 +57,12 @@ class DogDictionaryService
     public function create(array $data, string $agentName): DogDictionary
     {
         return DB::transaction(function () use ($data, $agentName) {
-            $dictionary = DogDictionary::create(array_merge($this->attributes($data), ['create_user_idx' => Auth::id()]));
+            $dictionary = $this->dogDictionaryRepository->create(
+                array_merge(
+                    $this->attributes($data),
+                    ['create_user_idx' => Auth::id()]
+                )
+            );
             $this->history(
                 'create',
                 [$dictionary->idx],
@@ -91,9 +94,16 @@ class DogDictionaryService
             $items = $data['items'];
             $created = [];
             foreach ($items as $item) {
-                $created[] = DogDictionary::create(array_merge($this->attributes($item), ['create_user_idx' => Auth::id()]));
+                $created[] = $this->dogDictionaryRepository->create(
+                    array_merge(
+                        $this->attributes($item),
+                        ['create_user_idx' => Auth::id()]
+                    )
+                );
             }
-            $ids = array_map(fn ($item) => $item->idx, $created);
+            $ids = array_map(function ($item) {
+                return $item->idx;
+            }, $created);
             $this->history(
                 'create_bulk',
                 $ids,
@@ -123,10 +133,23 @@ class DogDictionaryService
     public function update(array $data, string $agentName): DogDictionary
     {
         return DB::transaction(function () use ($data, $agentName) {
-            $item = DogDictionary::findOrFail($data['idx']);
+            $item = $this->dogDictionaryRepository->find($data['idx']);
             $before = $item->toArray();
-            $item->forceFill(array_merge($this->attributes($data), ['update_user_idx' => Auth::id()]))->save();
-            $this->history('update', [$item->idx], $agentName, $before, $item->fresh()->toArray(), $data['job_reason'] ?? null);
+            $item = $this->dogDictionaryRepository->update(
+                $item,
+                array_merge(
+                    $this->attributes($data),
+                    ['update_user_idx' => Auth::id()]
+                )
+            );
+            $this->history(
+                'update',
+                [$item->idx],
+                $agentName,
+                $before,
+                $item->fresh()->toArray(),
+                $data['job_reason'] ?? null
+            );
 
             Log::info('[DogDictionary][Update] 수정 완료', [
                 'user_idx' => Auth::id(),
@@ -134,7 +157,7 @@ class DogDictionaryService
                 'agent_name' => $agentName,
             ]);
 
-            return $item->fresh();
+            return $item;
         });
     }
 
@@ -144,18 +167,16 @@ class DogDictionaryService
      * @param array $data 개사전 IDX 및 작업 메타데이터
      * @param string $agentName 이력에 기록할 AI 에이전트명
      */
-    public function delete(array $data, string $agentName): void
+    public function delete(array $data, string $agentName): DogDictionary
     {
-        DB::transaction(function () use ($data, $agentName) {
-            $item = DogDictionary::findOrFail($data['idx']);
+        return DB::transaction(function () use ($data, $agentName) {
+            $item = $this->dogDictionaryRepository->find($data['idx']);
             $before = $item->toArray();
             $userIdx = Auth::id();
 
             // SoftDeletes의 삭제 처리와 분리하여 삭제 사용자 IDX를 먼저 확정한다.
-            $item->forceFill(['delete_user_idx' => $userIdx])->saveQuietly();
-            $item->delete();
-
-            $after = DogDictionary::withTrashed()->findOrFail($item->idx)->toArray();
+            $item = $this->dogDictionaryRepository->delete($item, $userIdx);
+            $after = $item->toArray();
             $this->history('delete', [$item->idx], $agentName, $before, $after, $data['job_reason'] ?? null);
 
             Log::info('[DogDictionary][Delete] 삭제 완료', [
@@ -163,6 +184,8 @@ class DogDictionaryService
                 'dog_dictionary_idx' => $item->idx,
                 'agent_name' => $agentName,
             ]);
+
+            return $item;
         });
     }
 
@@ -173,17 +196,18 @@ class DogDictionaryService
      * @param string $agentName 이력에 기록할 AI 에이전트명
      * @param bool $unlink 기존 연결을 해제할지 여부
      */
-    public function link(array $data, string $agentName, bool $unlink = false): void
+    public function link(array $data, string $agentName, bool $unlink = false): DogDictionary
     {
-        DB::transaction(function () use ($data, $agentName, $unlink) {
-            $dictionary = DogDictionary::findOrFail($data['idx']);
-            $note = Note::where('use_flag', 1)->findOrFail($data['note_idx']);
-            if ($unlink) {
-                DB::table('dog_dictionary_note_map')->where($this->map($dictionary->idx, $note->idx))->delete();
-            } else {
-                DB::table('dog_dictionary_note_map')->insertOrIgnore($this->map($dictionary->idx, $note->idx));
-            }
-            $this->history($unlink ? 'note_unlink' : 'note_link', [$dictionary->idx], $agentName, null, ['note_idx' => $note->idx], $data['job_reason'] ?? null);
+        return DB::transaction(function () use ($data, $agentName, $unlink) {
+            [$dictionary, $note] = $this->dogDictionaryRepository->linkNote($data['idx'], $data['note_idx'], $unlink);
+            $this->history(
+                $unlink ? 'note_unlink' : 'note_link',
+                [$dictionary->idx],
+                $agentName,
+                null,
+                ['note_idx' => $note->idx],
+                $data['job_reason'] ?? null
+            );
 
             Log::info('[DogDictionary][Note] 노트 연결 작업 완료', [
                 'user_idx' => Auth::id(),
@@ -192,6 +216,7 @@ class DogDictionaryService
                 'job_type' => $unlink ? 'note_unlink' : 'note_link',
                 'agent_name' => $agentName,
             ]);
+            return $dictionary;
         });
     }
 
@@ -202,13 +227,7 @@ class DogDictionaryService
      */
     public function histories(array $data): LengthAwarePaginator
     {
-        $histories = AiAgentJobHistory::query()
-            ->when($data['idx'] ?? null, function ($query, $value) {
-                $query->where('target_table', 'dog_dictionaries')
-                    ->whereJsonContains('target_identifier', (int) $value);
-            })
-            ->latest('idx')
-            ->paginate($data['per_page'] ?? 20);
+        $histories = $this->dogDictionaryRepository->paginateHistories($data);
 
         Log::info('[DogDictionary][History] 이력 조회 완료', [
             'user_idx' => Auth::id(),
@@ -232,11 +251,7 @@ class DogDictionaryService
      */
     public function notes(array $data): LengthAwarePaginator
     {
-        return DogDictionary::findOrFail($data['idx'])
-            ->notes()
-            ->where('notes.use_flag', 1)
-            ->orderByDesc('notes.idx')
-            ->paginate($data['per_page'] ?? 20);
+        return $this->dogDictionaryRepository->paginateNotes($data);
     }
 
     /**
@@ -246,11 +261,7 @@ class DogDictionaryService
      */
     public function dictionariesByNote(array $data): LengthAwarePaginator
     {
-        return Note::where('use_flag', 1)
-            ->findOrFail($data['note_idx'])
-            ->dogDictionaries()
-            ->orderByDesc('dog_dictionaries.idx')
-            ->paginate($data['per_page'] ?? 20);
+        return $this->dogDictionaryRepository->paginateDictionariesByNote($data);
     }
 
     /**
@@ -272,9 +283,16 @@ class DogDictionaryService
     /**
      * 공통 AI 작업 이력 테이블에 개사전 작업을 저장한다.
      */
-    private function history(string $type, array $ids, ?string $agent, mixed $before, mixed $after, ?string $reason): void
+    private function history(
+        string $type,
+        array $ids,
+        ?string $agent,
+        mixed $before,
+        mixed $after,
+        ?string $reason
+    ): void
     {
-        AiAgentJobHistory::create([
+        $this->dogDictionaryRepository->createHistory([
             'target_table' => 'dog_dictionaries',
             'target_identifier' => $ids,
             'job_type' => $type,

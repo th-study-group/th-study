@@ -828,7 +828,7 @@ sudo systemctl status th-study-queue</code></pre>
               <li>API 승인 시각은 <code>api_access_approved_datetime</code>에 기록해 승인 이력을 관리</li>
               <li><code>/.well-known/*</code> 메타데이터를 노출해 클라이언트가 인증 서버 정보를 찾도록 구성</li>
               <li><code>mcp/tool.json</code>과 <code>mcp/tools/*.json</code>을 통합 로딩하여 <code>tools/list</code>, <code>tools/call</code>을 처리하고 tool별 <code>levels</code>로 허용 계정 레벨 관리</li>
-              <li>현재는 노트·사용자·트래픽 조회와 개사전 관리·Note 관계·AI 작업 이력을 포함한 MCP tool 21종을 공개</li>
+              <li>현재는 노트·사용자·트래픽 조회와 개사전 관리·Note 관계·AI 콘텐츠 관리·AI 작업 이력을 포함한 MCP tool을 기능별로 운영</li>
             </ul>
           </div>
         </div>
@@ -870,7 +870,7 @@ sudo systemctl status th-study-queue</code></pre>
 <div><dt>보호 API</dt><dd><code>McpJwtAuthenticate</code>에서 Bearer 토큰 존재 여부, <code>token_type=access</code>, 이메일 인증 완료 여부와 <code>api_access_status=approved</code> 상태를 검증합니다. 승인 시각은 <code>api_access_approved_datetime</code>에 기록합니다.</dd></div>
 <div><dt>MCP 메서드</dt><dd><code>McpApiController</code>에서 <code>initialize</code>, <code>tools/list</code>, <code>tools/call</code>을 JSON-RPC 형식으로 응답하고, tool 정의는 공통 로더를 통해 도메인별 JSON에서 조회합니다.</dd></div>
 <div><dt>툴 라우팅</dt><dd><code>ToolRunner</code>가 <code>mcp/tool.json</code>의 도메인 파일 목록을 통합 로딩하고 로그인 계정의 <code>user.level</code>이 tool의 <code>levels</code>에 포함되는지 확인한 뒤, 허용된 경우에만 내부 서브 요청으로 개별 Laravel 컨트롤러/서비스에 연결합니다.</dd></div>
-        <div><dt>현재 tool 구성</dt><dd>노트 계열 5개 tool(<code>note_group_search</code>, <code>note_category_search</code>, <code>note_topic_search</code>, <code>note_search</code>, <code>note_tag_search</code>)과 개사전 관리·관계·이력 tool을 기능별 이름으로 분리했습니다. 개사전은 <code>dog_dictionary_search</code>, <code>dog_dictionary_get</code>, <code>dog_dictionary_create</code>, <code>dog_dictionary_bulk_create</code>, <code>dog_dictionary_update</code>, <code>dog_dictionary_delete</code>, <code>dog_dictionary_note_link</code>, <code>dog_dictionary_note_unlink</code>, <code>dog_dictionary_notes_search</code>, <code>note_dog_dictionary_search</code>, <code>ai_agent_job_history_search</code>로 구성하며, Tool별 <code>levels</code>와 입력 검증으로 접근을 제한합니다. 하나의 용어를 여러 의미로 등록할 수 있고 작업 이력은 인증 사용자 컬럼으로 기록합니다.</dd></div>
+        <div><dt>AI 콘텐츠 계층</dt><dd>AI 다이어리, 실시간 키워드, 플랫폼별 포스팅 이력은 MCP Controller/FormRequest/Resource/Service/Repository 계층으로 분리했습니다. Service는 사용자 권한, 트랜잭션, 업무 로그를 담당하고 Repository는 명시적 컬럼 조회와 저장을 담당해 기능별 책임을 분리합니다.</dd></div>
         <div><dt>심사 대응 포인트</dt><dd>조회 MCP tool은 <code>readOnlyHint=true</code>, 변경 tool은 <code>readOnlyHint=false</code>로 구분하고, 기존 데이터 복구·덮어쓰기·수정·삭제가 가능한 tool에는 <code>destructiveHint=true</code>를 적용해 <code>tools/list</code> 최종 응답까지 실제 동작과 일치시켰습니다. 운영 데이터와 분리된 심사 DB 환경도 함께 구성했습니다.</dd></div>
 </dl>
       <div class="p-3 border rounded-4 mt-4">

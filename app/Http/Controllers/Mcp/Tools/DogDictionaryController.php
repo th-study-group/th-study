@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Mcp\Tools;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Mcp\Tools\DogDictionaryRequest;
 use App\Http\Resources\Mcp\Tools\DogDictionaryResource;
+use App\Http\Resources\Mcp\Tools\AiAgentJobHistoryResource;
+use App\Http\Resources\Mcp\Tools\NoteResource;
 use App\Services\Api\DogDictionaryService;
 use Illuminate\Http\JsonResponse;
 use OpenApi\Attributes as OA;
@@ -509,10 +511,11 @@ class DogDictionaryController extends Controller
     public function destroy(DogDictionaryRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $this->service->delete($data, $data['agent_name']);
+        $dictionary = $this->service->delete($data, $data['agent_name']);
 
         return response()->json([
             'success' => true,
+            'data' => new DogDictionaryResource($dictionary),
         ]);
     }
 
@@ -576,10 +579,11 @@ class DogDictionaryController extends Controller
     public function linkNote(DogDictionaryRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $this->service->link($data, $data['agent_name']);
+        $dictionary = $this->service->link($data, $data['agent_name']);
 
         return response()->json([
             'success' => true,
+            'data' => new DogDictionaryResource($dictionary),
         ]);
     }
 
@@ -643,16 +647,14 @@ class DogDictionaryController extends Controller
     public function unlinkNote(DogDictionaryRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $this->service->link($data, $data['agent_name'], true);
+        $dictionary = $this->service->link($data, $data['agent_name'], true);
 
         return response()->json([
             'success' => true,
+            'data' => new DogDictionaryResource($dictionary),
         ]);
     }
 
-    /**
-     * 개사전 항목과 노트의 연결 상태를 변경한다.
-     */
     /**
      * 개사전 작업 이력을 조회한다.
      */
@@ -718,7 +720,7 @@ class DogDictionaryController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $histories->items(),
+            'data' => AiAgentJobHistoryResource::collection($histories->items()),
             'pagination' => [
                 'current_page' => $histories->currentPage(),
                 'per_page' => $histories->perPage(),
@@ -799,7 +801,7 @@ class DogDictionaryController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $notes->items(),
+            'data' => NoteResource::collection($notes->items()),
             'pagination' => [
                 'current_page' => $notes->currentPage(),
                 'per_page' => $notes->perPage(),

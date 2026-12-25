@@ -5,73 +5,827 @@
       "description": "인증 사용자의 AI 다이어리 기본 기록을 제목 기준으로 조회합니다.",
       "url": "/api/mcp/tools/ai-diaries",
       "method": "POST",
-      "levels": ["normal", "admin"],
+      "levels": [
+        "normal",
+        "admin"
+      ],
       "inputSchema": {
         "type": "object",
         "properties": {
-          "idx": {"type": "integer", "minimum": 1},
-          "title": {"type": "string", "description": "다이어리 제목 포함 검색"},
-          "page": {"type": "integer", "minimum": 1, "default": 1},
-          "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "다이어리 제목 포함 검색"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
         },
         "required": []
       },
-      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
-      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
-      "x-meta": {"domain": "ai_diary", "keywords": ["AI 다이어리", "대화 기록"], "comment": "인증 사용자의 AI 다이어리 기본 기록을 조회합니다."}
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array"
+          },
+          "pagination": {
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_diary",
+        "keywords": [
+          "AI 다이어리",
+          "대화 기록"
+        ],
+        "comment": "인증 사용자의 AI 다이어리 기본 기록을 조회합니다."
+      }
     },
     {
       "name": "ai_diary_detail_search",
       "description": "인증 사용자의 AI 다이어리 상세 대화 기록을 조회합니다.",
       "url": "/api/mcp/tools/ai-diary-details",
       "method": "POST",
-      "levels": ["normal", "admin"],
+      "levels": [
+        "normal",
+        "admin"
+      ],
       "inputSchema": {
         "type": "object",
         "properties": {
-          "idx": {"type": "integer", "minimum": 1},
-          "diary_idx": {"type": "integer", "minimum": 1},
-          "page": {"type": "integer", "minimum": 1, "default": 1},
-          "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "diary_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
         },
         "required": []
       },
-      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
-      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
-      "x-meta": {"domain": "ai_diary_detail", "keywords": ["AI 다이어리 상세", "대화 상세"], "comment": "인증 사용자의 AI 다이어리 상세 기록을 조회합니다."}
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array"
+          },
+          "pagination": {
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_diary_detail",
+        "keywords": [
+          "AI 다이어리 상세",
+          "대화 상세"
+        ],
+        "comment": "인증 사용자의 AI 다이어리 상세 기록을 조회합니다."
+      }
     },
     {
       "name": "trending_keyword_group_search",
       "description": "인증 사용자의 실시간 키워드 조사 기본 정보를 조회합니다.",
       "url": "/api/mcp/tools/trending-keyword-groups",
       "method": "POST",
-      "levels": ["normal", "admin"],
-      "inputSchema": {"type": "object", "properties": {"idx": {"type": "integer", "minimum": 1}, "title": {"type": "string", "description": "조사 제목 포함 검색"}, "page": {"type": "integer", "minimum": 1, "default": 1}, "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}, "required": []},
-      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
-      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
-      "x-meta": {"domain": "trending_keyword_group", "keywords": ["실시간 키워드", "키워드 조사"], "comment": "실시간 키워드 조사 기본 정보를 조회합니다."}
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "조사 제목 포함 검색"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array"
+          },
+          "pagination": {
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "trending_keyword_group",
+        "keywords": [
+          "실시간 키워드",
+          "키워드 조사"
+        ],
+        "comment": "실시간 키워드 조사 기본 정보를 조회합니다."
+      }
     },
     {
       "name": "trending_keyword_search",
       "description": "인증 사용자의 실시간 키워드 상세 결과를 조회합니다.",
       "url": "/api/mcp/tools/trending-keywords",
       "method": "POST",
-      "levels": ["normal", "admin"],
-      "inputSchema": {"type": "object", "properties": {"keyword_group_idx": {"type": "integer", "minimum": 1}, "keyword": {"type": "string", "description": "키워드 포함 검색"}, "page": {"type": "integer", "minimum": 1, "default": 1}, "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}, "required": []},
-      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
-      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
-      "x-meta": {"domain": "trending_keyword", "keywords": ["키워드", "추천 키워드"], "comment": "실시간 키워드 상세 결과를 조회합니다."}
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword_group_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "keyword": {
+            "type": "string",
+            "description": "키워드 포함 검색"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array"
+          },
+          "pagination": {
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "trending_keyword",
+        "keywords": [
+          "키워드",
+          "추천 키워드"
+        ],
+        "comment": "실시간 키워드 상세 결과를 조회합니다."
+      }
     },
     {
       "name": "blog_publication_search",
       "description": "인증 사용자의 플랫폼별 실제 포스팅 이력을 조회합니다.",
       "url": "/api/mcp/tools/blog-publications",
       "method": "POST",
-      "levels": ["normal", "admin"],
-      "inputSchema": {"type": "object", "properties": {"idx": {"type": "integer", "minimum": 1}, "platform": {"type": "string"}, "title": {"type": "string", "description": "포스팅 제목 포함 검색"}, "trending_keyword_idx": {"type": "integer", "minimum": 1}, "diary_detail_idx": {"type": "integer", "minimum": 1}, "page": {"type": "integer", "minimum": 1, "default": 1}, "per_page": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}}, "required": []},
-      "outputSchema": {"type": "object", "properties": {"success": {"type": "boolean"}, "data": {"type": "array"}, "pagination": {"type": "object"}}},
-      "annotations": {"readOnlyHint": true, "openWorldHint": false, "destructiveHint": false},
-      "x-meta": {"domain": "blog_publication", "keywords": ["포스팅 이력", "플랫폼 발행"], "comment": "실제 발행된 플랫폼별 포스팅 이력을 조회합니다."}
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "platform": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "포스팅 제목 포함 검색"
+          },
+          "trending_keyword_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "diary_detail_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array"
+          },
+          "pagination": {
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "blog_publication",
+        "keywords": [
+          "포스팅 이력",
+          "플랫폼 발행"
+        ],
+        "comment": "실제 발행된 플랫폼별 포스팅 이력을 조회합니다."
+      }
+    },
+    {
+      "name": "ai_diary_history_search",
+      "description": "인증 사용자의 AI 다이어리와 상세 작업 이력을 조회합니다.",
+      "url": "/api/mcp/tools/ai-diary-history",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array"
+          },
+          "pagination": {
+            "type": "object"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_agent_job_history",
+        "keywords": [
+          "AI 작업 이력",
+          "다이어리 이력"
+        ],
+        "comment": "AI 다이어리 관련 작업 이력을 조회합니다."
+      }
+    },
+    {
+      "name": "ai_diary_store",
+      "description": "인증 사용자의 AI 다이어리 기본 기록을 등록합니다.",
+      "url": "/api/mcp/tools/ai-diaries/store",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "conversation_identifier": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_diary",
+        "keywords": [
+          "AI 다이어리 등록"
+        ],
+        "comment": "AI 다이어리 기본 기록을 등록합니다."
+      }
+    },
+    {
+      "name": "ai_diary_update",
+      "description": "인증 사용자의 AI 다이어리 기본 기록을 수정합니다.",
+      "url": "/api/mcp/tools/ai-diaries/update",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "conversation_identifier": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_diary",
+        "keywords": [
+          "AI 다이어리 수정"
+        ],
+        "comment": "AI 다이어리 기본 기록을 수정합니다."
+      }
+    },
+    {
+      "name": "ai_diary_destroy",
+      "description": "인증 사용자의 AI 다이어리 기본 기록을 삭제합니다.",
+      "url": "/api/mcp/tools/ai-diaries/destroy",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "x-meta": {
+        "domain": "ai_diary",
+        "keywords": [
+          "AI 다이어리 삭제"
+        ],
+        "comment": "AI 다이어리 기본 기록을 Soft Delete합니다."
+      }
+    },
+    {
+      "name": "trending_keyword_bulk_store",
+      "description": "인증 사용자의 키워드 그룹에 여러 추천 키워드를 등록합니다.",
+      "url": "/api/mcp/tools/trending-keywords/bulk-store",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword_group_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "keyword": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "keyword"
+              ]
+            }
+          }
+        },
+        "required": [
+          "keyword_group_idx",
+          "items"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "trending_keyword",
+        "keywords": [
+          "추천 키워드 일괄 등록"
+        ],
+        "comment": "키워드 그룹에 추천 키워드를 일괄 등록합니다."
+      }
+    },
+    {
+      "name": "ai_diary_detail_store",
+      "description": "인증 사용자의 AI 다이어리 상세 기록을 등록합니다.",
+      "url": "/api/mcp/tools/ai-diary-details/store",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diary_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "conversation_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "ideas": {
+            "type": "string"
+          },
+          "decisions": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "next_plan": {
+            "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          }
+        },
+        "required": [
+          "diary_idx",
+          "conversation_date",
+          "title",
+          "agent_name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_diary_detail",
+        "keywords": [
+          "상세 등록"
+        ],
+        "comment": "AI 다이어리 상세 기록을 등록합니다."
+      }
+    },
+    {
+      "name": "ai_diary_detail_update",
+      "description": "인증 사용자의 AI 다이어리 상세 기록을 수정합니다.",
+      "url": "/api/mcp/tools/ai-diary-details/update",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "conversation_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "ideas": {
+            "type": "string"
+          },
+          "decisions": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "next_plan": {
+            "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_diary_detail",
+        "keywords": [
+          "상세 수정"
+        ],
+        "comment": "AI 다이어리 상세 기록을 수정합니다."
+      }
+    },
+    {
+      "name": "ai_diary_detail_destroy",
+      "description": "인증 사용자의 AI 다이어리 상세 기록을 삭제합니다.",
+      "url": "/api/mcp/tools/ai-diary-details/destroy",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "x-meta": {
+        "domain": "ai_diary_detail",
+        "keywords": [
+          "상세 삭제"
+        ],
+        "comment": "AI 다이어리 상세 기록을 Soft Delete합니다."
+      }
+    },
+    {
+      "name": "ai_diary_detail_map",
+      "description": "AI 다이어리 상세 기록을 개사전 또는 노트에 연결합니다.",
+      "url": "/api/mcp/tools/ai-diary-details/map",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diary_detail_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dog_dictionary_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "note_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "relation_type": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "result"
+            ]
+          }
+        },
+        "required": [
+          "diary_detail_idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "ai_diary_detail",
+        "keywords": [
+          "개사전 매핑",
+          "노트 매핑"
+        ],
+        "comment": "AI 다이어리 상세 기록과 개사전 또는 노트를 연결합니다."
+      }
+    },
+    {
+      "name": "ai_diary_detail_unmap",
+      "description": "AI 다이어리 상세 기록의 개사전 또는 노트 연결을 해제합니다.",
+      "url": "/api/mcp/tools/ai-diary-details/unmap",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "diary_detail_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dog_dictionary_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "note_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "relation_type": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "result"
+            ]
+          }
+        },
+        "required": [
+          "diary_detail_idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "x-meta": {
+        "domain": "ai_diary_detail",
+        "keywords": [
+          "개사전 해제",
+          "노트 해제"
+        ],
+        "comment": "AI 다이어리 상세 기록의 연결을 해제합니다."
+      }
     }
   ]
 }

@@ -4,6 +4,8 @@
 
 - MCP 작업은 관련 규칙 확인만으로 완료할 수 없다. 가장 가까운 기존 Tool의 실제 파일과 호출 흐름을 확인한다.
 - 기본 확인 순서는 `mcp/tools/*.json` → `mcp/tool.json` 및 `ToolRunner` → `routes/api/mcp.php` → Middleware/인증 → Controller → FormRequest → Service → Repository/Model → Resource/응답 → 로그·예외 처리다.
+- 도메인 관계 연결·해제는 가능한 경우 Repository에서 Eloquent 관계 메서드(`attach`, `detach`, `syncWithoutDetaching` 등)를 사용하며, 관계 테이블에 직접 접근하는 `DB::table()`은 필요한 경우에만 사용한다. Repository에는 기능 로그를 두지 않고 업무 로그는 Service에서 기록한다.
+- MCP Controller·Service·Repository의 메서드 호출이 길어지는 경우 인자별 또는 의미 단위로 줄바꿈한다. 응답 Resource 생성, Repository 호출, 트랜잭션 내부 호출도 가로 스크롤 없이 읽히는 멀티라인 형식을 사용한다.
 - 조회 Tool은 조회 조건·정렬·페이지네이션을, 변경 Tool은 권한·Validation·중복 방지·트랜잭션·작업 이력·실패 시 무결성을 추가로 대조한다.
 - 계획이 필요한 작업은 참고한 기존 Tool과 소스 파일, 재사용할 패턴, 실제 API와 Schema의 차이 여부를 계획에 명시한다.
 - MCP가 아닌 일반 API·배치·도메인 기능을 포함한 모든 백엔드 변경에도 동일한 기존 구현 분석과 코딩 컨벤션 비교 원칙을 적용한다.
@@ -490,6 +492,13 @@ Tool Schema 작성 시 다음 원칙을 따른다.
 - `annotations`, `inputSchema`, `outputSchema`, `x-meta`는 Tool JSON의 실제 구조와 Backend 응답을 함께 확인한다.
 - `x-meta`의 `domain`, `keywords`, `comment`, `fieldLabels`, 관련 Tool 흐름은 실제 Tool의 목적과 일치하게 작성한다.
 - Tool JSON을 수정하면 `mcp/tool.json`의 로딩 목록, Route 이름·URL·Method, 권한 levels, 자연어 요청 예시를 함께 대조한다.
+
+## 20.3 AI 콘텐츠 Tool 구성
+
+- `mcp/tools/ai_content.json`은 AI 다이어리, 실시간 키워드, 블로그 발행 이력 Tool을 관리하며 JSON은 2칸 들여쓰기와 멀티라인 형식을 유지한다.
+- 조회 Tool과 변경 Tool은 이름·description·`annotations`를 분리한다. 변경 Tool의 `readOnlyHint`와 `destructiveHint`는 실제 Route 동작과 일치해야 한다.
+- AI 콘텐츠 변경 Tool은 FormRequest의 허용 필드, 필수값, `agent_name`, 매핑 관계 유형과 실제 Controller 응답을 기준으로 `inputSchema`를 작성한다.
+- Tool JSON에 Tool을 추가한 뒤 `ToolRunner::listTools()` 로딩, `routes/api/mcp.php` 연결, Controller OpenAPI 정의와 실제 응답을 함께 확인한다.
 
 
 # MCP 심사 DB 분기

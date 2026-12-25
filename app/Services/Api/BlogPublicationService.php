@@ -3,6 +3,7 @@
 namespace App\Services\Api;
 
 use App\Models\BlogPublication;
+use App\Models\AiAgentJobHistory;
 use App\Repositories\Api\BlogPublicationRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
@@ -45,14 +46,14 @@ class BlogPublicationService
      * 실제 발행된 포스팅 이력을 등록한다.
      *
      * @param array $data 포스팅 이력 정보
-     * @return BlogPublication
+     * @return \App\Models\BlogPublication
      */
     public function create(array $data): BlogPublication
     {
         $userIdx = (int) Auth::id();
 
         return DB::transaction(function () use ($data, $userIdx) {
-            $publication = BlogPublication::create([
+            $publication = $this->blogPublicationRepository->create([
                 'user_idx' => $userIdx,
                 'platform' => $data['platform'],
                 'title' => $data['title'],
@@ -73,7 +74,70 @@ class BlogPublicationService
                 'user_idx' => $userIdx,
             ]);
 
+            $this->history('create', $publication, null, $data);
             return $publication;
         });
+    }
+
+    /**
+     * 포스팅 발행 이력을 수정하고 작업 이력을 저장합니다.
+     *
+     * @param array $data 수정 요청 데이터
+     * @return BlogPublication 수정된 포스팅 이력
+     */
+    public function update(array $data): BlogPublication
+    {
+        $userIdx = (int) Auth::id();
+        return DB::transaction(function () use ($data, $userIdx): BlogPublication {
+            $publication = $this->blogPublicationRepository->findByUser((int) $data['idx'], $userIdx);
+            $before = $publication->toArray();
+            $publication = $this->blogPublicationRepository->update($publication, array_merge(
+                array_intersect_key($data, array_flip(['platform', 'title', 'content', 'category', 'primary_keyword', 'writing_direction', 'trending_keyword_idx', 'diary_detail_idx', 'note_idx', 'written_datetime', 'published_datetime'])),
+                ['update_user_idx' => $userIdx]
+            ));
+            $this->history('update', $publication, $before, $data);
+            return $publication;
+        });
+    }
+
+    /**
+     * 포스팅 발행 이력을 Soft Delete하고 작업 이력을 저장합니다.
+     *
+     * @param array $data 삭제 요청 데이터
+     * @return BlogPublication 삭제된 포스팅 이력
+     */
+    public function delete(array $data): BlogPublication
+    {
+        $userIdx = (int) Auth::id();
+        return DB::transaction(function () use ($data, $userIdx): BlogPublication {
+            $publication = $this->blogPublicationRepository->findByUser((int) $data['idx'], $userIdx);
+            $before = $publication->toArray();
+            $publication = $this->blogPublicationRepository->delete($publication, $userIdx);
+            $this->history('delete', $publication, $before, $data);
+            return $publication;
+        });
+    }
+
+    /**
+     * 포스팅 발행 이력의 AI 작업 이력을 저장합니다.
+     *
+     * @param string $type 작업 유형
+     * @param BlogPublication $publication 대상 포스팅 이력
+     * @param array|null $before 변경 전 데이터
+     * @param array $data 요청 데이터
+     */
+    private function history(string $type, BlogPublication $publication, ?array $before, array $data): void
+    {
+        AiAgentJobHistory::create([
+            'target_table' => 'th_blog_publications',
+            'target_identifier' => ['idx' => $publication->idx],
+            'job_type' => $type,
+            'agent_name' => $data['agent_name'] ?? null,
+            'before_data' => $before,
+            'after_data' => $publication->toArray(),
+            'job_reason' => $data['job_reason'] ?? null,
+            'request_user_idx' => (int) Auth::id(),
+            'create_datetime' => now(),
+        ]);
     }
 }
