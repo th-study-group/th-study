@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class AiDiaryDetail extends Base
 {
-    protected $table = 'th_ai_diary_details';
+    protected $table = 'ai_diary_details';
 
     protected $fillable = [
         'diary_idx',
@@ -49,7 +49,7 @@ class AiDiaryDetail extends Base
     {
         return $this->belongsToMany(
             Note::class,
-            'th_ai_diary_note_map',
+            'ai_diary_note_map',
             'diary_detail_idx',
             'note_idx',
             'idx',
@@ -64,7 +64,7 @@ class AiDiaryDetail extends Base
     {
         return $this->belongsToMany(
             DogDictionary::class,
-            'th_ai_diary_dog_dictionary_map',
+            'ai_diary_dog_dictionary_map',
             'diary_detail_idx',
             'dog_dictionary_idx',
             'idx',

@@ -35,6 +35,7 @@ class AiDiaryResource extends JsonResource
             'update_user_idx' => $this->update_user_idx,
             'create_datetime' => $this->create_datetime?->format('Y-m-d H:i:s'),
             'update_datetime' => $this->update_datetime?->format('Y-m-d H:i:s'),
+            'delete_datetime' => $this->delete_datetime?->format('Y-m-d H:i:s'),
             'dog_dictionaries' => $this->whenLoaded('dogDictionaries', function () {
                 return $this->dogDictionaries->map(function ($dictionary): array {
                     return [
@@ -42,7 +43,7 @@ class AiDiaryResource extends JsonResource
                         'term' => $dictionary->term,
                         'meaning' => $dictionary->meaning,
                     ];
-                ]);
+                });
             }),
             'notes' => $this->whenLoaded('notes', function () {
                 return $this->notes->map(function ($note): array {
@@ -51,7 +52,7 @@ class AiDiaryResource extends JsonResource
                         'subject' => $note->subject,
                         'relation_type' => $note->pivot->relation_type,
                     ];
-                ]);
+                });
             }),
         ];
     }

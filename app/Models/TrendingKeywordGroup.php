@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class TrendingKeywordGroup extends Base
 {
-    protected $table = 'th_trending_keyword_groups';
+    protected $table = 'trending_keyword_groups';
 
     protected $fillable = [
         'user_idx',

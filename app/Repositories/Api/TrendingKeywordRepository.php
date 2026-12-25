@@ -60,7 +60,8 @@ class TrendingKeywordRepository
      */
     public function deleteGroup(TrendingKeywordGroup $model, int $userIdx): TrendingKeywordGroup
     {
-        $model->update(['delete_user_idx' => $userIdx, 'delete_datetime' => now()]);
+        $model->update(['delete_user_idx' => $userIdx]);
+        $model->delete();
         return $model->refresh();
     }
 
@@ -73,7 +74,8 @@ class TrendingKeywordRepository
      */
     public function deleteKeyword(TrendingKeyword $model, int $userIdx): TrendingKeyword
     {
-        $model->update(['delete_user_idx' => $userIdx, 'delete_datetime' => now()]);
+        $model->update(['delete_user_idx' => $userIdx]);
+        $model->delete();
         return $model->refresh();
     }
     /**

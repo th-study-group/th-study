@@ -216,7 +216,7 @@ class AiDiaryService
     {
         $userIdx = (int) Auth::id();
         return DB::transaction(function () use ($data, $userIdx): AiDiaryDetail {
-            $detail = $this->aiDiaryRepository->findDetailByUser((int) $data['idx'], $userIdx);
+            $detail = $this->aiDiaryRepository->findDetailByUserForDelete((int) $data['idx'], $userIdx);
             $before = $detail->toArray();
             $detail = $this->aiDiaryRepository->deleteDetail($detail, $userIdx);
             $this->writeHistory('delete', 'th_ai_diary_details', $detail->idx, $before, $detail->toArray(), $data);

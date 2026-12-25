@@ -32,6 +32,7 @@ class BlogPublicationResource extends JsonResource
             'published_datetime' => $this->published_datetime?->format('Y-m-d H:i:s'),
             'create_user_idx' => $this->create_user_idx,
             'create_datetime' => $this->create_datetime?->format('Y-m-d H:i:s'),
+            'delete_datetime' => $this->delete_datetime?->format('Y-m-d H:i:s'),
         ];
     }
 }

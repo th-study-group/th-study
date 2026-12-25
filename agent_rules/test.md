@@ -31,6 +31,7 @@
 
 - AI 다이어리·키워드·포스팅 변경은 등록·조회·수정·Soft Delete·매핑·해제와 before/after 작업 이력을 함께 확인한다.
 - 변경 도중 예외가 발생하면 대상 데이터와 작업 이력이 함께 Rollback되는지 확인한다.
+- 수정·삭제·매핑 및 자식 생성에서 대상 IDX가 없거나 현재 사용자 소유가 아니면 내부 예외 메시지 대신 `success: false`, HTTP 422와 구체적인 한글 검증 오류가 반환되는지 확인한다.
 - `mcp/tools/ai_content.json`은 JSON 파싱, 2칸 들여쓰기, `mcp/tool.json` 로딩, Route·Request·Service·Repository·Resource 연결을 확인한다.
 - 실제 실행하지 못한 `php artisan`, DB, HTTP/MCP, 심사 계정 검증은 통과로 기록하지 않고 `미검증`으로 보고한다.
 - 기존 유사 구현과 신규·변경 파일을 직접 비교하여 구조·책임·컨벤션 차이를 수정했는가

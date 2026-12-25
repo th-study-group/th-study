@@ -11,20 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('th_trending_keyword_groups', function (Blueprint $table): void {
-            $table->bigIncrements('idx');
-            $table->unsignedBigInteger('user_idx')->index();
-            $table->date('research_date')->index();
-            $table->string('title', 255)->index();
-            $table->string('category', 100)->nullable()->index();
-            $table->text('summary')->nullable();
-            $table->text('opinion')->nullable();
-            $table->unsignedBigInteger('create_user_idx')->index();
-            $table->unsignedBigInteger('update_user_idx')->nullable()->index();
-            $table->unsignedBigInteger('delete_user_idx')->nullable()->index();
-            $table->dateTime('create_datetime')->index();
-            $table->dateTime('update_datetime')->nullable();
-            $table->dateTime('delete_datetime')->nullable()->index();
+        Schema::create('trending_keyword_groups', function (Blueprint $table): void {
+            $table->comment('실시간 키워드 조사별 기본 정보를 저장하는 테이블');
+            $table->bigIncrements('idx')->comment('PK');
+            $table->unsignedBigInteger('user_idx')->comment('조사 소유 사용자 IDX')->index();
+            $table->date('research_date')->comment('키워드 조사 일자')->index();
+            $table->string('title', 255)->comment('키워드 조사 제목')->index();
+            $table->string('category', 100)->nullable()->comment('조사 분류')->index();
+            $table->text('summary')->nullable()->comment('조사 요약');
+            $table->text('opinion')->nullable()->comment('조사 의견');
+            $table->unsignedBigInteger('create_user_idx')->comment('등록자 IDX')->index();
+            $table->unsignedBigInteger('update_user_idx')->nullable()->comment('수정자 IDX')->index();
+            $table->unsignedBigInteger('delete_user_idx')->nullable()->comment('삭제자 IDX')->index();
+            $table->dateTime('create_datetime')->comment('등록시각')->index();
+            $table->dateTime('update_datetime')->nullable()->comment('수정시각');
+            $table->dateTime('delete_datetime')->nullable()->comment('삭제시각')->index();
         });
     }
 
@@ -33,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('th_trending_keyword_groups');
+        Schema::dropIfExists('trending_keyword_groups');
     }
 };

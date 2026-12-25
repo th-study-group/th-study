@@ -2,7 +2,7 @@
   "tools": [
     {
       "name": "ai_diary_search",
-      "description": "인증 사용자의 AI 다이어리 기본 기록을 제목 기준으로 조회합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 기본 기록을 제목 기준으로 조회합니다.",
       "url": "/api/mcp/tools/ai-diaries",
       "method": "POST",
       "levels": [
@@ -57,14 +57,15 @@
         "domain": "ai_diary",
         "keywords": [
           "AI 다이어리",
+          "AI 일기",
           "대화 기록"
         ],
-        "comment": "인증 사용자의 AI 다이어리 기본 기록을 조회합니다."
+        "comment": "인증 사용자의 AI 다이어리(AI 일기) 기본 기록을 조회합니다."
       }
     },
     {
       "name": "ai_diary_detail_search",
-      "description": "인증 사용자의 AI 다이어리 상세 대화 기록을 조회합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 상세 대화 기록을 조회합니다.",
       "url": "/api/mcp/tools/ai-diary-details",
       "method": "POST",
       "levels": [
@@ -119,9 +120,10 @@
         "domain": "ai_diary_detail",
         "keywords": [
           "AI 다이어리 상세",
+          "AI 일기 상세",
           "대화 상세"
         ],
-        "comment": "인증 사용자의 AI 다이어리 상세 기록을 조회합니다."
+        "comment": "인증 사용자의 AI 다이어리(AI 일기) 상세 기록을 조회합니다."
       }
     },
     {
@@ -198,6 +200,10 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
           "keyword_group_idx": {
             "type": "integer",
             "minimum": 1
@@ -323,7 +329,7 @@
     },
     {
       "name": "ai_diary_history_search",
-      "description": "인증 사용자의 AI 다이어리와 상세 작업 이력을 조회합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기)와 상세 작업 이력을 조회합니다.",
       "url": "/api/mcp/tools/ai-diary-history",
       "method": "POST",
       "levels": [
@@ -333,7 +339,17 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "idx": {
+          "target_table": {
+            "type": "string",
+            "enum": [
+              "th_ai_diaries",
+              "th_ai_diary_details",
+              "th_trending_keyword_groups",
+              "th_trending_keywords",
+              "th_blog_publications"
+            ]
+          },
+          "target_idx": {
             "type": "integer",
             "minimum": 1
           },
@@ -374,14 +390,15 @@
         "domain": "ai_agent_job_history",
         "keywords": [
           "AI 작업 이력",
-          "다이어리 이력"
+          "다이어리 이력",
+          "AI 일기 이력"
         ],
-        "comment": "AI 다이어리 관련 작업 이력을 조회합니다."
+        "comment": "AI 다이어리(AI 일기) 관련 작업 이력을 조회합니다."
       }
     },
     {
       "name": "ai_diary_store",
-      "description": "인증 사용자의 AI 다이어리 기본 기록을 등록합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 기본 기록을 등록합니다.",
       "url": "/api/mcp/tools/ai-diaries/store",
       "method": "POST",
       "levels": [
@@ -405,6 +422,13 @@
           },
           "summary": {
             "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": ["chatgpt", "claude", "gemini"]
+          },
+          "job_reason": {
+            "type": "string"
           }
         },
         "required": [
@@ -419,14 +443,15 @@
       "x-meta": {
         "domain": "ai_diary",
         "keywords": [
-          "AI 다이어리 등록"
+          "AI 다이어리 등록",
+          "AI 일기 등록"
         ],
-        "comment": "AI 다이어리 기본 기록을 등록합니다."
+        "comment": "AI 다이어리(AI 일기) 기본 기록을 등록합니다."
       }
     },
     {
       "name": "ai_diary_update",
-      "description": "인증 사용자의 AI 다이어리 기본 기록을 수정합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 기본 기록을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/ai-diaries/update",
       "method": "POST",
       "levels": [
@@ -454,6 +479,13 @@
           },
           "summary": {
             "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": ["chatgpt", "claude", "gemini"]
+          },
+          "job_reason": {
+            "type": "string"
           }
         },
         "required": [
@@ -468,14 +500,15 @@
       "x-meta": {
         "domain": "ai_diary",
         "keywords": [
-          "AI 다이어리 수정"
+          "AI 다이어리 수정",
+          "AI 일기 수정"
         ],
-        "comment": "AI 다이어리 기본 기록을 수정합니다."
+        "comment": "AI 다이어리(AI 일기) 기본 기록을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
       }
     },
     {
       "name": "ai_diary_destroy",
-      "description": "인증 사용자의 AI 다이어리 기본 기록을 삭제합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 기본 기록을 삭제합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/ai-diaries/destroy",
       "method": "POST",
       "levels": [
@@ -491,6 +524,10 @@
           },
           "job_reason": {
             "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": ["chatgpt", "claude", "gemini"]
           }
         },
         "required": [
@@ -505,9 +542,10 @@
       "x-meta": {
         "domain": "ai_diary",
         "keywords": [
-          "AI 다이어리 삭제"
+          "AI 다이어리 삭제",
+          "AI 일기 삭제"
         ],
-        "comment": "AI 다이어리 기본 기록을 Soft Delete합니다."
+        "comment": "AI 다이어리(AI 일기) 기본 기록을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
       }
     },
     {
@@ -533,12 +571,72 @@
               "properties": {
                 "keyword": {
                   "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "recommended_title": {
+                  "type": "string"
+                },
+                "recommended_rank": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "recommended_platform": {
+                  "type": "string"
+                },
+                "expected_traffic": {
+                  "type": "string"
+                },
+                "revenue_potential": {
+                  "type": "string"
+                },
+                "recommendation_score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "selection_reason": {
+                  "type": "string"
+                },
+                "core_content": {
+                  "type": "string"
+                },
+                "writing_direction": {
+                  "type": "string"
+                },
+                "traffic_type": {
+                  "type": "string"
+                },
+                "source_info": {
+                  "type": "string"
+                },
+                "publication_priority": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "use_flag": {
+                  "type": "integer",
+                  "enum": [
+                    0,
+                    1
+                  ]
                 }
               },
               "required": [
                 "keyword"
               ]
             }
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": ["chatgpt", "claude", "gemini"]
+          },
+          "job_reason": {
+            "type": "string"
           }
         },
         "required": [
@@ -604,6 +702,9 @@
               "claude",
               "gemini"
             ]
+          },
+          "job_reason": {
+            "type": "string"
           }
         },
         "required": [
@@ -628,7 +729,7 @@
     },
     {
       "name": "ai_diary_detail_update",
-      "description": "인증 사용자의 AI 다이어리 상세 기록을 수정합니다.",
+      "description": "인증 사용자의 AI 다이어리 상세 기록을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/ai-diary-details/update",
       "method": "POST",
       "levels": [
@@ -671,6 +772,9 @@
               "claude",
               "gemini"
             ]
+          },
+          "job_reason": {
+            "type": "string"
           }
         },
         "required": [
@@ -687,12 +791,12 @@
         "keywords": [
           "상세 수정"
         ],
-        "comment": "AI 다이어리 상세 기록을 수정합니다."
+        "comment": "AI 다이어리 상세 기록을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
       }
     },
     {
       "name": "ai_diary_detail_destroy",
-      "description": "인증 사용자의 AI 다이어리 상세 기록을 삭제합니다.",
+      "description": "인증 사용자의 AI 다이어리 상세 기록을 삭제합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/ai-diary-details/destroy",
       "method": "POST",
       "levels": [
@@ -708,6 +812,10 @@
           },
           "job_reason": {
             "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": ["chatgpt", "claude", "gemini"]
           }
         },
         "required": [
@@ -724,7 +832,7 @@
         "keywords": [
           "상세 삭제"
         ],
-        "comment": "AI 다이어리 상세 기록을 Soft Delete합니다."
+        "comment": "AI 다이어리 상세 기록을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
       }
     },
     {
@@ -757,6 +865,13 @@
               "reference",
               "result"
             ]
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": ["chatgpt", "claude", "gemini"]
+          },
+          "job_reason": {
+            "type": "string"
           }
         },
         "required": [
@@ -779,7 +894,7 @@
     },
     {
       "name": "ai_diary_detail_unmap",
-      "description": "AI 다이어리 상세 기록의 개사전 또는 노트 연결을 해제합니다.",
+      "description": "AI 다이어리 상세 기록의 개사전 또는 노트 연결을 해제합니다. 상세 기록이나 연결이 없으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/ai-diary-details/unmap",
       "method": "POST",
       "levels": [
@@ -807,6 +922,13 @@
               "reference",
               "result"
             ]
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": ["chatgpt", "claude", "gemini"]
+          },
+          "job_reason": {
+            "type": "string"
           }
         },
         "required": [
@@ -824,7 +946,608 @@
           "개사전 해제",
           "노트 해제"
         ],
-        "comment": "AI 다이어리 상세 기록의 연결을 해제합니다."
+        "comment": "AI 다이어리 상세 기록의 연결을 해제합니다. 상세 기록이나 연결이 없으면 검증 오류를 반환합니다."
+      }
+    },
+    {
+      "name": "trending_keyword_group_store",
+      "description": "인증 사용자의 실시간 키워드 조사 그룹을 등록합니다.",
+      "url": "/api/mcp/tools/trending-keyword-groups/store",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "research_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "opinion": {
+            "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "research_date",
+          "title"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "trending_keyword_group",
+        "keywords": [
+          "키워드 조사 그룹 등록"
+        ],
+        "comment": "키워드 조사 그룹을 등록합니다."
+      }
+    },
+    {
+      "name": "trending_keyword_group_update",
+      "description": "인증 사용자의 실시간 키워드 조사 그룹을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "url": "/api/mcp/tools/trending-keyword-groups/update",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "research_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "opinion": {
+            "type": "string"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "trending_keyword_group",
+        "keywords": [
+          "키워드 조사 그룹 수정"
+        ],
+        "comment": "키워드 조사 그룹을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      }
+    },
+    {
+      "name": "trending_keyword_group_destroy",
+      "description": "인증 사용자의 실시간 키워드 조사 그룹을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "url": "/api/mcp/tools/trending-keyword-groups/destroy",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "x-meta": {
+        "domain": "trending_keyword_group",
+        "keywords": [
+          "키워드 조사 그룹 삭제"
+        ],
+        "comment": "키워드 조사 그룹을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      }
+    },
+    {
+      "name": "trending_keyword_store",
+      "description": "인증 사용자의 키워드 조사 그룹에 추천 키워드를 등록합니다.",
+      "url": "/api/mcp/tools/trending-keywords/store",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyword_group_idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "recommended_title": {
+            "type": "string"
+          },
+          "recommended_rank": {
+            "type": "integer"
+          },
+          "recommended_platform": {
+            "type": "string"
+          },
+          "expected_traffic": {
+            "type": "string"
+          },
+          "revenue_potential": {
+            "type": "string"
+          },
+          "recommendation_score": {
+            "type": "number"
+          },
+          "selection_reason": {
+            "type": "string"
+          },
+          "core_content": {
+            "type": "string"
+          },
+          "writing_direction": {
+            "type": "string"
+          },
+          "traffic_type": {
+            "type": "string"
+          },
+          "source_info": {
+            "type": "string"
+          },
+          "publication_priority": {
+            "type": "integer"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "use_flag": {
+            "type": "integer",
+            "enum": [0, 1]
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword_group_idx",
+          "keyword"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "trending_keyword",
+        "keywords": [
+          "추천 키워드 등록"
+        ],
+        "comment": "추천 키워드를 등록합니다."
+      }
+    },
+    {
+      "name": "trending_keyword_update",
+      "description": "인증 사용자의 추천 키워드를 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "url": "/api/mcp/tools/trending-keywords/update",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "recommended_title": {
+            "type": "string"
+          },
+          "recommended_rank": {
+            "type": "integer"
+          },
+          "recommended_platform": {
+            "type": "string"
+          },
+          "expected_traffic": {
+            "type": "string"
+          },
+          "revenue_potential": {
+            "type": "string"
+          },
+          "recommendation_score": {
+            "type": "number"
+          },
+          "selection_reason": {
+            "type": "string"
+          },
+          "core_content": {
+            "type": "string"
+          },
+          "writing_direction": {
+            "type": "string"
+          },
+          "traffic_type": {
+            "type": "string"
+          },
+          "source_info": {
+            "type": "string"
+          },
+          "publication_priority": {
+            "type": "integer"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "use_flag": {
+            "type": "integer",
+            "enum": [0, 1]
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "trending_keyword",
+        "keywords": [
+          "추천 키워드 수정"
+        ],
+        "comment": "추천 키워드를 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      }
+    },
+    {
+      "name": "trending_keyword_destroy",
+      "description": "인증 사용자의 추천 키워드를 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "url": "/api/mcp/tools/trending-keywords/destroy",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "x-meta": {
+        "domain": "trending_keyword",
+        "keywords": [
+          "추천 키워드 삭제"
+        ],
+        "comment": "추천 키워드를 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      }
+    },
+    {
+      "name": "blog_publication_store",
+      "description": "플랫폼별 실제 블로그 포스팅 발행 이력을 등록합니다.",
+      "url": "/api/mcp/tools/blog-publications/store",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "primary_keyword": {
+            "type": "string"
+          },
+          "writing_direction": {
+            "type": "string"
+          },
+          "trending_keyword_idx": {
+            "type": "integer"
+          },
+          "diary_detail_idx": {
+            "type": "integer"
+          },
+          "note_idx": {
+            "type": "integer"
+          },
+          "written_datetime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "published_datetime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "title",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "blog_publication",
+        "keywords": [
+          "블로그 발행 이력 등록"
+        ],
+        "comment": "플랫폼별 블로그 발행 이력을 등록합니다."
+      }
+    },
+    {
+      "name": "blog_publication_update",
+      "description": "플랫폼별 블로그 포스팅 발행 이력을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "url": "/api/mcp/tools/blog-publications/update",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "platform": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "primary_keyword": {
+            "type": "string"
+          },
+          "writing_direction": {
+            "type": "string"
+          },
+          "trending_keyword_idx": {
+            "type": "integer"
+          },
+          "diary_detail_idx": {
+            "type": "integer"
+          },
+          "note_idx": {
+            "type": "integer"
+          },
+          "written_datetime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "published_datetime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "x-meta": {
+        "domain": "blog_publication",
+        "keywords": [
+          "블로그 발행 이력 수정"
+        ],
+        "comment": "블로그 발행 이력을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      }
+    },
+    {
+      "name": "blog_publication_destroy",
+      "description": "플랫폼별 블로그 포스팅 발행 이력을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "url": "/api/mcp/tools/blog-publications/destroy",
+      "method": "POST",
+      "levels": [
+        "normal",
+        "admin"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "agent_name": {
+            "type": "string",
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
+          },
+          "job_reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "idx"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "x-meta": {
+        "domain": "blog_publication",
+        "keywords": [
+          "블로그 발행 이력 삭제"
+        ],
+        "comment": "블로그 발행 이력을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
       }
     }
   ]

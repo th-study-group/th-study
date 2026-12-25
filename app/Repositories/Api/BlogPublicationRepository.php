@@ -44,7 +44,8 @@ class BlogPublicationRepository
      */
     public function delete(BlogPublication $model, int $userIdx): BlogPublication
     {
-        $model->update(['delete_user_idx' => $userIdx, 'delete_datetime' => now()]);
+        $model->update(['delete_user_idx' => $userIdx]);
+        $model->delete();
         return $model->refresh();
     }
     /**

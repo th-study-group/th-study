@@ -7,7 +7,7 @@ namespace App\Models;
  */
 class BlogPublication extends Base
 {
-    protected $table = 'th_blog_publications';
+    protected $table = 'blog_publications';
 
     protected $fillable = [
         'user_idx',

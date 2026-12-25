@@ -55,6 +55,8 @@
 - MySQL prefix
   - `th_`
 - 아래 실제 테이블명은 `mysql` 연결 기준으로 `th_` prefix가 반영된 이름으로 정리
+- Migration의 `Schema::create()`/`dropIfExists()`와 Model `$table`/pivot 이름에는 `th_`를 직접 붙이지 않는다. 연결 prefix가 실제 테이블명 앞에 한 번 적용한다.
+- JSON 이력의 `target_table`처럼 테이블명을 값으로 저장하는 필드에는 실제 물리 테이블명 `th_...`를 기록한다.
 - 모델명 기준 추정은 제외하고, 마이그레이션 최종 상태 기준으로 작성
 - 명시적 FK 제약은 많지 않으므로, 관계는 컬럼명/주석 기준의 논리 관계로 해석
 
@@ -777,12 +779,13 @@
 
 ## AI 다이어리·키워드·포스팅 이력
 
-현재 Migration에 반영된 AI 콘텐츠 관리 테이블은 다음 7개다. 사용자 화면과 MCP Controller·Resource·Tool 연결은 별도 구현 범위이며, 아래 내용은 현재 DB·Model·Repository·Service에 반영된 구조 기준이다.
+현재 Migration에 반영된 AI 콘텐츠 관리 테이블은 다음 7개다. 사용자 화면은 별도 구현 범위이며, MCP Controller·Resource·Tool 연결과 DB·Model·Repository·Service는 현재 구현되어 있다. 아래 내용은 Migration과 현재 실행 코드에 반영된 구조 기준이다.
 
 ### `ai_diaries` -> `th_ai_diaries`
 
 - 용도
   - 인증 사용자별 AI 일기 기본 정보 저장
+- 테이블 코멘트: 사용자별 AI 다이어리 기본 정보를 저장하는 테이블
 - PK
   - `idx`
 - 주요 컬럼
@@ -807,11 +810,13 @@
   - `update_datetime`: `dateTime`, null
   - `delete_datetime`: `dateTime`, null, index
 - `user_idx`와 제목·주제·카테고리는 일반 검색 인덱스를 사용한다.
+- 컬럼 코멘트: `idx` PK, `user_idx` 다이어리 소유 사용자 IDX, `title` AI 다이어리 제목, `conversation_identifier` 대화 식별자, `topic` 다이어리 주제, `category` 다이어리 분류, `summary` 다이어리 요약, `create_user_idx` 등록자 IDX, `update_user_idx` 수정자 IDX, `delete_user_idx` 삭제자 IDX, `create_datetime` 등록시각, `update_datetime` 수정시각, `delete_datetime` 삭제시각
 
 ### `ai_diary_details` -> `th_ai_diary_details`
 
 - 용도
   - AI 일기 날짜별 상세 기록 저장
+- 테이블 코멘트: AI 다이어리의 날짜별 상세 기록을 저장하는 테이블
 - PK
   - `idx`
 - 주요 컬럼
@@ -844,11 +849,13 @@
   - `delete_datetime`: `dateTime`, null, index
 - `agent_name`은 `chatgpt`, `claude`, `gemini` 입력을 애플리케이션에서 검증한다.
 - 감사 컬럼은 일반 업무 테이블과 동일한 Soft Delete 구조를 사용한다.
+- 컬럼 코멘트: `idx` PK, `diary_idx` AI 다이어리 IDX, `conversation_date` 대화 기록 일자, `title` 상세 기록 제목, `summary` 상세 기록 요약, `ideas` 논의된 아이디어, `decisions` 결정 사항, `result` 작업 결과, `next_plan` 다음 작업 계획, `agent_name` 기록을 생성한 AI 에이전트명, `create_user_idx` 등록자 IDX, `update_user_idx` 수정자 IDX, `delete_user_idx` 삭제자 IDX, `create_datetime` 등록시각, `update_datetime` 수정시각, `delete_datetime` 삭제시각
 
 ### `ai_diary_dog_dictionary_map` -> `th_ai_diary_dog_dictionary_map`
 
 - 용도
   - AI 일기 상세와 개사전 연결
+- 테이블 코멘트: AI 다이어리 상세와 개사전을 연결하는 테이블
 - PK
   - `diary_detail_idx + dog_dictionary_idx`
 - 주요 컬럼
@@ -858,11 +865,13 @@
   - `diary_detail_idx`: `unsignedBigInteger`, not null, primary key
   - `dog_dictionary_idx`: `unsignedBigInteger`, not null, primary key, index
 - 동일 상세와 개사전의 중복 연결을 복합키로 차단한다.
+- 컬럼 코멘트: `diary_detail_idx` AI 다이어리 상세 IDX, `dog_dictionary_idx` 개사전 IDX
 
 ### `ai_diary_note_map` -> `th_ai_diary_note_map`
 
 - 용도
   - AI 일기 상세와 노트의 역할별 연결
+- 테이블 코멘트: AI 다이어리 상세와 역할별 노트 연결을 저장하는 테이블
 - PK
   - `diary_detail_idx + note_idx + relation_type`
 - 주요 컬럼
@@ -875,11 +884,13 @@
   - `relation_type`: `string(20)`, not null, primary key
 - `relation_type`: `reference` 또는 `result`
 - 동일 노트가 하나의 다이어리 상세에서 참조와 결과물 역할을 동시에 가질 수 있다.
+- 컬럼 코멘트: `diary_detail_idx` AI 다이어리 상세 IDX, `note_idx` 연결된 노트 IDX, `relation_type` 노트 연결 역할(reference 또는 result)
 
 ### `trending_keyword_groups` -> `th_trending_keyword_groups`
 
 - 용도
   - 실시간 키워드 조사 기본 정보 저장
+- 테이블 코멘트: 실시간 키워드 조사별 기본 정보를 저장하는 테이블
 - PK
   - `idx`
 - 주요 컬럼
@@ -905,11 +916,13 @@
   - `delete_datetime`: `dateTime`, null, index
 - 조사일과 제목은 반복 조사를 허용하므로 Unique Index를 사용하지 않는다.
 - 감사 컬럼은 일반 업무 테이블과 동일한 Soft Delete 구조를 사용한다.
+- 컬럼 코멘트: `idx` PK, `user_idx` 조사 소유 사용자 IDX, `research_date` 키워드 조사 일자, `title` 키워드 조사 제목, `category` 조사 분류, `summary` 조사 요약, `opinion` 조사 의견, `create_user_idx` 등록자 IDX, `update_user_idx` 수정자 IDX, `delete_user_idx` 삭제자 IDX, `create_datetime` 등록시각, `update_datetime` 수정시각, `delete_datetime` 삭제시각
 
 ### `trending_keywords` -> `th_trending_keywords`
 
 - 용도
   - 실시간 키워드 조사별 개별 추천 결과 저장
+- 테이블 코멘트: 실시간 키워드별 추천 및 작성 정보를 저장하는 테이블
 - PK
   - `idx`
 - 주요 컬럼
@@ -956,11 +969,13 @@
 - 주요 컬럼: 키워드, 추천 제목·순위·플랫폼, 예상 유입, 수익 잠재력, 추천 점수, 콘텐츠 방향, 출처 정보, 발행 우선순위
 - `use_flag`는 기존 Note의 공개·사용 여부 명명 규칙을 따른다.
 - 추천 키워드와 발행 우선순위는 서로 다른 컬럼으로 관리한다.
+- 컬럼 코멘트: `idx` PK, `keyword_group_idx` 실시간 키워드 조사 그룹 IDX, `user_idx` 키워드 소유 사용자 IDX, `keyword` 조사 키워드, `category` 키워드 분류, `recommended_title` 추천 콘텐츠 제목, `recommended_rank` 추천 순위, `recommended_platform` 추천 게시 플랫폼, `expected_traffic` 예상 유입 규모, `revenue_potential` 예상 수익 잠재력, `recommendation_score` 추천 점수, `selection_reason` 키워드 선정 이유, `core_content` 콘텐츠 핵심 내용, `writing_direction` 콘텐츠 작성 방향, `traffic_type` 예상 유입 유형, `source_info` 키워드 출처 정보, `publication_priority` 콘텐츠 발행 우선순위, `comment` 키워드 관련 추가 코멘트, `use_flag` 사용 여부(0 미사용, 1 사용), `create_user_idx` 등록자 IDX, `update_user_idx` 수정자 IDX, `delete_user_idx` 삭제자 IDX, `create_datetime` 등록시각, `update_datetime` 수정시각, `delete_datetime` 삭제시각
 
 ### `blog_publications` -> `th_blog_publications`
 
 - 용도
   - 플랫폼별 블로그 발행 이력 저장
+- 테이블 코멘트: 플랫폼별 블로그 발행 콘텐츠와 상태를 저장하는 테이블
 - PK
   - `idx`
 - 주요 컬럼
@@ -994,6 +1009,7 @@
 - 선택 관계: `trending_keyword_idx`, `diary_detail_idx`, `note_idx`
 - 실제 게시일을 모르는 경우 `published_datetime`은 NULL을 허용한다.
 - URL 컬럼은 현재 스키마에 포함하지 않는다.
+- 컬럼 코멘트: `idx` PK, `user_idx` 콘텐츠 소유 사용자 IDX, `platform` 게시 플랫폼, `title` 게시 콘텐츠 제목, `content` 게시 콘텐츠 본문, `category` 콘텐츠 분류, `primary_keyword` 주요 키워드, `writing_direction` 콘텐츠 작성 방향, `trending_keyword_idx` 연결된 실시간 키워드 IDX, `diary_detail_idx` 연결된 AI 다이어리 상세 IDX, `note_idx` 연결된 노트 IDX, `written_datetime` 콘텐츠 작성시각, `published_datetime` 콘텐츠 발행시각, `create_user_idx` 등록자 IDX, `update_user_idx` 수정자 IDX, `delete_user_idx` 삭제자 IDX, `create_datetime` 등록시각, `update_datetime` 수정시각, `delete_datetime` 삭제시각
 
 ### AI 콘텐츠 변경 이력 규칙
 

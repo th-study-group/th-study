@@ -2,6 +2,10 @@
 
 namespace App\Http\Requests\Mcp\Tools;
 
+use App\Models\BlogPublication;
+use App\Models\AiDiaryDetail;
+use App\Models\Note;
+use App\Models\TrendingKeyword;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -28,7 +32,7 @@ class BlogPublicationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'idx' => ['nullable', 'integer', 'min:1'],
+            'idx' => ['nullable', 'required_if:action,update,destroy', 'integer', 'min:1'],
             'platform' => ['nullable', 'string', 'max:50'],
             'title' => ['nullable', 'string', 'max:255'],
             'content' => ['nullable', 'string'],
@@ -53,9 +57,43 @@ class BlogPublicationRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
+            'action' => match ($this->route()?->getActionMethod()) {
+                'update' => 'update',
+                'destroy' => 'destroy',
+                default => $this->input('action'),
+            },
             'page' => $this->page ?? 1,
             'per_page' => $this->per_page ?? 20,
         ]);
+    }
+
+    /**
+     * 수정·삭제 대상의 소유권을 검증한다.
+     */
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator): void {
+            if (in_array($this->input('action'), ['update', 'destroy'], true) && $this->filled('idx')) {
+                $exists = BlogPublication::query()
+                    ->where('idx', (int) $this->input('idx'))
+                    ->where('user_idx', (int) $this->user()?->idx)
+                    ->exists();
+
+                if (! $exists) {
+                    $validator->errors()->add('idx', '요청한 블로그 발행 이력을 찾을 수 없습니다.');
+                }
+            }
+
+            foreach ([
+                'trending_keyword_idx' => [TrendingKeyword::class, '실시간 키워드'],
+                'diary_detail_idx' => [AiDiaryDetail::class, 'AI 다이어리 상세'],
+                'note_idx' => [Note::class, '노트'],
+            ] as $field => [$model, $label]) {
+                if ($this->filled($field) && ! $model::query()->where('idx', (int) $this->input($field))->exists()) {
+                    $validator->errors()->add($field, "연결할 {$label}를 찾을 수 없습니다.");
+                }
+            }
+        });
     }
 
     /**

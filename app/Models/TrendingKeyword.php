@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class TrendingKeyword extends Base
 {
-    protected $table = 'th_trending_keywords';
+    protected $table = 'trending_keywords';
 
     protected $fillable = [
         'keyword_group_idx',

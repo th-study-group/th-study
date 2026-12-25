@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class AiDiary extends Base
 {
-    protected $table = 'th_ai_diaries';
+    protected $table = 'ai_diaries';
 
     protected $fillable = [
         'user_idx',

@@ -23,8 +23,10 @@ class AiDiaryRepository
     {
         return AiAgentJobHistory::query()
             ->where('request_user_idx', $userIdx)
-            ->whereIn('target_table', ['th_ai_diaries', 'th_ai_diary_details'])
-            ->when($data['idx'] ?? null, function ($query, $value): void {
+            ->when($data['target_table'] ?? null, function ($query, $value): void {
+                $query->where('target_table', $value);
+            })
+            ->when($data['target_idx'] ?? null, function ($query, $value): void {
                 $query->whereJsonContains('target_identifier', ['idx' => (int) $value]);
             })
             ->orderByDesc('idx')
@@ -52,7 +54,8 @@ class AiDiaryRepository
      */
     public function deleteDiary(AiDiary $diary, int $userIdx): AiDiary
     {
-        $diary->update(['delete_user_idx' => $userIdx, 'delete_datetime' => now()]);
+        $diary->update(['delete_user_idx' => $userIdx]);
+        $diary->delete();
         return $diary->refresh();
     }
 
@@ -69,6 +72,23 @@ class AiDiaryRepository
             ->where('idx', $detailIdx)
             ->whereHas('diary', function ($query) use ($userIdx): void {
                 $query->where('user_idx', $userIdx);
+            })
+            ->firstOrFail();
+    }
+
+    /**
+     * 삭제된 다이어리의 상세도 소유권을 확인하여 조회합니다.
+     *
+     * @param int $detailIdx AI 일기 상세 IDX
+     * @param int $userIdx 인증 사용자 IDX
+     * @return AiDiaryDetail 소유권이 확인된 AI 일기 상세
+     */
+    public function findDetailByUserForDelete(int $detailIdx, int $userIdx): AiDiaryDetail
+    {
+        return AiDiaryDetail::query()
+            ->where('idx', $detailIdx)
+            ->whereHas('diary', function ($query) use ($userIdx): void {
+                $query->withTrashed()->where('user_idx', $userIdx);
             })
             ->firstOrFail();
     }
@@ -95,7 +115,8 @@ class AiDiaryRepository
      */
     public function deleteDetail(AiDiaryDetail $detail, int $userIdx): AiDiaryDetail
     {
-        $detail->update(['delete_user_idx' => $userIdx, 'delete_datetime' => now()]);
+        $detail->update(['delete_user_idx' => $userIdx]);
+        $detail->delete();
         return $detail->refresh();
     }
 

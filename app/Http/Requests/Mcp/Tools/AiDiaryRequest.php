@@ -2,6 +2,10 @@
 
 namespace App\Http\Requests\Mcp\Tools;
 
+use App\Models\AiDiary;
+use App\Models\AiDiaryDetail;
+use App\Models\DogDictionary;
+use App\Models\Note;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -28,7 +32,9 @@ class AiDiaryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'idx' => ['nullable', 'required_if:action,update,destroy', 'integer', 'min:1'],
+            'idx' => ['nullable', 'required_if:action,update,destroy,detail_update,detail_destroy', 'integer', 'min:1'],
+            'target_table' => ['nullable', 'required_with:target_idx', 'in:th_ai_diaries,th_ai_diary_details,th_trending_keyword_groups,th_trending_keywords,th_blog_publications'],
+            'target_idx' => ['nullable', 'required_with:target_table', 'integer', 'min:1'],
             'diary_idx' => ['nullable', 'required_if:action,detail_store', 'integer', 'min:1'],
             'diary_detail_idx' => ['nullable', 'required_if:action,map,unmap', 'integer', 'min:1'],
             'title' => ['nullable', 'required_if:action,store,detail_store', 'string', 'max:255'],
@@ -57,15 +63,15 @@ class AiDiaryRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
-        $action = match (true) {
-            $this->is('*/tools/ai-diaries/store') => 'store',
-            $this->is('*/tools/ai-diaries/update') => 'update',
-            $this->is('*/tools/ai-diaries/destroy') => 'destroy',
-            $this->is('*/tools/ai-diary-details/store') => 'detail_store',
-            $this->is('*/tools/ai-diary-details/update') => 'detail_update',
-            $this->is('*/tools/ai-diary-details/destroy') => 'detail_destroy',
-            $this->is('*/tools/ai-diary-details/map') => 'map',
-            $this->is('*/tools/ai-diary-details/unmap') => 'unmap',
+        $action = match ($this->route()?->getActionMethod()) {
+            'store' => 'store',
+            'update' => 'update',
+            'destroy' => 'destroy',
+            'storeDetail' => 'detail_store',
+            'updateDetail' => 'detail_update',
+            'destroyDetail' => 'detail_destroy',
+            'map' => 'map',
+            'unmap' => 'unmap',
             default => $this->input('action'),
         };
 
@@ -74,6 +80,133 @@ class AiDiaryRequest extends FormRequest
             'page' => $this->page ?? 1,
             'per_page' => $this->per_page ?? 20,
         ]);
+    }
+
+    /**
+     * 삭제 대상 소유권과 매핑 대상 조합을 추가 검증한다.
+     */
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator): void {
+            $action = $this->input('action');
+            $userIdx = (int) $this->user()?->idx;
+
+            if (in_array($action, ['update', 'destroy'], true) && $this->filled('idx')) {
+                $exists = AiDiary::query()
+                    ->where('idx', (int) $this->input('idx'))
+                    ->where('user_idx', $userIdx)
+                    ->exists();
+
+                if (! $exists) {
+                    $validator->errors()->add('idx', '요청한 AI 다이어리를 찾을 수 없습니다.');
+                }
+            }
+
+            if ($action === 'detail_store' && $this->filled('diary_idx')) {
+                $exists = AiDiary::query()
+                    ->where('idx', (int) $this->input('diary_idx'))
+                    ->where('user_idx', $userIdx)
+                    ->exists();
+
+                if (! $exists) {
+                    $validator->errors()->add('diary_idx', '상세 기록을 등록할 AI 다이어리를 찾을 수 없습니다.');
+                }
+            }
+
+            if (in_array($action, ['detail_update', 'detail_destroy', 'map', 'unmap'], true)) {
+                $detailIdx = $action === 'map' || $action === 'unmap'
+                    ? $this->input('diary_detail_idx')
+                    : $this->input('idx');
+
+                if ($detailIdx && ! $this->ownedDetailExists((int) $detailIdx, $userIdx, $action === 'detail_destroy')) {
+                    $field = $action === 'map' || $action === 'unmap' ? 'diary_detail_idx' : 'idx';
+                    $validator->errors()->add($field, '요청한 AI 다이어리 상세를 찾을 수 없습니다.');
+                }
+            }
+
+            if (! in_array($this->input('action'), ['map', 'unmap'], true)) {
+                return;
+            }
+
+            $hasDictionary = $this->filled('dog_dictionary_idx');
+            $hasNote = $this->filled('note_idx');
+
+            if ($hasDictionary === $hasNote) {
+                $validator->errors()->add('dog_dictionary_idx', '개사전 또는 노트 중 하나만 지정해야 합니다.');
+            }
+
+            if ($hasNote && ! $this->filled('relation_type')) {
+                $validator->errors()->add('relation_type', '노트 연결 역할을 지정해야 합니다.');
+            }
+
+            if ($hasDictionary && $this->filled('relation_type')) {
+                $validator->errors()->add('relation_type', '개사전 매핑에는 노트 연결 역할을 사용할 수 없습니다.');
+            }
+
+            if ($hasDictionary && $this->filled('dog_dictionary_idx')) {
+                $exists = DogDictionary::query()
+                    ->where('idx', (int) $this->input('dog_dictionary_idx'))
+                    ->exists();
+
+                if (! $exists) {
+                    $validator->errors()->add('dog_dictionary_idx', '요청한 개사전 항목을 찾을 수 없습니다.');
+                }
+            }
+
+            if ($hasNote && $this->filled('note_idx')) {
+                $exists = Note::query()
+                    ->where('idx', (int) $this->input('note_idx'))
+                    ->exists();
+
+                if (! $exists) {
+                    $validator->errors()->add('note_idx', '요청한 노트를 찾을 수 없습니다.');
+                }
+            }
+
+            if ($this->input('action') === 'unmap' && $hasDictionary && $this->filled('diary_detail_idx')) {
+                $mappingExists = AiDiaryDetail::query()
+                    ->where('idx', (int) $this->input('diary_detail_idx'))
+                    ->whereHas('dogDictionaries', function ($query): void {
+                        $query->where('dog_dictionaries.idx', (int) $this->input('dog_dictionary_idx'));
+                    })
+                    ->exists();
+
+                if (! $mappingExists) {
+                    $validator->errors()->add('dog_dictionary_idx', '해제할 개사전 연결을 찾을 수 없습니다.');
+                }
+            }
+
+            if ($this->input('action') === 'unmap' && $hasNote && $this->filled('diary_detail_idx')) {
+                $mappingExists = AiDiaryDetail::query()
+                    ->where('idx', (int) $this->input('diary_detail_idx'))
+                    ->whereHas('notes', function ($query): void {
+                        $query->where('notes.idx', (int) $this->input('note_idx'))
+                            ->wherePivot('relation_type', $this->input('relation_type'));
+                    })
+                    ->exists();
+
+                if (! $mappingExists) {
+                    $validator->errors()->add('note_idx', '해제할 노트 연결을 찾을 수 없습니다.');
+                }
+            }
+        });
+    }
+
+    /**
+     * 인증 사용자가 소유한 상세 기록인지 확인한다.
+     */
+    private function ownedDetailExists(int $detailIdx, int $userIdx, bool $includeDeletedDiary): bool
+    {
+        return AiDiaryDetail::query()
+            ->where('idx', $detailIdx)
+            ->whereHas('diary', function ($query) use ($userIdx, $includeDeletedDiary): void {
+                if ($includeDeletedDiary) {
+                    $query->withTrashed();
+                }
+
+                $query->where('user_idx', $userIdx);
+            })
+            ->exists();
     }
 
     /**

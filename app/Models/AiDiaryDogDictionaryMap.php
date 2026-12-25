@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class AiDiaryDogDictionaryMap extends Model
 {
-    protected $table = 'th_ai_diary_dog_dictionary_map';
+    protected $table = 'ai_diary_dog_dictionary_map';
 
     public $timestamps = false;
 

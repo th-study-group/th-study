@@ -29,6 +29,7 @@ class TrendingKeywordResource extends JsonResource
             'publication_priority' => $this->publication_priority,
             'use_flag' => $this->use_flag,
             'create_datetime' => $this->create_datetime?->format('Y-m-d H:i:s'),
+            'delete_datetime' => $this->delete_datetime?->format('Y-m-d H:i:s'),
         ];
     }
 }

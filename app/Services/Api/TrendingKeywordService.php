@@ -117,8 +117,16 @@ class TrendingKeywordService
                 'recommended_title' => $data['recommended_title'] ?? null,
                 'recommended_rank' => $data['recommended_rank'] ?? null,
                 'recommended_platform' => $data['recommended_platform'] ?? null,
+                'expected_traffic' => $data['expected_traffic'] ?? null,
+                'revenue_potential' => $data['revenue_potential'] ?? null,
                 'recommendation_score' => $data['recommendation_score'] ?? null,
+                'selection_reason' => $data['selection_reason'] ?? null,
+                'core_content' => $data['core_content'] ?? null,
+                'writing_direction' => $data['writing_direction'] ?? null,
+                'traffic_type' => $data['traffic_type'] ?? null,
+                'source_info' => $data['source_info'] ?? null,
                 'publication_priority' => $data['publication_priority'] ?? null,
+                'comment' => $data['comment'] ?? null,
                 'use_flag' => $data['use_flag'] ?? 0,
                 'create_user_idx' => $userIdx,
             ]);
@@ -148,6 +156,7 @@ class TrendingKeywordService
                 $created[] = $this->createKeyword(array_merge($item, [
                     'keyword_group_idx' => $data['keyword_group_idx'],
                     'agent_name' => $data['agent_name'] ?? null,
+                    'job_reason' => $data['job_reason'] ?? null,
                 ]));
             }
             return $created;

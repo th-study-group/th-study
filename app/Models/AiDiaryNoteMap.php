@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class AiDiaryNoteMap extends Model
 {
-    protected $table = 'th_ai_diary_note_map';
+    protected $table = 'ai_diary_note_map';
 
     public $timestamps = false;
 

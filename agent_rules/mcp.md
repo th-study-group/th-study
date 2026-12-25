@@ -6,6 +6,8 @@
 - 기본 확인 순서는 `mcp/tools/*.json` → `mcp/tool.json` 및 `ToolRunner` → `routes/api/mcp.php` → Middleware/인증 → Controller → FormRequest → Service → Repository/Model → Resource/응답 → 로그·예외 처리다.
 - 도메인 관계 연결·해제는 가능한 경우 Repository에서 Eloquent 관계 메서드(`attach`, `detach`, `syncWithoutDetaching` 등)를 사용하며, 관계 테이블에 직접 접근하는 `DB::table()`은 필요한 경우에만 사용한다. Repository에는 기능 로그를 두지 않고 업무 로그는 Service에서 기록한다.
 - MCP Controller·Service·Repository의 메서드 호출이 길어지는 경우 인자별 또는 의미 단위로 줄바꿈한다. 응답 Resource 생성, Repository 호출, 트랜잭션 내부 호출도 가로 스크롤 없이 읽히는 멀티라인 형식을 사용한다.
+- `mcp/tools/*.json`의 Tool 정의는 한 줄로 축약하지 않는다. 각 Tool, `inputSchema`, `properties`, `required`, `annotations`, `x-meta`와 중첩 배열·객체는 의미 단위별로 줄바꿈하고 2칸 들여쓰기를 유지하여 가로 스크롤 없이 검토할 수 있게 작성한다.
+- 기존 구현을 수정할 때는 같은 영역의 가장 가까운 기존 코드 형식과 데이터 구조를 먼저 확인하고 그대로 따른다. 함수·Tool·Schema·주석·배열·객체의 한 줄이 길어져 편집기에서 가로 스크롤이 생기면 의미 단위로 줄바꿈한다. 객체의 속성은 각 줄에 분리하고, 짧은 enum 값 배열처럼 읽기 쉬운 항목만 한 줄로 둘 수 있다. 과도한 중첩 들여쓰기는 피하고 기존 JSON Tool과 비슷한 2칸 간격을 사용한다.
 - 조회 Tool은 조회 조건·정렬·페이지네이션을, 변경 Tool은 권한·Validation·중복 방지·트랜잭션·작업 이력·실패 시 무결성을 추가로 대조한다.
 - 계획이 필요한 작업은 참고한 기존 Tool과 소스 파일, 재사용할 패턴, 실제 API와 Schema의 차이 여부를 계획에 명시한다.
 - MCP가 아닌 일반 API·배치·도메인 기능을 포함한 모든 백엔드 변경에도 동일한 기존 구현 분석과 코딩 컨벤션 비교 원칙을 적용한다.
@@ -499,6 +501,10 @@ Tool Schema 작성 시 다음 원칙을 따른다.
 - 조회 Tool과 변경 Tool은 이름·description·`annotations`를 분리한다. 변경 Tool의 `readOnlyHint`와 `destructiveHint`는 실제 Route 동작과 일치해야 한다.
 - AI 콘텐츠 변경 Tool은 FormRequest의 허용 필드, 필수값, `agent_name`, 매핑 관계 유형과 실제 Controller 응답을 기준으로 `inputSchema`를 작성한다.
 - Tool JSON에 Tool을 추가한 뒤 `ToolRunner::listTools()` 로딩, `routes/api/mcp.php` 연결, Controller OpenAPI 정의와 실제 응답을 함께 확인한다.
+- Soft Delete는 감사 사용자 IDX를 먼저 저장한 뒤 Model의 `delete()`를 호출한다. `delete_datetime`을 mass assignment로 직접 저장하지 않는다.
+- 자식 상세 삭제에서 상위 데이터가 이미 Soft Delete됐을 수 있으면 삭제 전용 소유권 조회에서만 `withTrashed()`를 적용한다. 일반 수정·조회 경로까지 삭제된 상위 데이터를 허용하지 않는다.
+- 삭제 Tool이 삭제된 Model을 반환하면 Resource에 `delete_datetime`을 포함해 호출 결과에서 기록된 시각을 확인할 수 있게 한다.
+- AI 콘텐츠 변경 Tool은 요청한 IDX가 없거나 인증 사용자 소유가 아니면 Service의 `firstOrFail()`/404까지 진행하지 않도록 FormRequest에서 대상과 소유권을 확인하고, `success: false`, HTTP 422와 대상별 한글 메시지로 응답한다. 자식 생성·매핑은 상위 대상도 먼저 검증한다.
 
 
 # MCP 심사 DB 분기

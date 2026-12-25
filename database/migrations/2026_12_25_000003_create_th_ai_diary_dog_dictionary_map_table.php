@@ -11,9 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('th_ai_diary_dog_dictionary_map', function (Blueprint $table): void {
-            $table->unsignedBigInteger('diary_detail_idx');
-            $table->unsignedBigInteger('dog_dictionary_idx');
+        Schema::create('ai_diary_dog_dictionary_map', function (Blueprint $table): void {
+            $table->comment('AI 다이어리 상세와 개사전을 연결하는 테이블');
+            $table->unsignedBigInteger('diary_detail_idx')->comment('AI 다이어리 상세 IDX');
+            $table->unsignedBigInteger('dog_dictionary_idx')->comment('개사전 IDX');
             $table->primary(['diary_detail_idx', 'dog_dictionary_idx']);
             $table->index('dog_dictionary_idx');
         });
@@ -24,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('th_ai_diary_dog_dictionary_map');
+        Schema::dropIfExists('ai_diary_dog_dictionary_map');
     }
 };
