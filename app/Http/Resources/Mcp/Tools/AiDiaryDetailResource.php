@@ -19,8 +19,8 @@ class AiDiaryDetailResource extends JsonResource
     {
         return [
             'ai_diary_detail_idx' => $this->idx,
-            // 기존 클라이언트 호환을 위해 ai_diary_idx alias를 유지한다.
-            'ai_diary_idx' => $this->idx,
+            // 기존 클라이언트 호환을 위해 부모 다이어리 FK alias를 유지한다.
+            'ai_diary_idx' => $this->diary_idx,
             'diary_idx' => $this->diary_idx,
             'title' => $this->title,
             'summary' => $this->summary,

@@ -361,7 +361,71 @@ class DogDictionaryController extends Controller
                         new OA\Property(
                             property: 'data',
                             type: 'array',
-                            nullable: true
+                            nullable: true,
+                            items: new OA\Items(
+                                type: 'object',
+                                properties: [
+                                    new OA\Property(
+                                        property: 'dog_dictionary_idx',
+                                        type: 'integer'
+                                    ),
+                                    new OA\Property(
+                                        property: 'term',
+                                        type: 'string'
+                                    ),
+                                    new OA\Property(
+                                        property: 'meaning',
+                                        type: 'string'
+                                    ),
+                                    new OA\Property(
+                                        property: 'category',
+                                        type: 'string',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'comment',
+                                        type: 'string',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'create_user_idx',
+                                        type: 'integer',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'update_user_idx',
+                                        type: 'integer',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'create_datetime',
+                                        type: 'string',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'update_datetime',
+                                        type: 'string',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'notes',
+                                        type: 'array',
+                                        items: new OA\Items(
+                                            type: 'object',
+                                            properties: [
+                                                new OA\Property(
+                                                    property: 'note_idx',
+                                                    type: 'integer'
+                                                ),
+                                                new OA\Property(
+                                                    property: 'subject',
+                                                    type: 'string'
+                                                ),
+                                            ]
+                                        )
+                                    ),
+                                ]
+                            )
                         ),
                     ],
                     type: 'object'
@@ -704,7 +768,58 @@ class DogDictionaryController extends Controller
                         new OA\Property(
                             property: 'data',
                             type: 'array',
-                            nullable: true
+                            nullable: true,
+                            items: new OA\Items(
+                                type: 'object',
+                                properties: [
+                                    new OA\Property(
+                                        property: 'history_idx',
+                                        type: 'integer'
+                                    ),
+                                    new OA\Property(
+                                        property: 'target_table',
+                                        type: 'string'
+                                    ),
+                                    new OA\Property(
+                                        property: 'target_identifier',
+                                        type: 'object',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'job_type',
+                                        type: 'string'
+                                    ),
+                                    new OA\Property(
+                                        property: 'agent_name',
+                                        type: 'string',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'before_data',
+                                        type: 'object',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'after_data',
+                                        type: 'object',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'job_reason',
+                                        type: 'string',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'request_user_idx',
+                                        type: 'integer',
+                                        nullable: true
+                                    ),
+                                    new OA\Property(
+                                        property: 'create_datetime',
+                                        type: 'string'
+                                    ),
+                                ]
+                            )
                         ),
                     ],
                     type: 'object'

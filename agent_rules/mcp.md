@@ -498,7 +498,8 @@ Tool Schema 작성 시 다음 원칙을 따른다.
 ## 20.3 AI 콘텐츠 Tool 구성
 
 - `mcp/tools/ai_content.json`은 AI 다이어리, 실시간 키워드, 블로그 발행 이력 Tool을 관리하며 JSON은 2칸 들여쓰기와 멀티라인 형식을 유지한다.
-- AI 다이어리 기본 응답과 상세 응답은 별도 Resource를 사용한다. 기본 PK는 `ai_diary_idx`, 상세 PK는 `ai_diary_detail_idx`, 상위 기본 다이어리를 가리키는 FK는 `diary_idx`로 표현한다. 기존 응답 필드를 제거하거나 바꿀 때는 MCP 클라이언트 호환성을 확인하고, 유지하는 alias는 Tool 설명과 outputSchema에 표시한다.
+- AI 다이어리 기본 응답과 상세 응답은 별도 Resource를 사용한다. 기본 PK는 `ai_diary_idx`, 상세 PK는 `ai_diary_detail_idx`, 상위 기본 다이어리를 가리키는 FK는 `diary_idx`로 표현한다. 상세의 `ai_diary_idx`는 상세 PK alias가 아니라 `diary_idx`와 같은 부모 FK의 기존 호환 alias다. 기존 응답 필드를 제거하거나 바꿀 때는 MCP 클라이언트 호환성을 확인하고, 유지하는 alias는 Tool 설명과 outputSchema에 표시한다.
+- 실시간 키워드 그룹과 상세 결과도 별도 Resource를 사용한다. 그룹 PK는 `trending_keyword_group_idx`, 상세 PK는 `trending_keyword_idx`, 상세의 부모 그룹 FK는 `keyword_group_idx`로 구분한다. 그룹 조회와 그룹 CRUD에는 그룹 Resource를, 상세 조회·CRUD·Bulk Store에는 상세 Resource를 일관되게 적용한다. Resource 필드에 필요한 Repository `select()` 컬럼, Controller OpenAPI 응답 스키마, Tool `outputSchema`와 description을 함께 맞춘다. 기존 호환 alias를 유지하면 실제 PK/FK 의미를 설명에 명시한다.
 - `agent_name`은 상세 기록에만 반환한다. 기본 다이어리 등록·수정 요청의 `agent_name`은 공통 작업 이력의 실행 에이전트 정보로 취급하며 기본 레코드 필드로 응답하지 않는다.
 - `conversation_date`는 날짜 전용 `YYYY-MM-DD`로, `*_datetime`은 기존 `Y-m-d H:i:s` 문자열과 애플리케이션 시간대를 사용한다. 공통 AI 작업 이력 조회 Tool의 범위는 `target_table` 입력과 Repository 조건을 확인해 설명한다. 개사전 작업 이력의 기존 `target_table` 값은 `dog_dictionaries`다.
 - 조회 Tool과 변경 Tool은 이름·description·`annotations`를 분리한다. 변경 Tool의 `readOnlyHint`와 `destructiveHint`는 실제 Route 동작과 일치해야 한다.

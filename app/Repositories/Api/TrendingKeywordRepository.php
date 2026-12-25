@@ -136,7 +136,11 @@ class TrendingKeywordRepository
                 'summary',
                 'opinion',
                 'create_user_idx',
+                'update_user_idx',
+                'delete_user_idx',
                 'create_datetime',
+                'update_datetime',
+                'delete_datetime',
             ])
             ->where('user_idx', $userIdx)
             ->when($data['idx'] ?? null, function ($query, $value) {
@@ -170,10 +174,23 @@ class TrendingKeywordRepository
                 'recommended_title',
                 'recommended_rank',
                 'recommended_platform',
+                'expected_traffic',
+                'revenue_potential',
                 'recommendation_score',
+                'selection_reason',
+                'core_content',
+                'writing_direction',
+                'traffic_type',
+                'source_info',
                 'publication_priority',
+                'comment',
                 'use_flag',
+                'create_user_idx',
+                'update_user_idx',
+                'delete_user_idx',
                 'create_datetime',
+                'update_datetime',
+                'delete_datetime',
             ])
             ->where('user_idx', $userIdx)
             ->when($data['keyword_group_idx'] ?? null, function ($query, $value) {

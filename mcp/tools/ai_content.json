@@ -92,7 +92,7 @@
     },
     {
       "name": "ai_diary_detail_search",
-      "description": "인증 사용자의 AI 다이어리(AI 일기) 상세 대화 기록을 조회합니다. 응답은 ai_diary_detail_idx를 상세 기록의 IDX로, diary_idx를 상위 기본 기록의 IDX로 반환합니다. conversation_date는 YYYY-MM-DD, 날짜·시각 필드는 애플리케이션 시간대 기준 문자열입니다. 기존 호환을 위해 ai_diary_idx alias도 함께 반환합니다.",
+      "description": "인증 사용자의 AI 다이어리(AI 일기) 상세 대화 기록을 조회합니다. ai_diary_detail_idx는 상세 PK이며 ai_diary_idx와 diary_idx는 부모 다이어리 FK입니다. conversation_date는 YYYY-MM-DD, 날짜·시각 필드는 애플리케이션 시간대 기준 문자열입니다.",
       "url": "/api/mcp/tools/ai-diary-details",
       "method": "POST",
       "levels": [
@@ -140,11 +140,11 @@
                 },
                 "ai_diary_idx": {
                   "type": "integer",
-                  "description": "Legacy alias of ai_diary_detail_idx"
+                  "description": "부모 AI 다이어리 FK의 기존 호환 alias"
                 },
                 "diary_idx": {
                   "type": "integer",
-                  "description": "Parent AI diary IDX"
+                  "description": "부모 AI 다이어리 FK"
                 },
                 "title": {
                   "type": "string"
@@ -185,7 +185,7 @@
     },
     {
       "name": "trending_keyword_group_search",
-      "description": "인증 사용자의 실시간 키워드 조사 기본 정보를 조회합니다.",
+      "description": "인증 사용자의 실시간 키워드 조사 그룹을 조회하고 그룹 PK, 조사 내용, 감사 정보를 반환합니다.",
       "url": "/api/mcp/tools/trending-keyword-groups",
       "method": "POST",
       "levels": [
@@ -224,10 +224,61 @@
             "type": "boolean"
           },
           "data": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trending_keyword_group_idx": {
+                  "type": "integer"
+                },
+                "trending_keyword_idx": {
+                  "type": "integer"
+                },
+                "user_idx": {
+                  "type": "integer"
+                },
+                "research_date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": ["string", "null"]
+                },
+                "summary": {
+                  "type": ["string", "null"]
+                },
+                "opinion": {
+                  "type": ["string", "null"]
+                },
+                "create_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "update_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "delete_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "create_datetime": {
+                  "type": ["string", "null"]
+                },
+                "update_datetime": {
+                  "type": ["string", "null"]
+                },
+                "delete_datetime": {
+                  "type": ["string", "null"]
+                }
+              }
+            }
           },
           "pagination": {
             "type": "object"
+          },
+          "message": {
+            "type": "string"
           }
         }
       },
@@ -247,7 +298,7 @@
     },
     {
       "name": "trending_keyword_search",
-      "description": "인증 사용자의 실시간 키워드 상세 결과를 조회합니다.",
+      "description": "인증 사용자의 실시간 키워드 상세 결과를 조회하고 상세 PK, 부모 그룹 FK, 추천 및 작성 정보를 반환합니다.",
       "url": "/api/mcp/tools/trending-keywords",
       "method": "POST",
       "levels": [
@@ -290,10 +341,93 @@
             "type": "boolean"
           },
           "data": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trending_keyword_idx": {
+                  "type": "integer"
+                },
+                "keyword_group_idx": {
+                  "type": "integer"
+                },
+                "user_idx": {
+                  "type": "integer"
+                },
+                "keyword": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": ["string", "null"]
+                },
+                "recommended_title": {
+                  "type": ["string", "null"]
+                },
+                "recommended_rank": {
+                  "type": ["integer", "null"]
+                },
+                "recommended_platform": {
+                  "type": ["string", "null"]
+                },
+                "expected_traffic": {
+                  "type": ["string", "null"]
+                },
+                "revenue_potential": {
+                  "type": ["string", "null"]
+                },
+                "recommendation_score": {
+                  "type": ["number", "null"]
+                },
+                "selection_reason": {
+                  "type": ["string", "null"]
+                },
+                "core_content": {
+                  "type": ["string", "null"]
+                },
+                "writing_direction": {
+                  "type": ["string", "null"]
+                },
+                "traffic_type": {
+                  "type": ["string", "null"]
+                },
+                "source_info": {
+                  "type": ["string", "null"]
+                },
+                "publication_priority": {
+                  "type": ["integer", "null"]
+                },
+                "comment": {
+                  "type": ["string", "null"]
+                },
+                "use_flag": {
+                  "type": "integer"
+                },
+                "create_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "update_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "delete_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "create_datetime": {
+                  "type": ["string", "null"]
+                },
+                "update_datetime": {
+                  "type": ["string", "null"]
+                },
+                "delete_datetime": {
+                  "type": ["string", "null"]
+                }
+              }
+            }
           },
           "pagination": {
             "type": "object"
+          },
+          "message": {
+            "type": "string"
           }
         }
       },
@@ -483,7 +617,11 @@
           },
           "agent_name": {
             "type": "string",
-            "enum": ["chatgpt", "claude", "gemini"]
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
           },
           "job_reason": {
             "type": "string"
@@ -540,7 +678,11 @@
           },
           "agent_name": {
             "type": "string",
-            "enum": ["chatgpt", "claude", "gemini"]
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
           },
           "job_reason": {
             "type": "string"
@@ -585,7 +727,11 @@
           },
           "agent_name": {
             "type": "string",
-            "enum": ["chatgpt", "claude", "gemini"]
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
           }
         },
         "required": [
@@ -608,7 +754,7 @@
     },
     {
       "name": "trending_keyword_bulk_store",
-      "description": "인증 사용자의 키워드 그룹에 여러 추천 키워드를 등록합니다.",
+      "description": "인증 사용자의 키워드 그룹에 여러 상세 키워드를 등록하고 상세 Resource 목록을 반환합니다.",
       "url": "/api/mcp/tools/trending-keywords/bulk-store",
       "method": "POST",
       "levels": [
@@ -691,7 +837,11 @@
           },
           "agent_name": {
             "type": "string",
-            "enum": ["chatgpt", "claude", "gemini"]
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
           },
           "job_reason": {
             "type": "string"
@@ -713,6 +863,100 @@
           "추천 키워드 일괄 등록"
         ],
         "comment": "키워드 그룹에 추천 키워드를 일괄 등록합니다."
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trending_keyword_idx": {
+                  "type": "integer"
+                },
+                "keyword_group_idx": {
+                  "type": "integer"
+                },
+                "user_idx": {
+                  "type": "integer"
+                },
+                "keyword": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": ["string", "null"]
+                },
+                "recommended_title": {
+                  "type": ["string", "null"]
+                },
+                "recommended_rank": {
+                  "type": ["integer", "null"]
+                },
+                "recommended_platform": {
+                  "type": ["string", "null"]
+                },
+                "expected_traffic": {
+                  "type": ["string", "null"]
+                },
+                "revenue_potential": {
+                  "type": ["string", "null"]
+                },
+                "recommendation_score": {
+                  "type": ["number", "null"]
+                },
+                "selection_reason": {
+                  "type": ["string", "null"]
+                },
+                "core_content": {
+                  "type": ["string", "null"]
+                },
+                "writing_direction": {
+                  "type": ["string", "null"]
+                },
+                "traffic_type": {
+                  "type": ["string", "null"]
+                },
+                "source_info": {
+                  "type": ["string", "null"]
+                },
+                "publication_priority": {
+                  "type": ["integer", "null"]
+                },
+                "comment": {
+                  "type": ["string", "null"]
+                },
+                "use_flag": {
+                  "type": "integer"
+                },
+                "create_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "update_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "delete_user_idx": {
+                  "type": ["integer", "null"]
+                },
+                "create_datetime": {
+                  "type": ["string", "null"]
+                },
+                "update_datetime": {
+                  "type": ["string", "null"]
+                },
+                "delete_datetime": {
+                  "type": ["string", "null"]
+                }
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -873,7 +1117,11 @@
           },
           "agent_name": {
             "type": "string",
-            "enum": ["chatgpt", "claude", "gemini"]
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
           }
         },
         "required": [
@@ -926,7 +1174,11 @@
           },
           "agent_name": {
             "type": "string",
-            "enum": ["chatgpt", "claude", "gemini"]
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
           },
           "job_reason": {
             "type": "string"
@@ -983,7 +1235,11 @@
           },
           "agent_name": {
             "type": "string",
-            "enum": ["chatgpt", "claude", "gemini"]
+            "enum": [
+              "chatgpt",
+              "claude",
+              "gemini"
+            ]
           },
           "job_reason": {
             "type": "string"
@@ -1009,7 +1265,7 @@
     },
     {
       "name": "trending_keyword_group_store",
-      "description": "인증 사용자의 실시간 키워드 조사 그룹을 등록합니다.",
+      "description": "인증 사용자의 실시간 키워드 조사 그룹을 등록하고 그룹 Resource를 반환합니다.",
       "url": "/api/mcp/tools/trending-keyword-groups/store",
       "method": "POST",
       "levels": [
@@ -1063,11 +1319,70 @@
           "키워드 조사 그룹 등록"
         ],
         "comment": "키워드 조사 그룹을 등록합니다."
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "trending_keyword_group_idx": {
+                "type": "integer"
+              },
+              "trending_keyword_idx": {
+                "type": "integer"
+              },
+              "user_idx": {
+                "type": "integer"
+              },
+              "research_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "title": {
+                "type": "string"
+              },
+              "category": {
+                "type": ["string", "null"]
+              },
+              "summary": {
+                "type": ["string", "null"]
+              },
+              "opinion": {
+                "type": ["string", "null"]
+              },
+              "create_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "update_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "delete_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "create_datetime": {
+                "type": ["string", "null"]
+              },
+              "update_datetime": {
+                "type": ["string", "null"]
+              },
+              "delete_datetime": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        }
       }
     },
     {
       "name": "trending_keyword_group_update",
-      "description": "인증 사용자의 실시간 키워드 조사 그룹을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "description": "인증 사용자의 실시간 키워드 조사 그룹을 수정하고 그룹 Resource를 반환합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/trending-keyword-groups/update",
       "method": "POST",
       "levels": [
@@ -1124,11 +1439,70 @@
           "키워드 조사 그룹 수정"
         ],
         "comment": "키워드 조사 그룹을 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "trending_keyword_group_idx": {
+                "type": "integer"
+              },
+              "trending_keyword_idx": {
+                "type": "integer"
+              },
+              "user_idx": {
+                "type": "integer"
+              },
+              "research_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "title": {
+                "type": "string"
+              },
+              "category": {
+                "type": ["string", "null"]
+              },
+              "summary": {
+                "type": ["string", "null"]
+              },
+              "opinion": {
+                "type": ["string", "null"]
+              },
+              "create_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "update_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "delete_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "create_datetime": {
+                "type": ["string", "null"]
+              },
+              "update_datetime": {
+                "type": ["string", "null"]
+              },
+              "delete_datetime": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        }
       }
     },
     {
       "name": "trending_keyword_group_destroy",
-      "description": "인증 사용자의 실시간 키워드 조사 그룹을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "description": "인증 사용자의 실시간 키워드 조사 그룹을 Soft Delete하고 그룹 Resource를 반환합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/trending-keyword-groups/destroy",
       "method": "POST",
       "levels": [
@@ -1169,11 +1543,70 @@
           "키워드 조사 그룹 삭제"
         ],
         "comment": "키워드 조사 그룹을 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "trending_keyword_group_idx": {
+                "type": "integer"
+              },
+              "trending_keyword_idx": {
+                "type": "integer"
+              },
+              "user_idx": {
+                "type": "integer"
+              },
+              "research_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "title": {
+                "type": "string"
+              },
+              "category": {
+                "type": ["string", "null"]
+              },
+              "summary": {
+                "type": ["string", "null"]
+              },
+              "opinion": {
+                "type": ["string", "null"]
+              },
+              "create_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "update_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "delete_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "create_datetime": {
+                "type": ["string", "null"]
+              },
+              "update_datetime": {
+                "type": ["string", "null"]
+              },
+              "delete_datetime": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        }
       }
     },
     {
       "name": "trending_keyword_store",
-      "description": "인증 사용자의 키워드 조사 그룹에 추천 키워드를 등록합니다.",
+      "description": "인증 사용자의 키워드 조사 그룹에 상세 키워드를 등록하고 상세 Resource를 반환합니다.",
       "url": "/api/mcp/tools/trending-keywords/store",
       "method": "POST",
       "levels": [
@@ -1234,7 +1667,10 @@
           },
           "use_flag": {
             "type": "integer",
-            "enum": [0, 1]
+            "enum": [
+              0,
+              1
+            ]
           },
           "agent_name": {
             "type": "string",
@@ -1264,11 +1700,102 @@
           "추천 키워드 등록"
         ],
         "comment": "추천 키워드를 등록합니다."
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "trending_keyword_idx": {
+                "type": "integer"
+              },
+              "keyword_group_idx": {
+                "type": "integer"
+              },
+              "user_idx": {
+                "type": "integer"
+              },
+              "keyword": {
+                "type": "string"
+              },
+              "category": {
+                "type": ["string", "null"]
+              },
+              "recommended_title": {
+                "type": ["string", "null"]
+              },
+              "recommended_rank": {
+                "type": ["integer", "null"]
+              },
+              "recommended_platform": {
+                "type": ["string", "null"]
+              },
+              "expected_traffic": {
+                "type": ["string", "null"]
+              },
+              "revenue_potential": {
+                "type": ["string", "null"]
+              },
+              "recommendation_score": {
+                "type": ["number", "null"]
+              },
+              "selection_reason": {
+                "type": ["string", "null"]
+              },
+              "core_content": {
+                "type": ["string", "null"]
+              },
+              "writing_direction": {
+                "type": ["string", "null"]
+              },
+              "traffic_type": {
+                "type": ["string", "null"]
+              },
+              "source_info": {
+                "type": ["string", "null"]
+              },
+              "publication_priority": {
+                "type": ["integer", "null"]
+              },
+              "comment": {
+                "type": ["string", "null"]
+              },
+              "use_flag": {
+                "type": "integer"
+              },
+              "create_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "update_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "delete_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "create_datetime": {
+                "type": ["string", "null"]
+              },
+              "update_datetime": {
+                "type": ["string", "null"]
+              },
+              "delete_datetime": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        }
       }
     },
     {
       "name": "trending_keyword_update",
-      "description": "인증 사용자의 추천 키워드를 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "description": "인증 사용자의 상세 키워드를 수정하고 상세 Resource를 반환합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/trending-keywords/update",
       "method": "POST",
       "levels": [
@@ -1329,7 +1856,10 @@
           },
           "use_flag": {
             "type": "integer",
-            "enum": [0, 1]
+            "enum": [
+              0,
+              1
+            ]
           },
           "agent_name": {
             "type": "string",
@@ -1358,11 +1888,102 @@
           "추천 키워드 수정"
         ],
         "comment": "추천 키워드를 수정합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "trending_keyword_idx": {
+                "type": "integer"
+              },
+              "keyword_group_idx": {
+                "type": "integer"
+              },
+              "user_idx": {
+                "type": "integer"
+              },
+              "keyword": {
+                "type": "string"
+              },
+              "category": {
+                "type": ["string", "null"]
+              },
+              "recommended_title": {
+                "type": ["string", "null"]
+              },
+              "recommended_rank": {
+                "type": ["integer", "null"]
+              },
+              "recommended_platform": {
+                "type": ["string", "null"]
+              },
+              "expected_traffic": {
+                "type": ["string", "null"]
+              },
+              "revenue_potential": {
+                "type": ["string", "null"]
+              },
+              "recommendation_score": {
+                "type": ["number", "null"]
+              },
+              "selection_reason": {
+                "type": ["string", "null"]
+              },
+              "core_content": {
+                "type": ["string", "null"]
+              },
+              "writing_direction": {
+                "type": ["string", "null"]
+              },
+              "traffic_type": {
+                "type": ["string", "null"]
+              },
+              "source_info": {
+                "type": ["string", "null"]
+              },
+              "publication_priority": {
+                "type": ["integer", "null"]
+              },
+              "comment": {
+                "type": ["string", "null"]
+              },
+              "use_flag": {
+                "type": "integer"
+              },
+              "create_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "update_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "delete_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "create_datetime": {
+                "type": ["string", "null"]
+              },
+              "update_datetime": {
+                "type": ["string", "null"]
+              },
+              "delete_datetime": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        }
       }
     },
     {
       "name": "trending_keyword_destroy",
-      "description": "인증 사용자의 추천 키워드를 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
+      "description": "인증 사용자의 상세 키워드를 Soft Delete하고 상세 Resource를 반환합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다.",
       "url": "/api/mcp/tools/trending-keywords/destroy",
       "method": "POST",
       "levels": [
@@ -1403,6 +2024,97 @@
           "추천 키워드 삭제"
         ],
         "comment": "추천 키워드를 Soft Delete합니다. 대상이 없거나 소유하지 않으면 검증 오류를 반환합니다."
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "trending_keyword_idx": {
+                "type": "integer"
+              },
+              "keyword_group_idx": {
+                "type": "integer"
+              },
+              "user_idx": {
+                "type": "integer"
+              },
+              "keyword": {
+                "type": "string"
+              },
+              "category": {
+                "type": ["string", "null"]
+              },
+              "recommended_title": {
+                "type": ["string", "null"]
+              },
+              "recommended_rank": {
+                "type": ["integer", "null"]
+              },
+              "recommended_platform": {
+                "type": ["string", "null"]
+              },
+              "expected_traffic": {
+                "type": ["string", "null"]
+              },
+              "revenue_potential": {
+                "type": ["string", "null"]
+              },
+              "recommendation_score": {
+                "type": ["number", "null"]
+              },
+              "selection_reason": {
+                "type": ["string", "null"]
+              },
+              "core_content": {
+                "type": ["string", "null"]
+              },
+              "writing_direction": {
+                "type": ["string", "null"]
+              },
+              "traffic_type": {
+                "type": ["string", "null"]
+              },
+              "source_info": {
+                "type": ["string", "null"]
+              },
+              "publication_priority": {
+                "type": ["integer", "null"]
+              },
+              "comment": {
+                "type": ["string", "null"]
+              },
+              "use_flag": {
+                "type": "integer"
+              },
+              "create_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "update_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "delete_user_idx": {
+                "type": ["integer", "null"]
+              },
+              "create_datetime": {
+                "type": ["string", "null"]
+              },
+              "update_datetime": {
+                "type": ["string", "null"]
+              },
+              "delete_datetime": {
+                "type": ["string", "null"]
+              }
+            }
+          }
+        }
       }
     },
     {

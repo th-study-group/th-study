@@ -89,12 +89,34 @@ class AiDiaryController extends Controller
                             type: 'array',
                             items: new OA\Items(
                                 properties: [
-                                    new OA\Property(property: 'ai_diary_idx', type: 'integer'),
-                                    new OA\Property(property: 'title', type: 'string'),
-                                    new OA\Property(property: 'conversation_identifier', type: 'string', nullable: true),
-                                    new OA\Property(property: 'topic', type: 'string', nullable: true),
-                                    new OA\Property(property: 'category', type: 'string', nullable: true),
-                                    new OA\Property(property: 'summary', type: 'string', nullable: true),
+                                    new OA\Property(
+                                        property: 'ai_diary_idx',
+                                        type: 'integer',
+                                    ),
+                                    new OA\Property(
+                                        property: 'title',
+                                        type: 'string',
+                                    ),
+                                    new OA\Property(
+                                        property: 'conversation_identifier',
+                                        type: 'string',
+                                        nullable: true,
+                                    ),
+                                    new OA\Property(
+                                        property: 'topic',
+                                        type: 'string',
+                                        nullable: true,
+                                    ),
+                                    new OA\Property(
+                                        property: 'category',
+                                        type: 'string',
+                                        nullable: true,
+                                    ),
+                                    new OA\Property(
+                                        property: 'summary',
+                                        type: 'string',
+                                        nullable: true,
+                                    ),
                                     new OA\Property(
                                         property: 'create_datetime',
                                         type: 'string',
@@ -207,17 +229,34 @@ class AiDiaryController extends Controller
                             type: 'array',
                             items: new OA\Items(
                                 properties: [
-                                    new OA\Property(property: 'ai_diary_detail_idx', type: 'integer'),
-                                    new OA\Property(property: 'ai_diary_idx', type: 'integer', description: '기존 호환용 상세 IDX alias'),
-                                    new OA\Property(property: 'diary_idx', type: 'integer', description: '상위 기본 다이어리 IDX'),
-                                    new OA\Property(property: 'title', type: 'string'),
+                                    new OA\Property(
+                                        property: 'ai_diary_detail_idx',
+                                        type: 'integer',
+                                    ),
+                                    new OA\Property(
+                                        property: 'ai_diary_idx',
+                                        type: 'integer',
+                                        description: '부모 AI 다이어리 FK의 기존 호환 alias',
+                                    ),
+                                    new OA\Property(
+                                        property: 'diary_idx',
+                                        type: 'integer',
+                                        description: '부모 AI 다이어리 FK',
+                                    ),
+                                    new OA\Property(
+                                        property: 'title',
+                                        type: 'string',
+                                    ),
                                     new OA\Property(
                                         property: 'conversation_date',
                                         type: 'string',
                                         example: '2026-12-25',
                                         description: 'YYYY-MM-DD 날짜 전용 값'
                                     ),
-                                    new OA\Property(property: 'agent_name', type: 'string'),
+                                    new OA\Property(
+                                        property: 'agent_name',
+                                        type: 'string',
+                                    ),
                                     new OA\Property(
                                         property: 'create_datetime',
                                         type: 'string',
